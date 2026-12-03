@@ -532,7 +532,7 @@ wheels = [
 
 [[package]]
 name = "cs-image-system-gcloud-runtime-plugin"
-version = "0.2.1"
+version = "0.2.2"
 source = { editable = "packages/gcloud-runtime-plugin" }
 dependencies = [
     { name = "cs-image-system-base" },
@@ -568,7 +568,7 @@ provides-extras = ["test"]
 
 [[package]]
 name = "cs-image-system-gcs-state-plugin"
-version = "0.2.1"
+version = "0.2.2"
 source = { editable = "packages/gcs-state-plugin" }
 dependencies = [
     { name = "cs-image-system-base" },
@@ -596,7 +596,7 @@ provides-extras = ["test"]
 
 [[package]]
 name = "cs-image-system-google-cloud-workspace"
-version = "0.2.1"
+version = "0.2.2"
 source = { virtual = "." }
 
 [package.dev-dependencies]
@@ -729,7 +729,7 @@ testing = [
 
 [[package]]
 name = "cs-image-system-tf-gcp-plugin"
-version = "0.2.1"
+version = "0.2.2"
 source = { editable = "packages/tf-gcp-plugin" }
 dependencies = [
     { name = "cs-image-system-base" },
