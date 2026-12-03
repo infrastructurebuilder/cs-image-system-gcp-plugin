@@ -5,7 +5,10 @@
 """A configuration names the family's words bare or qualified, as before the
 move: the distributions keep their names, so the namespaces derived from
 them (``gcloud-runtime``, ``tf-gcp``, ``gcs-state``) stay, and a tree written
-against the family in cs-image-system-3 loads unchanged (spec 005, story 3)."""
+against the family in cs-image-system-3 loads unchanged (spec 005, story 3).
+Written qualified, the words also run whole and emit exactly what the bare
+words do (cs-image-system-3 specifications 006 and 009, released in its
+0.1.15.dev1)."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -13,6 +16,8 @@ from pathlib import Path
 import pytest
 import yaml
 from family import FixtureRun, copy_config
+
+from cs_image_system.system import testing as kit
 
 #: (file under cfg/, list key, builder name, its qualified type)
 QUALIFIED = (
@@ -23,8 +28,8 @@ QUALIFIED = (
 )
 
 
-def _qualify(root: Path) -> None:
-    for name, key, builder, word in QUALIFIED:
+def _qualify(root: Path, words=QUALIFIED) -> None:
+    for name, key, builder, word in words:
         path = root / "cfg" / name
         data = yaml.safe_load(path.read_text())
         entry = next(e for e in data[key] if e["name"] == builder)
@@ -44,5 +49,22 @@ def test_the_family_words_load_bare_and_qualified(tmp_path: Path, monkeypatch, q
         assert type(ctx.instance_builders["tofu-gce"]).__module__.startswith("cs_image_system.tf_gcp_plugin")
         assert type(ctx.storage_builders["gcp-pd"]).__module__.startswith("cs_image_system.tf_gcp_plugin")
         assert type(ctx.state_backends["gcs-east1"]).__module__.startswith("cs_image_system.gcs_state_plugin")
+    finally:
+        run.restore_cwd()
+
+
+@pytest.mark.parametrize("words", [QUALIFIED[:2], QUALIFIED], ids=["runtime-and-instance", "all-four"])
+def test_a_whole_run_with_qualified_words_emits_the_bare_golden(tmp_path: Path, monkeypatch, golden_dir, words):
+    """cs-image-system-3 specifications 006 (the runtime word, FR-008) and 009 (every builder word): a
+    whole stubbed run of the fixture with its words written qualified emits, file for file, the golden
+    the bare words pin. Needs the system at 0.1.15.dev1 or later, the release that carries both fixes."""
+    root = copy_config(tmp_path)
+    _qualify(root, words)
+    run = FixtureRun(tmp_path, monkeypatch, config_root=root)
+    try:
+        summary = run.run("all", apply=True)
+        assert summary.ok, summary.error
+        kit.assert_matches(golden_dir, kit.emitted(run.generated, run.meta_state),
+                           regenerate_with="(no regeneration: the qualified words must emit the bare golden)")
     finally:
         run.restore_cwd()

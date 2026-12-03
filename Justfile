@@ -21,6 +21,10 @@ init:
 build:
 	uv build --all-packages
 
+# The lock moved to the newest releases the ranges allow (then `just init` installs them)
+lock-upgrade:
+	uv lock --upgrade
+
 # The local acceptance tests: lint, the type check (zero errors), each package's
 # surface self-check, and every unit and pipeline test with the golden, under the
 # test kit's strict session (a run that collects nothing or skips anything fails)
