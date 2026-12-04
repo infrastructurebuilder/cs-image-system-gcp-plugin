@@ -4,6 +4,9 @@
 
 Always use `uv run python` instead of `python3` for running Python scripts or commands in this project.
 
+## How Work Is Specified
+
+Work is specified with Spec Kit under `specs/`, governed by `.specify/memory/constitution.md`. Read the constitution before planning or changing anything. Plans live in `specs/<number>-<name>/plan.md`.
 
 ## Outside Configuration For Testing
 
