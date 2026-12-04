@@ -31,14 +31,15 @@ back to PyPI, the `testpypi` sources in `pyproject.toml`'s
 system's operations guide says the same for all three repositories
 ([OPERATIONS.md, "Releasing until 1.0"](https://github.com/infrastructurebuilder/cs-image-system-3/blob/develop/docs/OPERATIONS.md#releasing-until-10)).
 
-No upload token is involved. The workflow uses **trusted publishing**: each
-index has been told to accept uploads for each of the three projects from
-one GitHub repository, one workflow file and one GitHub environment. The
-workflow proves it is that workflow with a short-lived token GitHub issues
-to the job, so there is no long-lived token to store, leak or rotate. This
-page says how that trust is set up, so it can be set up again: by a new
-maintainer, after a repository move, or by someone who forks this
-repository.
+No upload token is involved, except at a project's first upload ("A
+project new to the index", below). The workflow uses **trusted
+publishing**: each index has been told to accept uploads for each of the
+three projects from one GitHub repository, one workflow file and one
+GitHub environment. The workflow proves it is that workflow with a
+short-lived token GitHub issues to the job, so there is no long-lived
+token to store, leak or rotate. This page says how that trust is set
+up, so it can be set up again: by a new maintainer, after a repository
+move, or by someone who forks this repository.
 
 `just release 0.2.1 test yes` is the dry form: it says what it would do and
 changes nothing.
@@ -81,12 +82,10 @@ the repository's name is what the publisher form asks for.
 If one of the three is not under **Your projects**, either the account
 signed in is not one of its owners, and its publisher is added from an
 account that is, or the index has never held the project. A project the
-index has never held (on TestPyPI, `cs-image-system-gcloud-tofu-plugin` and
-`cs-image-system-gcloud-state-plugin` until their first release, 0.2.3;
-on PyPI, the same two new names until 1.0) is given a **pending publisher**
-instead: open **Your account**, then **Publishing**, and fill in the same
-four values with the project's name. The first upload from the workflow
-creates the project and turns the pending publisher into its own.
+index has never held (on PyPI, `cs-image-system-gcloud-tofu-plugin` and
+`cs-image-system-gcloud-state-plugin` until 1.0) is created first, by an
+upload with a token, and given its publisher after ("A project new to
+the index", below).
 
 ### 1. On PyPI
 
@@ -155,6 +154,69 @@ claim the index did not recognise; compare it with the four fields above. A
 repository, workflow file or environment that was renamed needs its
 publisher entries changed to match.
 
+## A project new to the index
+
+*Corrected 2026-12-04.* This page said a **pending publisher** (one
+registered from **Your account**, then **Publishing**, before the project
+exists) lets the tag's `Publish` run create a new project. The Google
+Cloud family's 0.2.3 release, the first of
+`cs-image-system-gcloud-tofu-plugin` and
+`cs-image-system-gcloud-state-plugin` on TestPyPI, showed that it does
+not here:
+
+- The `Publish` job makes **one** trusted-publishing exchange for all its
+  uploads. The index matches it to the existing project's publisher
+  (`cs-image-system-gcloud-runtime-plugin`'s: the same repository, workflow
+  and environment), never to a pending one, and only a pending publisher
+  may create a project. So a run that also publishes an existing project
+  cannot create a new one: the new project's upload is refused with
+  `400 Non-user identities cannot create new projects`.
+- TestPyPI also holds only **one** pending publisher per configuration
+  (owner, repository, workflow, environment) until its project exists, so
+  a second new project cannot be given one with the same four values.
+
+So a project new to the index is created by an Owner, with a token:
+
+1. Cut the release as usual (`just release <part|version>`, then push the
+   tag). The `Publish` run uploads what the index already holds projects
+   for, and stops at the new project.
+2. Upload the new project's first files from the run's own build (its
+   `dist` artifact, so the rerun in step 4 finds the very files it built),
+   with the Owner's TestPyPI token, typed for that one upload and stored
+   nowhere:
+
+   ```sh
+   GH_PAGER=cat gh run download <run-id> --name dist --dir dist --repo infrastructurebuilder/cs-image-system-google-cloud
+   uv publish --index testpypi --token <token> dist/<new_project>-<version>[-.]*
+   ```
+
+   The files' names spell the project with underscores, for example
+   `cs_image_system_gcloud_state_plugin-0.2.3-py3-none-any.whl`. That
+   upload creates the project, with the token's account as its owner.
+   (A token in the environment when `just release` runs does the same, for
+   all three, before the tag: "How the release decides where to upload".)
+3. Give the new project its trusted publisher (its **Manage**,
+   **Publishing**, **Add a new publisher**, the four values in "Setting up
+   trusted publishing" above), and remove any pending publisher left for
+   it.
+4. Rerun the `Publish` run's failed job:
+
+   ```sh
+   GH_PAGER=cat gh run rerun <run-id> --failed --repo infrastructurebuilder/cs-image-system-google-cloud
+   ```
+
+   It skips every file the index already holds and uploads the rest. If it
+   fails with `403 ... OIDC scoped token is not valid for project`, the
+   index's pages have not yet caught up with the token's upload; wait a
+   minute and rerun it again.
+
+From then on the project publishes on the tag's push like the others.
+
+The steps above are written for TestPyPI. On PyPI (at 1.0, for
+`cs-image-system-gcloud-tofu-plugin` and
+`cs-image-system-gcloud-state-plugin`) they are the same with a PyPI
+token, `--index pypi` and the `pypi` environment.
+
 ## If you fork this repository
 
 A fork can build and test everything as it is: CI needs no secret. It cannot
@@ -184,14 +246,17 @@ To release a fork under names of its own:
    `if:` line of `.github/workflows/publish.yml` to `<you>/<your-repo>`, and
    the package whose version the tag is checked against if you renamed its
    directory.
-3. **Register a pending publisher on each index, for each project.** A
-   project that does not exist yet is set up from your account rather than
-   from a project: on pypi.org, open **Your account**, then **Publishing**,
-   then **Add a new pending publisher**, once for each of the three. Fill in
-   the new project name, your GitHub owner and repository, `publish.yml` and
-   `pypi`. Do the same on test.pypi.org with `testpypi`. The first upload
-   creates each project, with you as its owner, and turns its pending
-   publisher into a normal one.
+3. **Create each project, then give it its publisher.** Every name is new
+   to the index, and TestPyPI holds one pending publisher per
+   configuration (owner, repository, workflow, environment), so a pending
+   publisher cannot be registered for all three with the same four values,
+   and the `Publish` run cannot create them all (*corrected 2026-12-04*;
+   "A project new to the index" above). At the first release (step 5),
+   upload each project's first files with your own account's token, as in
+   that section; that creates each project, with you as its owner. Then
+   give each its trusted publisher from the project's **Publishing** page:
+   your GitHub owner and repository, `publish.yml`, and `testpypi` (`pypi`
+   on pypi.org, at 1.0). Later releases publish on the tag's push.
 4. **Create the `testpypi` and `pypi` environments** in your repository, as
    in step 3 above.
 5. **Release**: `just release <version>`, then push the tag.
