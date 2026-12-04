@@ -11,9 +11,9 @@ resolution-markers = [
 [manifest]
 members = [
     "cs-image-system-gcloud-runtime-plugin",
-    "cs-image-system-gcs-state-plugin",
+    "cs-image-system-gcloud-state-plugin",
+    "cs-image-system-gcloud-tofu-plugin",
     "cs-image-system-google-cloud-workspace",
-    "cs-image-system-tf-gcp-plugin",
 ]
 
 [[package]]
@@ -532,7 +532,7 @@ wheels = [
 
 [[package]]
 name = "cs-image-system-gcloud-runtime-plugin"
-version = "0.2.2"
+version = "0.2.3"
 source = { editable = "packages/gcloud-runtime-plugin" }
 dependencies = [
     { name = "cs-image-system-base" },
@@ -567,9 +567,9 @@ requires-dist = [
 provides-extras = ["test"]
 
 [[package]]
-name = "cs-image-system-gcs-state-plugin"
-version = "0.2.2"
-source = { editable = "packages/gcs-state-plugin" }
+name = "cs-image-system-gcloud-state-plugin"
+version = "0.2.3"
+source = { editable = "packages/gcloud-state-plugin" }
 dependencies = [
     { name = "cs-image-system-base" },
     { name = "cs-image-system-contract" },
@@ -595,8 +595,40 @@ requires-dist = [
 provides-extras = ["test"]
 
 [[package]]
+name = "cs-image-system-gcloud-tofu-plugin"
+version = "0.2.3"
+source = { editable = "packages/gcloud-tofu-plugin" }
+dependencies = [
+    { name = "cs-image-system-base" },
+    { name = "cs-image-system-contract" },
+    { name = "cs-image-system-gcloud-runtime-plugin" },
+    { name = "cs-image-system-hashicorp-utils" },
+    { name = "cs-image-system-tofu-roots" },
+    { name = "google-cloud-compute" },
+    { name = "pydantic" },
+]
+
+[package.optional-dependencies]
+test = [
+    { name = "pytest" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "cs-image-system-base", specifier = ">=0.2,<0.3", index = "https://test.pypi.org/simple/" },
+    { name = "cs-image-system-contract", specifier = ">=0.5,<0.7", index = "https://test.pypi.org/simple/" },
+    { name = "cs-image-system-gcloud-runtime-plugin", editable = "packages/gcloud-runtime-plugin" },
+    { name = "cs-image-system-hashicorp-utils", specifier = ">=0.2,<0.3", index = "https://test.pypi.org/simple/" },
+    { name = "cs-image-system-tofu-roots", specifier = ">=0.2,<0.3", index = "https://test.pypi.org/simple/" },
+    { name = "google-cloud-compute", specifier = ">=1.49" },
+    { name = "pydantic", specifier = ">=2.13" },
+    { name = "pytest", marker = "extra == 'test'", specifier = ">=8.3" },
+]
+provides-extras = ["test"]
+
+[[package]]
 name = "cs-image-system-google-cloud-workspace"
-version = "0.2.2"
+version = "0.2.3"
 source = { virtual = "." }
 
 [package.dev-dependencies]
@@ -606,12 +638,12 @@ dev = [
     { name = "cs-image-system-bash-mod-plugin" },
     { name = "cs-image-system-default-os-plugin" },
     { name = "cs-image-system-gcloud-runtime-plugin", extra = ["test"] },
-    { name = "cs-image-system-gcs-state-plugin", extra = ["test"] },
+    { name = "cs-image-system-gcloud-state-plugin", extra = ["test"] },
+    { name = "cs-image-system-gcloud-tofu-plugin", extra = ["test"] },
     { name = "cs-image-system-local-state-plugin" },
     { name = "cs-image-system-packer-plugin" },
     { name = "cs-image-system-posix-identity-plugin" },
     { name = "cs-image-system-system", extra = ["testing"] },
-    { name = "cs-image-system-tf-gcp-plugin", extra = ["test"] },
     { name = "pyright" },
     { name = "pytest" },
     { name = "reuse" },
@@ -630,12 +662,12 @@ dev = [
     { name = "cs-image-system-bash-mod-plugin", specifier = ">=0.1.15.dev1,<0.2", index = "https://test.pypi.org/simple/" },
     { name = "cs-image-system-default-os-plugin", specifier = ">=0.1.15.dev1,<0.2", index = "https://test.pypi.org/simple/" },
     { name = "cs-image-system-gcloud-runtime-plugin", extras = ["test"], editable = "packages/gcloud-runtime-plugin" },
-    { name = "cs-image-system-gcs-state-plugin", extras = ["test"], editable = "packages/gcs-state-plugin" },
+    { name = "cs-image-system-gcloud-state-plugin", extras = ["test"], editable = "packages/gcloud-state-plugin" },
+    { name = "cs-image-system-gcloud-tofu-plugin", extras = ["test"], editable = "packages/gcloud-tofu-plugin" },
     { name = "cs-image-system-local-state-plugin", specifier = ">=0.1.15.dev1,<0.2", index = "https://test.pypi.org/simple/" },
     { name = "cs-image-system-packer-plugin", specifier = ">=0.1.15.dev1,<0.2", index = "https://test.pypi.org/simple/" },
     { name = "cs-image-system-posix-identity-plugin", specifier = ">=0.1.15.dev1,<0.2", index = "https://test.pypi.org/simple/" },
     { name = "cs-image-system-system", extras = ["testing"], specifier = ">=0.1.15.dev1,<0.2", index = "https://test.pypi.org/simple/" },
-    { name = "cs-image-system-tf-gcp-plugin", extras = ["test"], editable = "packages/tf-gcp-plugin" },
     { name = "pyright", specifier = ">=1.1.390" },
     { name = "pytest", specifier = ">=8.3" },
     { name = "reuse", specifier = ">=6.2.0" },
@@ -726,38 +758,6 @@ wheels = [
 testing = [
     { name = "pytest" },
 ]
-
-[[package]]
-name = "cs-image-system-tf-gcp-plugin"
-version = "0.2.2"
-source = { editable = "packages/tf-gcp-plugin" }
-dependencies = [
-    { name = "cs-image-system-base" },
-    { name = "cs-image-system-contract" },
-    { name = "cs-image-system-gcloud-runtime-plugin" },
-    { name = "cs-image-system-hashicorp-utils" },
-    { name = "cs-image-system-tofu-roots" },
-    { name = "google-cloud-compute" },
-    { name = "pydantic" },
-]
-
-[package.optional-dependencies]
-test = [
-    { name = "pytest" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "cs-image-system-base", specifier = ">=0.2,<0.3", index = "https://test.pypi.org/simple/" },
-    { name = "cs-image-system-contract", specifier = ">=0.5,<0.7", index = "https://test.pypi.org/simple/" },
-    { name = "cs-image-system-gcloud-runtime-plugin", editable = "packages/gcloud-runtime-plugin" },
-    { name = "cs-image-system-hashicorp-utils", specifier = ">=0.2,<0.3", index = "https://test.pypi.org/simple/" },
-    { name = "cs-image-system-tofu-roots", specifier = ">=0.2,<0.3", index = "https://test.pypi.org/simple/" },
-    { name = "google-cloud-compute", specifier = ">=1.49" },
-    { name = "pydantic", specifier = ">=2.13" },
-    { name = "pytest", marker = "extra == 'test'", specifier = ">=8.3" },
-]
-provides-extras = ["test"]
 
 [[package]]
 name = "cs-image-system-tofu-roots"

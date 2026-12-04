@@ -25,7 +25,7 @@ nothing changes before the first step that changes something:
    for any of the three names (an index never takes a second build under a version
    it held, and a deleted version is never cut again);
 2. `yes` stops here, saying the plan;
-3. the bump (the three manifests, the Terraform plugin's exact pin on the
+3. the bump (the three manifests, the OpenTofu plugin's exact pin on the
    runtime, the root; none for the version the manifests already carry, as
    the line's first release does), `uv lock`, `just full-test`;
 4. the build of the three, and, with a token, their upload to the index named;
@@ -48,7 +48,7 @@ from collections.abc import Callable
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-NAMES = ("cs-image-system-gcloud-runtime-plugin", "cs-image-system-tf-gcp-plugin", "cs-image-system-gcs-state-plugin")
+NAMES = ("cs-image-system-gcloud-runtime-plugin", "cs-image-system-gcloud-tofu-plugin", "cs-image-system-gcloud-state-plugin")
 INDEXES = {"test": ("testpypi", "https://test.pypi.org/pypi/{name}/json", "TEST_PYPI_TOKEN"),
            "pypi": ("pypi", "https://pypi.org/pypi/{name}/json", "PYPI_TOKEN")}
 VERSION = re.compile(r"^\d+\.\d+\.\d+$")

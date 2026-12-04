@@ -2,17 +2,17 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
-"""The ``tf-gcp`` namespace: the family's Terraform-root plugin carries the
+"""The ``gcloud-tofu`` namespace: the family's OpenTofu-root plugin carries the
 OpenTofu version checker, so a tree whose roots are all Google Cloud's still
-has its tool checked; registered under ``tf-gcp`` it is one registration,
-resolved by the bare word ``tofu`` and by ``tf-gcp/tofu``; installed, the
+has its tool checked; registered under ``gcloud-tofu`` it is one registration,
+resolved by the bare word ``tofu`` and by ``gcloud-tofu/tofu``; installed, the
 plugin's instance-builder word resolves bare and qualified to one class;
-and a ``tf-gcp/...`` word keeps its namespace where a bare one stays bare.
+and a ``gcloud-tofu/...`` word keeps its namespace where a bare one stays bare.
 
 Carried from cs-image-system-3's ``tests/test_registration_namespaces.py``
 (spec 005, T024). There the checker case loads three root plugins
-(``tf-ebs-instance``, ``tf-gcp``, ``tf-docker``) to prove the same class
-under three namespaces is one registration; only ``tf-gcp`` is installed
+(``aws-tofu-ebs-instance``, ``gcloud-tofu``, ``tf-docker``) to prove the same class
+under three namespaces is one registration; only ``gcloud-tofu`` is installed
 here, so its half is carried. The namespace derivation, the ambiguity
 rules and the discovery refusals are the core's and stay there.
 """
@@ -23,7 +23,7 @@ from cs_image_system.contract.constants import VCT
 from cs_image_system.contract.core import PluginMetadataProtocol
 
 WORD = "tofu"
-NAMESPACE = "tf-gcp"
+NAMESPACE = "gcloud-tofu"
 
 
 def _load(reg: Registry, md: PluginMetadataProtocol, namespace: str) -> None:
@@ -34,8 +34,8 @@ def _load(reg: Registry, md: PluginMetadataProtocol, namespace: str) -> None:
             reg.register_service(service, namespace=namespace)
 
 
-def test_the_tf_gcp_root_carries_the_tofu_checker_as_one_registration():
-    from cs_image_system.tf_gcp_plugin.main import initialize
+def test_the_gcloud_tofu_root_carries_the_tofu_checker_as_one_registration():
+    from cs_image_system.gcloud_tofu_plugin.main import initialize
     from cs_image_system.tofu_roots.tofu_instance_builder import TofuVersionChecker
     reg = Registry()
     _load(reg, initialize(), NAMESPACE)
@@ -49,7 +49,7 @@ def test_the_tf_gcp_root_carries_the_tofu_checker_as_one_registration():
     assert [k.namespace for k in reg.reverse_registry[TofuVersionChecker]] == [NAMESPACE]
 
 
-def test_the_installed_tf_gcp_root_resolves_by_the_bare_word_and_its_qualified_form():
+def test_the_installed_gcloud_tofu_root_resolves_by_the_bare_word_and_its_qualified_form():
     from cs_image_system.engine.loader import installed_registry
     from cs_image_system.tofu_roots.tofu_instance_builder import TofuVersionChecker
     reg = installed_registry()

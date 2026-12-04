@@ -38,15 +38,15 @@ def _index(listed: dict[str, list[str]]):
 def test_a_version_any_of_the_three_names_holds_is_named():
     release = _release()
     fetch = _index({"cs-image-system-gcloud-runtime-plugin": ["0.1.10", "0.2.0"],
-                    "cs-image-system-tf-gcp-plugin": ["0.1.10"]})
+                    "cs-image-system-gcloud-tofu-plugin": ["0.1.10"]})
     assert release.held("0.2.0", "pypi", fetch) == ["cs-image-system-gcloud-runtime-plugin"]
     assert release.held("0.1.10", "pypi", fetch) == ["cs-image-system-gcloud-runtime-plugin",
-                                                     "cs-image-system-tf-gcp-plugin"]
+                                                     "cs-image-system-gcloud-tofu-plugin"]
 
 
 def test_a_version_none_holds_is_free():
     release = _release()
-    assert release.held("0.2.1", "test", _index({"cs-image-system-gcs-state-plugin": ["0.2.0"]})) == []
+    assert release.held("0.2.1", "test", _index({"cs-image-system-gcloud-state-plugin": ["0.2.0"]})) == []
     assert release.held("0.2.1", "pypi", _index({})) == []          # a name the index does not know
 
 
@@ -63,8 +63,8 @@ def test_a_version_either_index_ever_held_refuses_the_release(monkeypatch):
     """A version either index ever listed is refused before anything changes
     (PyPI's from before 1.0's decision among them)."""
     release = _release()
-    listed = {"pypi": {"cs-image-system-gcs-state-plugin": ["0.2.0"]},
-              "test": {"cs-image-system-gcs-state-plugin": ["0.2.0", "0.2.1"]}}
+    listed = {"pypi": {"cs-image-system-gcloud-state-plugin": ["0.2.0"]},
+              "test": {"cs-image-system-gcloud-state-plugin": ["0.2.0", "0.2.1"]}}
     monkeypatch.setattr(release, "held", lambda version, index, fetch=None: [
         n for n, vs in listed[index].items() if version in vs])
     monkeypatch.setattr(release, "sh", lambda *cmd, **kw: type("Done", (), {"stdout": "0.2.1\n" if "show" in cmd

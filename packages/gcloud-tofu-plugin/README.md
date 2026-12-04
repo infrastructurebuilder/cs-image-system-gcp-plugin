@@ -1,4 +1,4 @@
-# cs-image-system-tf-gcp-plugin
+# cs-image-system-gcloud-tofu-plugin
 
 This package is the OpenTofu plugin for Google Cloud. It registers one
 **instance builder** (`tofu-gce`), which turns every declared instance into a
@@ -14,7 +14,7 @@ from the runtime's project, region and zone, the `gce_instance` and
 `gcp_storage_*` modules, a GCE image resolved through its family, a
 persistent disk attached as an in-place attribute, and `gcloud`
 transition scripts. It does not depend on the AWS root
-([cs-image-system-tf-ebs-instance-plugin](https://github.com/infrastructurebuilder/cs-image-system-3/blob/develop/packages/tf-ebs-instance-plugin/README.md)),
+([cs-image-system-aws-tofu-ebs-instance-plugin](https://github.com/infrastructurebuilder/cs-image-system-3/blob/develop/packages/aws-tofu-ebs-instance-plugin/README.md)),
 which is another subclass of the same bases. The runtime it targets is
 a `gcloud` runtime builder from `cs-image-system-gcloud-runtime-plugin`,
 which supplies the project, region, zone, network and session mechanism.
@@ -38,10 +38,10 @@ The entry point, from [pyproject.toml](pyproject.toml):
 
 ```toml
 [project.entry-points."cs_image_system.plugins.instance"]
-tf-gcp-plugin = "cs_image_system.tf_gcp_plugin.main:initialize"
+gcloud-tofu-plugin = "cs_image_system.gcloud_tofu_plugin.main:initialize"
 ```
 
-`initialize()` in [main.py](src/cs_image_system/tf_gcp_plugin/main.py)
+`initialize()` in [main.py](src/cs_image_system/gcloud_tofu_plugin/main.py)
 returns a `TFGcpTypes` metadata object (plugin metadata version `1`, Python
 `3.13`). The package depends on `cs-image-system-hashicorp-utils` (the
 neutral roots, their models and the version checker) and
@@ -86,7 +86,7 @@ the AWS root installed as well sees no collision.
 ## Models
 
 Source:
-[tf_gcp_models.py](src/cs_image_system/tf_gcp_plugin/tf_gcp_models.py). All
+[tf_gcp_models.py](src/cs_image_system/gcloud_tofu_plugin/tf_gcp_models.py). All
 models are pydantic dataclasses; unknown keys are refused at load, and a
 `parameters:` key is refused with a message naming `variables:`.
 
@@ -239,7 +239,7 @@ what the GCP classes answer and what they leave at the base's default.
 ### `TofuGceInstanceBuilder` (phase `instance-generation`)
 
 Source:
-[tf_gce_instance_builder.py](src/cs_image_system/tf_gcp_plugin/tf_gce_instance_builder.py).
+[tf_gce_instance_builder.py](src/cs_image_system/gcloud_tofu_plugin/tf_gce_instance_builder.py).
 Extends `TofuInstanceBuilderBase`
 ([tofu_instance_builder.py](https://github.com/infrastructurebuilder/cs-image-system-3/blob/develop/packages/tofu-roots/src/cs_image_system/tofu_roots/tofu_instance_builder.py)).
 
@@ -336,7 +336,7 @@ Two consequences of the inheritance:
 ### `TofuGcpStorageBuilder` and its subclasses (phase `storage-generation`)
 
 Source:
-[tf_gcp_storage_builder.py](src/cs_image_system/tf_gcp_plugin/tf_gcp_storage_builder.py).
+[tf_gcp_storage_builder.py](src/cs_image_system/gcloud_tofu_plugin/tf_gcp_storage_builder.py).
 Extends `TofuStorageBuilderBase`
 ([tofu_storage_builder.py](https://github.com/infrastructurebuilder/cs-image-system-3/blob/develop/packages/tofu-roots/src/cs_image_system/tofu_roots/tofu_storage_builder.py));
 the storage state machine, the live/tombstone/archived split, the
@@ -562,7 +562,7 @@ the terraform, provider, variable, backend and remote-state blocks),
 `cs-image-system-gcloud-runtime-plugin` (the runtime model, `gce_name`,
 `gce_label`, `resolve_project`, `make_credentials`),
 `google-cloud-compute>=1.49` and `pydantic>=2.13`. The package does not
-depend on `cs-image-system-tf-ebs-instance-plugin` or on
+depend on `cs-image-system-aws-tofu-ebs-instance-plugin` or on
 `cs-image-system-aws-runtime-plugin`: installing it installs no AWS
 package and no `boto3`. Every test in this repository runs in an
 environment that holds no AWS package at all (its `just test`, and the
@@ -602,7 +602,7 @@ generates no IAM changes anywhere (OPERATIONS, "IAP sessions on GCE").
 plugin emits no credential: the `provider "google"` block carries only
 `project`, `region` and `zone`
 (`google_provider_config()` in
-[tf_gcp_storage_builder.py](src/cs_image_system/tf_gcp_plugin/tf_gcp_storage_builder.py)),
+[tf_gcp_storage_builder.py](src/cs_image_system/gcloud_tofu_plugin/tf_gcp_storage_builder.py)),
 the transition scripts call `gcloud` with `--project` and `--zone` only,
 and the pd state query builds a `DisksClient` with no explicit
 credentials. All three therefore read ADC from the environment:
@@ -1202,12 +1202,12 @@ Failures the code raises:
 - [cs-image-system-tofu-roots](https://github.com/infrastructurebuilder/cs-image-system-3/blob/develop/packages/tofu-roots/README.md#the-terraform-roots):
   the provider-neutral terraform roots these builders subclass, what the
   bases own, the full hook table and the version checker.
-- [cs-image-system-tf-ebs-instance-plugin](https://github.com/infrastructurebuilder/cs-image-system-3/blob/develop/packages/tf-ebs-instance-plugin/README.md):
+- [cs-image-system-aws-tofu-ebs-instance-plugin](https://github.com/infrastructurebuilder/cs-image-system-3/blob/develop/packages/aws-tofu-ebs-instance-plugin/README.md):
   the AWS root on the same bases, with the launch parameters and the
   storage state machine described at length; not a dependency.
-- [cs-image-system-tf-s3-state-plugin](https://github.com/infrastructurebuilder/cs-image-system-3/blob/develop/packages/tf-s3-state-plugin/README.md): the
+- [cs-image-system-aws-state-plugin](https://github.com/infrastructurebuilder/cs-image-system-3/blob/develop/packages/aws-state-plugin/README.md): the
   state backend the live tree's GCP roots use (the fixture's use
-  [gcs-state-plugin](../gcs-state-plugin/README.md)).
+  [gcloud-state-plugin](../gcloud-state-plugin/README.md)).
 - [gcloud-runtime-plugin gcp_runtime_models.py](../gcloud-runtime-plugin/src/cs_image_system/gcloud_runtime/gcp_runtime_models.py)
   and [gcp_packer_source.py](../gcloud-runtime-plugin/src/cs_image_system/gcloud_runtime/gcp_packer_source.py):
   the runtime model this plugin reads and the `gce_name`/`gce_label` rules;

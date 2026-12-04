@@ -15,12 +15,34 @@ Three distributions, released together under one number:
 | Distribution | Import package | Provides | Entry points |
 | --- | --- | --- | --- |
 | [`cs-image-system-gcloud-runtime-plugin`](packages/gcloud-runtime-plugin/README.md) | `cs_image_system.gcloud_runtime` | the `gcloud` runtime type: vendor images resolved by project and family, the `googlecompute` packer source, IAP sessions, the state query and the instance hooks on GCE; the GCP section of the bootstrap; the GCP terraform modules, as package data | `cs_image_system.plugins.runtime`: `gcloud`; `cs_image_system.bootstrap`: `gcp`; `cs_image_system.modules`: `modules` |
-| [`cs-image-system-tf-gcp-plugin`](packages/tf-gcp-plugin/README.md) | `cs_image_system.tf_gcp_plugin` | the OpenTofu builders: the `tofu-gce` instance builder and the `tf-gcp-pd`, `tf-gcp-filestore` and `tf-gcp-gcs` storage builders | `cs_image_system.plugins.instance`: `tf-gcp-plugin` |
-| [`cs-image-system-gcs-state-plugin`](packages/gcs-state-plugin/README.md) | `cs_image_system.gcs_state_plugin` | the `gcs` state backend | `cs_image_system.plugins.state`: `gcs_state_plugin` |
+| [`cs-image-system-gcloud-tofu-plugin`](packages/gcloud-tofu-plugin/README.md) | `cs_image_system.gcloud_tofu_plugin` | the OpenTofu builders: the `tofu-gce` instance builder and the `tf-gcp-pd`, `tf-gcp-filestore` and `tf-gcp-gcs` storage builders | `cs_image_system.plugins.instance`: `gcloud-tofu-plugin` |
+| [`cs-image-system-gcloud-state-plugin`](packages/gcloud-state-plugin/README.md) | `cs_image_system.gcloud_state_plugin` | the `gcs` state backend | `cs_image_system.plugins.state`: `gcloud_state_plugin` |
 
-The Terraform plugin depends on the runtime at the family's exact number;
+The OpenTofu plugin depends on the runtime at the family's exact number;
 each package depends on the parts of the system's SDK it uses (the
 contract, the kit, the Terraform libraries) by range.
+
+Each distribution's namespace, the prefix a configuration may write
+before one of its words, is its name without `cs-image-system-` and
+`-plugin`: `gcloud-runtime`, `gcloud-tofu` and `gcloud-state`. A word
+written qualified (`gcloud-tofu/tofu-gce`, `gcloud-state/gcs`) works as
+the bare word does.
+
+**Renamed on 2026-12-04, from release 0.2.3** (cs-image-system-3
+specification 016), so that the family's three names all begin with
+`gcloud`:
+
+| Before | From 0.2.3 |
+| --- | --- |
+| `cs-image-system-tf-gcp-plugin`, import `cs_image_system.tf_gcp_plugin`, namespace `tf-gcp` | `cs-image-system-gcloud-tofu-plugin`, import `cs_image_system.gcloud_tofu_plugin`, namespace `gcloud-tofu` |
+| `cs-image-system-gcs-state-plugin`, import `cs_image_system.gcs_state_plugin`, namespace `gcs-state` | `cs-image-system-gcloud-state-plugin`, import `cs_image_system.gcloud_state_plugin`, namespace `gcloud-state` |
+
+The old projects keep their last versions on the index and take no
+further release. The type words a configuration writes bare (`tofu-gce`,
+`tf-gcp`, `tf-gcp-pd`, `tf-gcp-filestore`, `tf-gcp-gcs`, `gcs`) did not
+change; only a word written qualified takes the new namespace. An
+environment upgraded in place is reinstalled, or has the two old names
+uninstalled, so that two installed plugins do not register the same words.
 
 ## Installing
 

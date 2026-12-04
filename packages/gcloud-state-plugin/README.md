@@ -1,4 +1,4 @@
-# cs-image-system-gcs-state-plugin
+# cs-image-system-gcloud-state-plugin
 
 The `gcs` **state backend** plugin: a Google Cloud Storage bucket
 as a terraform state backend. It registers one model,
@@ -31,10 +31,10 @@ The system's operations guide says which extra carries which provider:
 
 ```toml
 [project.entry-points."cs_image_system.plugins.state"]
-gcs_state_plugin = "cs_image_system.gcs_state_plugin.main:initialize"
+gcloud_state_plugin = "cs_image_system.gcloud_state_plugin.main:initialize"
 ```
 
-`initialize()` in [main.py](src/cs_image_system/gcs_state_plugin/main.py)
+`initialize()` in [main.py](src/cs_image_system/gcloud_state_plugin/main.py)
 returns a `GcsStateTypes` metadata object (plugin metadata version `1`,
 Python `3.13`) that pairs the model with its builder. The package depends
 on `cs-image-system-contract` and `cs-image-system-base` at its own
@@ -50,7 +50,7 @@ imports.
 ## The model
 
 `GcsStateBuilderModel` in
-[gcs_state_models.py](src/cs_image_system/gcs_state_plugin/gcs_state_models.py)
+[gcs_state_models.py](src/cs_image_system/gcloud_state_plugin/gcs_state_models.py)
 extends `StateBuilderModel`
 ([state_builder.py](https://github.com/infrastructurebuilder/cs-image-system-3/blob/develop/packages/base/src/cs_image_system/base/models/state_builder.py)),
 which adds nothing over `BuilderModel`
@@ -58,14 +58,14 @@ which adds nothing over `BuilderModel`
 except the classification. A state backend has no `runtime` field. Every
 field, with its type and default, is in the configuration reference below.
 `GcsStateBuilder` in
-[gcs_state_builder.py](src/cs_image_system/gcs_state_plugin/gcs_state_builder.py)
+[gcs_state_builder.py](src/cs_image_system/gcloud_state_plugin/gcs_state_builder.py)
 extends `StateBuilderBase` and implements no hooks: it exists so the
 registry can pair the model with a builder class.
 
 ## The kind
 
 `GcsBackendKind` in
-[gcs_state_models.py](src/cs_image_system/gcs_state_plugin/gcs_state_models.py)
+[gcs_state_models.py](src/cs_image_system/gcloud_state_plugin/gcs_state_models.py)
 renders the type for the collector (the contract the S3 plugin's README
 describes under "Adding a backend type"). OpenTofu's `gcs` backend stores a
 root's state as `<prefix>/<terraform workspace>.tfstate`, and the terraform
@@ -459,7 +459,7 @@ meet it: the symptom, what it means, and what to do.
 
 ## Related
 
-- [tf-s3-state-plugin](https://github.com/infrastructurebuilder/cs-image-system-3/blob/develop/packages/tf-s3-state-plugin/README.md): the S3 type, and
+- [aws-state-plugin](https://github.com/infrastructurebuilder/cs-image-system-3/blob/develop/packages/aws-state-plugin/README.md): the S3 type, and
   the recipe for adding a type.
 - [local-state-plugin](https://github.com/infrastructurebuilder/cs-image-system-3/blob/develop/packages/local-state-plugin/README.md): the type that needs
   nothing.

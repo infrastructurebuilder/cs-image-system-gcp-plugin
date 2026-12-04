@@ -17,7 +17,7 @@ from pathlib import Path
 from cs_image_system.base.surface import check
 
 PACKAGE = Path(__file__).resolve().parents[1]
-OWN = ["cs_image_system.gcs_state_plugin"]
+OWN = ["cs_image_system.gcloud_state_plugin"]
 FAMILY: list[str] = []
 #: what the tests may import beside: the core's local backend, which the collision test names
 TESTS_ALSO = ["cs_image_system.local_state_plugin"]

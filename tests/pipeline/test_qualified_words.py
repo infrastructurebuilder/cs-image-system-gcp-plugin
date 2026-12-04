@@ -2,13 +2,13 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
-"""A configuration names the family's words bare or qualified, as before the
-move: the distributions keep their names, so the namespaces derived from
-them (``gcloud-runtime``, ``tf-gcp``, ``gcs-state``) stay, and a tree written
-against the family in cs-image-system-3 loads unchanged (spec 005, story 3).
-Written qualified, the words also run whole and emit exactly what the bare
-words do (cs-image-system-3 specifications 006 and 009, released in its
-0.1.15.dev1)."""
+"""A configuration names the family's words bare or qualified. The
+namespaces are derived from the distributions' names: ``gcloud-runtime``,
+``gcloud-tofu`` and ``gcloud-state`` (cs-image-system-3 specification 016
+renamed the last two); the bare words are unchanged, so a tree written with
+them loads as before. Written qualified, the words also run whole and emit
+exactly what the bare words do (cs-image-system-3 specifications 006 and 009,
+released in its 0.1.15.dev1)."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -22,9 +22,9 @@ from cs_image_system.system import testing as kit
 #: (file under cfg/, list key, builder name, its qualified type)
 QUALIFIED = (
     ("runtime-builders.yml", "runtime_builders", "gcloud-east1", "gcloud-runtime/gcloud"),
-    ("instance-builders.yml", "instance_builders", "tofu-gce", "tf-gcp/tofu-gce"),
-    ("storage-builders.yml", "storage_builders", "gcp-pd", "tf-gcp/tf-gcp-pd"),
-    ("state-backends.yml", "state_backends", "gcs-east1", "gcs-state/gcs"),
+    ("instance-builders.yml", "instance_builders", "tofu-gce", "gcloud-tofu/tofu-gce"),
+    ("storage-builders.yml", "storage_builders", "gcp-pd", "gcloud-tofu/tf-gcp-pd"),
+    ("state-backends.yml", "state_backends", "gcs-east1", "gcloud-state/gcs"),
 )
 
 
@@ -46,9 +46,9 @@ def test_the_family_words_load_bare_and_qualified(tmp_path: Path, monkeypatch, q
     try:
         ctx = run.ctx
         assert type(ctx.runtime_builders["gcloud-east1"]).__module__.startswith("cs_image_system.gcloud_runtime")
-        assert type(ctx.instance_builders["tofu-gce"]).__module__.startswith("cs_image_system.tf_gcp_plugin")
-        assert type(ctx.storage_builders["gcp-pd"]).__module__.startswith("cs_image_system.tf_gcp_plugin")
-        assert type(ctx.state_backends["gcs-east1"]).__module__.startswith("cs_image_system.gcs_state_plugin")
+        assert type(ctx.instance_builders["tofu-gce"]).__module__.startswith("cs_image_system.gcloud_tofu_plugin")
+        assert type(ctx.storage_builders["gcp-pd"]).__module__.startswith("cs_image_system.gcloud_tofu_plugin")
+        assert type(ctx.state_backends["gcs-east1"]).__module__.startswith("cs_image_system.gcloud_state_plugin")
     finally:
         run.restore_cwd()
 

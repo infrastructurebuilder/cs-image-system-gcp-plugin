@@ -372,7 +372,7 @@ def test_gcs_state_lookup_goes_through_gcloud(tmp_path, monkeypatch):
     from types import SimpleNamespace
     run = FixtureRun(tmp_path, monkeypatch)
     try:
-        from cs_image_system.tf_gcp_plugin.tf_gcp_storage_builder import TofuGcsStorageBuilder
+        from cs_image_system.gcloud_tofu_plugin.tf_gcp_storage_builder import TofuGcsStorageBuilder
         builder = run.ctx.storage_builders["gcp-gcs"]
         assert isinstance(builder, TofuGcsStorageBuilder)
         bucket = next(s for s in run.ctx.storages if s.get_name() == "gce_bucket")

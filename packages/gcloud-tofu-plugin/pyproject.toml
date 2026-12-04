@@ -3,8 +3,8 @@
 # SPDX-License-Identifier: Apache-2.0
 
 [project]
-name = "cs-image-system-tf-gcp-plugin"
-version = "0.2.2"
+name = "cs-image-system-gcloud-tofu-plugin"
+version = "0.2.3"
 description = "The OpenTofu plugin for Google Cloud: instances and PD, Filestore and GCS storages as module calls"
 readme = "README.md"
 authors = [{ name = "Mykel Alvis", email = "mykelalvis@infrastructurebuilder.org" }]
@@ -18,7 +18,7 @@ dependencies = [
     "cs-image-system-base>=0.2,<0.3",
     "cs-image-system-hashicorp-utils>=0.2,<0.3",
     "cs-image-system-tofu-roots>=0.2,<0.3",
-    "cs-image-system-gcloud-runtime-plugin==0.2.2",     # the family releases together, under one number
+    "cs-image-system-gcloud-runtime-plugin==0.2.3",     # the family releases together, under one number
     "google-cloud-compute>=1.49",
     "pydantic>=2.13",
 ]
@@ -32,10 +32,10 @@ test = [
 [project.urls]
 Repository = "https://github.com/infrastructurebuilder/cs-image-system-google-cloud"
 Documentation = "https://github.com/infrastructurebuilder/cs-image-system-3/blob/develop/docs/OPERATIONS.md"
-"Package README" = "https://github.com/infrastructurebuilder/cs-image-system-google-cloud/blob/develop/packages/tf-gcp-plugin/README.md"
+"Package README" = "https://github.com/infrastructurebuilder/cs-image-system-google-cloud/blob/develop/packages/gcloud-tofu-plugin/README.md"
 
 [project.entry-points."cs_image_system.plugins.instance"]
-tf-gcp-plugin = "cs_image_system.tf_gcp_plugin.main:initialize"
+gcloud-tofu-plugin = "cs_image_system.gcloud_tofu_plugin.main:initialize"
 
 [build-system]
 requires = ["hatchling"]

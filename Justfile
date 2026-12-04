@@ -8,7 +8,7 @@
 
 set shell := ["bash", "-uc"]
 
-packages := "gcloud-runtime-plugin tf-gcp-plugin gcs-state-plugin"
+packages := "gcloud-runtime-plugin gcloud-tofu-plugin gcloud-state-plugin"
 
 default:
 	@just --list
