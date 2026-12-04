@@ -7,7 +7,7 @@ and its place beside another kind in the collision rule."""
 from __future__ import annotations
 
 from cs_image_system.contract.state import BackendRegistration, StateLocation
-from cs_image_system.gcs_state_plugin.gcs_state_models import GCS_KIND, GcsStateBuilderModel
+from cs_image_system.gcloud_state_plugin.gcs_state_models import GCS_KIND, GcsStateBuilderModel
 from cs_image_system.hashicorp_utils.collector import TerraformCollector
 
 

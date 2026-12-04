@@ -7,8 +7,8 @@ the module call under the item's own labels and the csis_* ones."""
 from types import SimpleNamespace
 from typing import Any, cast
 
-from cs_image_system.tf_gcp_plugin.tf_gcp_models import GcpVariables
-from cs_image_system.tf_gcp_plugin.tf_gcp_storage_builder import TofuGcpStorageBuilder
+from cs_image_system.gcloud_tofu_plugin.tf_gcp_models import GcpVariables
+from cs_image_system.gcloud_tofu_plugin.tf_gcp_storage_builder import TofuGcpStorageBuilder
 
 
 def _storage(name, *, tags=None, groups=None) -> Any:
@@ -36,7 +36,7 @@ def _hooks(cls) -> Any:
 
 
 def test_the_pd_builder_owns_the_by_id_device_name_and_the_block_sequence():
-    from cs_image_system.tf_gcp_plugin.tf_gcp_storage_builder import TofuPdStorageBuilder
+    from cs_image_system.gcloud_tofu_plugin.tf_gcp_storage_builder import TofuPdStorageBuilder
     b = _hooks(TofuPdStorageBuilder)
     # one sanitisation for the attachment's device_name and the mounted path
     assert b.launch_mount(_storage("gce_data"), None, 0) == {"device": "/dev/disk/by-id/google-gce-data"}
@@ -66,7 +66,7 @@ def test_the_pd_builder_owns_the_by_id_device_name_and_the_block_sequence():
 
 
 def test_the_filestore_builder_mounts_over_nfs_and_makes_the_subtree():
-    from cs_image_system.tf_gcp_plugin.tf_gcp_storage_builder import TofuFilestoreStorageBuilder
+    from cs_image_system.gcloud_tofu_plugin.tf_gcp_storage_builder import TofuFilestoreStorageBuilder
     b = _hooks(TofuFilestoreStorageBuilder)
     m = _mount("share", "/mnt/share", "filestore")
     assert b.launch_mount(_storage("share"), None, 0) == {} and b.launch_variables() == ("filestore",)
@@ -89,7 +89,7 @@ def test_the_filestore_builder_mounts_over_nfs_and_makes_the_subtree():
 
 
 def test_the_gcs_builder_mounts_nothing_and_says_so():
-    from cs_image_system.tf_gcp_plugin.tf_gcp_storage_builder import TofuGcsStorageBuilder
+    from cs_image_system.gcloud_tofu_plugin.tf_gcp_storage_builder import TofuGcsStorageBuilder
     b = _hooks(TofuGcsStorageBuilder)
     m = _mount("gce_bucket", "/mnt/bucket", "gcs")
     assert b.launch_mount(_storage("gce_bucket"), None, 0) == {} and b.launch_variables() == ()

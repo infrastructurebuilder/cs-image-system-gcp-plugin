@@ -13,17 +13,17 @@ and a section number below (4.1, 4.5, 5.1.1, 10) is that document's.
 The models are the source of truth:
 [`gcp_runtime_models.py`](../packages/gcloud-runtime-plugin/src/cs_image_system/gcloud_runtime/gcp_runtime_models.py)
 for the runtime and
-[`gcs_state_models.py`](../packages/gcs-state-plugin/src/cs_image_system/gcs_state_plugin/gcs_state_models.py)
+[`gcs_state_models.py`](../packages/gcloud-state-plugin/src/cs_image_system/gcloud_state_plugin/gcs_state_models.py)
 for the backend. The examples are the family's fixture, under
 [`tests/fixture/`](../tests/fixture/). Each package's README gives the
 longer account of what every field feeds, its variations and its
 failures ([gcloud-runtime-plugin](../packages/gcloud-runtime-plugin/README.md),
-[gcs-state-plugin](../packages/gcs-state-plugin/README.md)). The fields
+[gcloud-state-plugin](../packages/gcloud-state-plugin/README.md)). The fields
 of the family's OpenTofu builders (`tofu-gce`, `tf-gcp-pd`,
 `tf-gcp-filestore`, `tf-gcp-gcs`) are rows of the system's shared tables
 in [8.1](https://github.com/infrastructurebuilder/cs-image-system-3/blob/develop/docs/CONFIGURATION.md#81-instance-builders)
 and [8.2](https://github.com/infrastructurebuilder/cs-image-system-3/blob/develop/docs/CONFIGURATION.md#82-storage-builders),
-and the [tf-gcp-plugin README](../packages/tf-gcp-plugin/README.md#configuration-reference)
+and the [gcloud-tofu-plugin README](../packages/gcloud-tofu-plugin/README.md#configuration-reference)
 lists every one of them.
 
 As in the system's reference, an unknown key is an error, `type` is the

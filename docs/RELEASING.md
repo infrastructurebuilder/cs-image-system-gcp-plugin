@@ -66,7 +66,7 @@ repository: the workflow is already written for it.
 
 **Names, not to be mixed up.** The projects on each index are named after
 the packages: **`cs-image-system-gcloud-runtime-plugin`**,
-**`cs-image-system-tf-gcp-plugin`** and **`cs-image-system-gcs-state-plugin`**
+**`cs-image-system-gcloud-tofu-plugin`** and **`cs-image-system-gcloud-state-plugin`**
 (each at `https://pypi.org/project/<name>/` and
 `https://test.pypi.org/project/<name>/`). The repository on GitHub is
 **`cs-image-system-google-cloud`**. There is no index project called
@@ -75,11 +75,18 @@ the repository's name is what the publisher form asks for.
 
 | Name | What it is | Where it is used below |
 | --- | --- | --- |
-| `cs-image-system-gcloud-runtime-plugin`, `cs-image-system-tf-gcp-plugin`, `cs-image-system-gcs-state-plugin` | the three projects on PyPI and TestPyPI (`[project] name` in each `packages/*/pyproject.toml`) | the projects you open to add a publisher, one each |
+| `cs-image-system-gcloud-runtime-plugin`, `cs-image-system-gcloud-tofu-plugin`, `cs-image-system-gcloud-state-plugin` | the three projects on PyPI and TestPyPI (`[project] name` in each `packages/*/pyproject.toml`) | the projects you open to add a publisher, one each |
 | `cs-image-system-google-cloud` | the GitHub repository, under the owner `infrastructurebuilder` | the form's **Repository name** field |
 
-If one of the three is not under **Your projects**, the account signed in
-is not one of its owners; its publisher is added from an account that is.
+If one of the three is not under **Your projects**, either the account
+signed in is not one of its owners, and its publisher is added from an
+account that is, or the index has never held the project. A project the
+index has never held (on TestPyPI, `cs-image-system-gcloud-tofu-plugin` and
+`cs-image-system-gcloud-state-plugin` until their first release, 0.2.3;
+on PyPI, the same two new names until 1.0) is given a **pending publisher**
+instead: open **Your account**, then **Publishing**, and fill in the same
+four values with the project's name. The first upload from the workflow
+creates the project and turns the pending publisher into its own.
 
 ### 1. On PyPI
 
@@ -99,8 +106,8 @@ is not one of its owners; its publisher is added from an account that is.
    | Environment name | `pypi` |
 
 5. Choose **Add**. The publisher is listed under the project's publishers.
-6. Do steps 2 to 5 again for `cs-image-system-tf-gcp-plugin` and for
-   `cs-image-system-gcs-state-plugin`, with the same four values. Each
+6. Do steps 2 to 5 again for `cs-image-system-gcloud-tofu-plugin` and for
+   `cs-image-system-gcloud-state-plugin`, with the same four values. Each
    project needs its own publisher: an upload for a project without one is
    refused.
 
@@ -159,12 +166,12 @@ job), so a fork's tag push does nothing until the fork makes it its own.
 To release a fork under names of its own:
 
 1. **Choose three new distribution names** and write them in each
-   `packages/*/pyproject.toml` (`[project] name`), in the Terraform plugin's
-   exact pin on the runtime (`packages/tf-gcp-plugin/pyproject.toml`, and
+   `packages/*/pyproject.toml` (`[project] name`), in the OpenTofu plugin's
+   exact pin on the runtime (`packages/gcloud-tofu-plugin/pyproject.toml`, and
    the `[[tool.bumpversion.files]]` entry for it in the root
    `pyproject.toml`), and in `NAMES` in [scripts/release](../scripts/release).
    - A name decides its package's **namespace**: the qualified form of its
-     words. Today they are `gcloud-runtime`, `tf-gcp` and `gcs-state`, so a
+     words. Today they are `gcloud-runtime`, `gcloud-tofu` and `gcloud-state`, so a
      tree may write `gcloud-runtime/gcloud`. New names give new namespaces,
      and a tree that wrote the old qualified words must write the new ones
      (`tests/pipeline/test_qualified_words.py` names them). Bare words

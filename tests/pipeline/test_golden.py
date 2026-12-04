@@ -26,7 +26,7 @@ def test_the_fixture_declares_google_cloud_and_nothing_of_another_provider(famil
     family's, and every instance, storage and state builder the family's
     own."""
     ctx = family_run().ctx
-    families = {"gcloud_runtime", "tf_gcp_plugin", "gcs_state_plugin"}
+    families = {"gcloud_runtime", "gcloud_tofu_plugin", "gcloud_state_plugin"}
     assert [type(rb).__module__.split(".")[1] for rb in ctx.runtime_builders.values()] == ["gcloud_runtime"]
     for builders in (ctx.instance_builders, ctx.storage_builders):
         assert {type(b).__module__.split(".")[1] for b in builders.values()} <= families

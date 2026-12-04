@@ -17,7 +17,7 @@ from pathlib import Path
 from cs_image_system.base.surface import check
 
 PACKAGE = Path(__file__).resolve().parents[1]
-OWN = ["cs_image_system.tf_gcp_plugin"]
+OWN = ["cs_image_system.gcloud_tofu_plugin"]
 FAMILY: list[str] = ["cs_image_system.gcloud_runtime"]
 
 
