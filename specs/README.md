@@ -27,7 +27,7 @@ never been run. **Last converge check** is the date of that run, or
 
 | # | Spec | Converged | Serves | Ends in | State | Needs first | Branch | Tasks | Released in | Last converge check |
 | ---: | --- | --- | --- | --- | --- | --- | --- | ---: | --- | --- |
-| 1 | [001 The family's commands wait until what was just published can be installed](001-installable-rule/spec.md) | ❌ | the operator who releases; a plugin author whose CI runs on those pushes | the family's next floor move and release passing with no rerun, the release saying published only once its three packages install | drafted 2026-12-04 ([spec](001-installable-rule/spec.md)) | the Spec Kit setup (merged, `9981fcd`) | `feature/001-installable-rule` |  |  | never |
+| 1 | [001 The family's commands wait until what was just published can be installed](001-installable-rule/spec.md) | ❌ | the operator who releases; a plugin author whose CI runs on those pushes | the family's next floor move and release passing with no rerun, the release saying published only once its three packages install | planned 2026-12-04 ([plan](001-installable-rule/plan.md)) | the Spec Kit setup (merged, `9981fcd`) | `feature/001-installable-rule` |  |  | never |
 
 The repository adopted Spec Kit on 2026-12-04; before that, the family's work was specified in
 cs-image-system-3 (its specifications 005, 006, 009 and 016).
