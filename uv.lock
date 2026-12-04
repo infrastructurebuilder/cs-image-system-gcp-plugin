@@ -441,21 +441,21 @@ wheels = [
 
 [[package]]
 name = "cs-image-system-ansible-plugin"
-version = "0.1.16.dev1"
+version = "0.1.17.dev1"
 source = { registry = "https://test.pypi.org/simple/" }
 dependencies = [
     { name = "cs-image-system-base" },
     { name = "cs-image-system-contract" },
     { name = "pydantic" },
 ]
-sdist = { url = "https://test-files.pythonhosted.org/packages/21/ad/a70c50f3a7a6aecb781c61ce42290f841de6904dd1dc03847dc6b1af25df/cs_image_system_ansible_plugin-0.1.16.dev1.tar.gz", hash = "sha256:c7540d88d32df87ef29585bedd8aac0f2d264a6d662d46020663bf00b32a0419", size = 33556, upload-time = "2026-12-02T23:32:28.673Z" }
+sdist = { url = "https://test-files.pythonhosted.org/packages/09/09/26a4d4b528e896ee99e857dca8e111d25278101fc7264ac0905a70b44cba/cs_image_system_ansible_plugin-0.1.17.dev1.tar.gz", hash = "sha256:73fa63e8afa00fae3a29106b98155192483f9e17d635f39cfd42e5264c03e818", size = 33556, upload-time = "2026-12-04T15:46:43.591Z" }
 wheels = [
-    { url = "https://test-files.pythonhosted.org/packages/ff/23/aea9db9f703244978f9ca23bb192bc2cbcbc5300fa31999a36fc368d9ff7/cs_image_system_ansible_plugin-0.1.16.dev1-py3-none-any.whl", hash = "sha256:f8e9982a0a0f33e40a173441973a5bc64f8c215ad8bb17aecb8f671c1ea74d2f", size = 24053, upload-time = "2026-12-02T23:32:26.823Z" },
+    { url = "https://test-files.pythonhosted.org/packages/c0/b2/407b7e4f3531dcba2132d6f78376f4fd2007b7962c22a38bb3883e4d5e33/cs_image_system_ansible_plugin-0.1.17.dev1-py3-none-any.whl", hash = "sha256:ff16f4960b619bfdd70111cdda9e365774f7f4be418d4db6e84c00776a9a8f48", size = 24055, upload-time = "2026-12-04T15:46:42.386Z" },
 ]
 
 [[package]]
 name = "cs-image-system-base"
-version = "0.2.5"
+version = "0.2.6"
 source = { registry = "https://test.pypi.org/simple/" }
 dependencies = [
     { name = "age" },
@@ -465,23 +465,23 @@ dependencies = [
     { name = "pyyaml" },
     { name = "typer" },
 ]
-sdist = { url = "https://test-files.pythonhosted.org/packages/64/13/f956b81b47c8e65cba761070233b71a13f67b1d2542dd4936aebe2dd122d/cs_image_system_base-0.2.5.tar.gz", hash = "sha256:282e66591854b97419ed6989afe23ef34636a389320880c46ada9158f5ee6420", size = 307573, upload-time = "2026-12-02T14:57:17.222Z" }
+sdist = { url = "https://test-files.pythonhosted.org/packages/50/18/8b40a33b4f147fbee80656b999ff6731596edd860a3a5cec15f00aea0406/cs_image_system_base-0.2.6.tar.gz", hash = "sha256:3ed20a8a85b21b433e9652933918d35dcc5ea2b9574e45e8feb7f745315ee4a8", size = 307624, upload-time = "2026-12-04T15:46:39.799Z" }
 wheels = [
-    { url = "https://test-files.pythonhosted.org/packages/28/c3/4f1714ce35d2859f9af9f2454f3350437d5f7b531baa070948144ac5cc9b/cs_image_system_base-0.2.5-py3-none-any.whl", hash = "sha256:873e278febbb715233c229126debc943d8e0c868a26c29ea6b349b2638efb21e", size = 279731, upload-time = "2026-12-02T14:57:15.795Z" },
+    { url = "https://test-files.pythonhosted.org/packages/b7/31/756665ca81ad3b4b296d96c05f62ceb76678985dea61a3ccd382808d2ee9/cs_image_system_base-0.2.6-py3-none-any.whl", hash = "sha256:50fad7179ad150938c51afe1df1c5c7e978454788c596cfb3691b3bb912de1ed", size = 279725, upload-time = "2026-12-04T15:46:38.36Z" },
 ]
 
 [[package]]
 name = "cs-image-system-bash-mod-plugin"
-version = "0.1.16.dev1"
+version = "0.1.17.dev1"
 source = { registry = "https://test.pypi.org/simple/" }
 dependencies = [
     { name = "cs-image-system-base" },
     { name = "cs-image-system-contract" },
     { name = "pydantic" },
 ]
-sdist = { url = "https://test-files.pythonhosted.org/packages/a7/12/c1c28dd6f6fd0951724abaa78508cfcf3b3af73a46f7e1e474d77501ed59/cs_image_system_bash_mod_plugin-0.1.16.dev1.tar.gz", hash = "sha256:61884b60251d3dacd2d44f056fbcecf30836bfc671a06529e206c7b5e2c54254", size = 38278, upload-time = "2026-12-02T23:32:31.745Z" }
+sdist = { url = "https://test-files.pythonhosted.org/packages/8a/13/34786369db51c4fe820390dc843dc01c7230293047c6a36d403c054998e8/cs_image_system_bash_mod_plugin-0.1.17.dev1.tar.gz", hash = "sha256:70de3a94ecfac0e2e5944d9a206209a1e8dce201fd5a6dbc3eeb34451123299a", size = 38278, upload-time = "2026-12-04T16:20:09.66Z" }
 wheels = [
-    { url = "https://test-files.pythonhosted.org/packages/37/ce/481704477a80dcde3825db2810bd4daf3b84d604419ba4da3319915f9458/cs_image_system_bash_mod_plugin-0.1.16.dev1-py3-none-any.whl", hash = "sha256:0cef61279e97fd779a5ab5cfdd6818f6164330771597338f3ef6d086ebc18cb0", size = 27553, upload-time = "2026-12-02T23:32:30.776Z" },
+    { url = "https://test-files.pythonhosted.org/packages/24/a8/4ab6dbefaee0d6a061bd317269b7e7990d82d650bd3f79c238d99f4ba2b2/cs_image_system_bash_mod_plugin-0.1.17.dev1-py3-none-any.whl", hash = "sha256:6c4373459dd9afc612a24dd86b0d792a86436ed0cfea00696d5f96af5fda3d7c", size = 27557, upload-time = "2026-12-04T16:20:08.507Z" },
 ]
 
 [[package]]
@@ -499,7 +499,7 @@ wheels = [
 
 [[package]]
 name = "cs-image-system-default-os-plugin"
-version = "0.1.16.dev1"
+version = "0.1.17.dev1"
 source = { registry = "https://test.pypi.org/simple/" }
 dependencies = [
     { name = "cs-image-system-base" },
@@ -507,14 +507,14 @@ dependencies = [
     { name = "pydantic" },
     { name = "pyyaml" },
 ]
-sdist = { url = "https://test-files.pythonhosted.org/packages/78/ac/34fb8c4d283749fd2e1a9bf20fbcb67482c15cf2178914338e39fb7d8af5/cs_image_system_default_os_plugin-0.1.16.dev1.tar.gz", hash = "sha256:177acf01f2a964fd69251b1e7cf597d95cee986dd007ba0761eae30203b62ed0", size = 54912, upload-time = "2026-12-02T23:32:34.932Z" }
+sdist = { url = "https://test-files.pythonhosted.org/packages/aa/af/693eeb1d86abf22757f565bfe3643d661d60101423c853c4deddbfe44f2e/cs_image_system_default_os_plugin-0.1.17.dev1.tar.gz", hash = "sha256:66c7b8e73b96ba2aecb38231391b56437f05e8dc6cf35386f2f9135f0b530b03", size = 54905, upload-time = "2026-12-04T16:20:12.694Z" }
 wheels = [
-    { url = "https://test-files.pythonhosted.org/packages/f6/de/2882caeeadbcb17e0552c57e9bbf714d2e131bc24ba08ebb0f19bc45f49c/cs_image_system_default_os_plugin-0.1.16.dev1-py3-none-any.whl", hash = "sha256:dae24fb03dcd765dbfa3fae75bf137a5759cb77d5548a855aff53ec77397bec1", size = 41645, upload-time = "2026-12-02T23:32:33.849Z" },
+    { url = "https://test-files.pythonhosted.org/packages/9b/75/5f5ce48a5f8f4c792fe74cdd496eebde634720c71a707d68afb1e3acd19a/cs_image_system_default_os_plugin-0.1.17.dev1-py3-none-any.whl", hash = "sha256:23563b346d84b724a284a02437f00a63c18491935bd65271d7ea06111ac4b933", size = 41647, upload-time = "2026-12-04T16:20:11.61Z" },
 ]
 
 [[package]]
 name = "cs-image-system-engine"
-version = "0.1.16.dev1"
+version = "0.1.17.dev1"
 source = { registry = "https://test.pypi.org/simple/" }
 dependencies = [
     { name = "cs-image-system-base" },
@@ -525,9 +525,9 @@ dependencies = [
     { name = "pyyaml" },
     { name = "typer" },
 ]
-sdist = { url = "https://test-files.pythonhosted.org/packages/61/2f/7420a075f54e08544e18981ee00dad8de07b3d0a7cea016083164b474237/cs_image_system_engine-0.1.16.dev1.tar.gz", hash = "sha256:3c33560624f5efe390f7dcda41ce4772e28f82edbbc8b483e2d9098063f83008", size = 333831, upload-time = "2026-12-02T23:32:38.641Z" }
+sdist = { url = "https://test-files.pythonhosted.org/packages/c3/7c/ee20b24735c877d945974558f3f1bf46e8ede3c70be124a1faa7517035f1/cs_image_system_engine-0.1.17.dev1.tar.gz", hash = "sha256:5546c31b064140caf9958a05d9661d030ed0de205058c96cde810bd4aff32bb6", size = 337887, upload-time = "2026-12-04T16:20:15.176Z" }
 wheels = [
-    { url = "https://test-files.pythonhosted.org/packages/02/5f/c7db09d845a9ee24f70192768d44ce62f8f33fa329cf6279423047b523e7/cs_image_system_engine-0.1.16.dev1-py3-none-any.whl", hash = "sha256:235d0f1a830a0a4cdf7be14f5328879aa70f94c5c01bb51d65daf932d9c9a076", size = 315796, upload-time = "2026-12-02T23:32:37.117Z" },
+    { url = "https://test-files.pythonhosted.org/packages/88/97/be8575a75426064b40afad7ddebb95226a83c4e9be5f68e174b395524166/cs_image_system_engine-0.1.17.dev1-py3-none-any.whl", hash = "sha256:0d4eb7597aa7a718d38bb8e4a3ac5394c5153b18359e5e02b4e190fb0d4fd8e9", size = 318163, upload-time = "2026-12-04T16:20:14.076Z" },
 ]
 
 [[package]]
@@ -658,26 +658,26 @@ index-pins = [
 [package.metadata.requires-dev]
 dev = [
     { name = "bump-my-version", specifier = ">=1.2" },
-    { name = "cs-image-system-ansible-plugin", specifier = ">=0.1.15.dev1,<0.2", index = "https://test.pypi.org/simple/" },
-    { name = "cs-image-system-bash-mod-plugin", specifier = ">=0.1.15.dev1,<0.2", index = "https://test.pypi.org/simple/" },
-    { name = "cs-image-system-default-os-plugin", specifier = ">=0.1.15.dev1,<0.2", index = "https://test.pypi.org/simple/" },
+    { name = "cs-image-system-ansible-plugin", specifier = ">=0.1.17.dev1,<0.2", index = "https://test.pypi.org/simple/" },
+    { name = "cs-image-system-bash-mod-plugin", specifier = ">=0.1.17.dev1,<0.2", index = "https://test.pypi.org/simple/" },
+    { name = "cs-image-system-default-os-plugin", specifier = ">=0.1.17.dev1,<0.2", index = "https://test.pypi.org/simple/" },
     { name = "cs-image-system-gcloud-runtime-plugin", extras = ["test"], editable = "packages/gcloud-runtime-plugin" },
     { name = "cs-image-system-gcloud-state-plugin", extras = ["test"], editable = "packages/gcloud-state-plugin" },
     { name = "cs-image-system-gcloud-tofu-plugin", extras = ["test"], editable = "packages/gcloud-tofu-plugin" },
-    { name = "cs-image-system-local-state-plugin", specifier = ">=0.1.15.dev1,<0.2", index = "https://test.pypi.org/simple/" },
-    { name = "cs-image-system-packer-plugin", specifier = ">=0.1.15.dev1,<0.2", index = "https://test.pypi.org/simple/" },
-    { name = "cs-image-system-posix-identity-plugin", specifier = ">=0.1.15.dev1,<0.2", index = "https://test.pypi.org/simple/" },
-    { name = "cs-image-system-system", extras = ["testing"], specifier = ">=0.1.15.dev1,<0.2", index = "https://test.pypi.org/simple/" },
+    { name = "cs-image-system-local-state-plugin", specifier = ">=0.1.17.dev1,<0.2", index = "https://test.pypi.org/simple/" },
+    { name = "cs-image-system-packer-plugin", specifier = ">=0.1.17.dev1,<0.2", index = "https://test.pypi.org/simple/" },
+    { name = "cs-image-system-posix-identity-plugin", specifier = ">=0.1.17.dev1,<0.2", index = "https://test.pypi.org/simple/" },
+    { name = "cs-image-system-system", extras = ["testing"], specifier = ">=0.1.17.dev1,<0.2", index = "https://test.pypi.org/simple/" },
     { name = "pyright", specifier = ">=1.1.390" },
     { name = "pytest", specifier = ">=8.3" },
     { name = "reuse", specifier = ">=6.2.0" },
     { name = "ruff", specifier = ">=0.15" },
 ]
-index-pins = [{ name = "cs-image-system-engine", specifier = ">=0.1.15.dev1,<0.2", index = "https://test.pypi.org/simple/" }]
+index-pins = [{ name = "cs-image-system-engine", specifier = ">=0.1.17.dev1,<0.2", index = "https://test.pypi.org/simple/" }]
 
 [[package]]
 name = "cs-image-system-hashicorp-utils"
-version = "0.2.4"
+version = "0.2.5"
 source = { registry = "https://test.pypi.org/simple/" }
 dependencies = [
     { name = "cs-image-system-contract" },
@@ -685,28 +685,28 @@ dependencies = [
     { name = "pydantic" },
     { name = "python-hcl2" },
 ]
-sdist = { url = "https://test-files.pythonhosted.org/packages/63/38/edd099c1fe7e227e90fcfa364926d68e10c1a85d855186e5a97f390cd26f/cs_image_system_hashicorp_utils-0.2.4.tar.gz", hash = "sha256:67f1bd119d85b277688b54c827e079cc0634d4b86db62aa580394c227fd24ea7", size = 54535, upload-time = "2026-12-02T14:57:29.081Z" }
+sdist = { url = "https://test-files.pythonhosted.org/packages/53/27/9fe14b174f6e1c9212c0df768efe9d4faf6cefdc6f9f7e6bfeccd429b6d4/cs_image_system_hashicorp_utils-0.2.5.tar.gz", hash = "sha256:1b10c5335979213ca1373789e0163719a5d3b9f1a791b98731fadbe67f6072c9", size = 54530, upload-time = "2026-12-04T16:20:17.818Z" }
 wheels = [
-    { url = "https://test-files.pythonhosted.org/packages/03/26/3b970e3706cfd4b6ce4e16696c2fa816337f75fd85512f4128609dba05b1/cs_image_system_hashicorp_utils-0.2.4-py3-none-any.whl", hash = "sha256:1e1b0fdac8d9f8b29f8318a33c359ee0239e8258fda0304d4797981970b07502", size = 40131, upload-time = "2026-12-02T14:57:28.148Z" },
+    { url = "https://test-files.pythonhosted.org/packages/2f/35/5fe2f368b00fec9ff7f372480f948717c53703262ae33f749fc0a6db16e7/cs_image_system_hashicorp_utils-0.2.5-py3-none-any.whl", hash = "sha256:a2ccc8cc29cb30257fe5027eb246d6915918e673e2c87a906b6f4c6e6a77b443", size = 40133, upload-time = "2026-12-04T16:20:16.701Z" },
 ]
 
 [[package]]
 name = "cs-image-system-local-state-plugin"
-version = "0.1.16.dev1"
+version = "0.1.17.dev1"
 source = { registry = "https://test.pypi.org/simple/" }
 dependencies = [
     { name = "cs-image-system-base" },
     { name = "cs-image-system-contract" },
     { name = "pydantic" },
 ]
-sdist = { url = "https://test-files.pythonhosted.org/packages/c0/18/a95d0cf4791a25e46debb14f5d0e88d0d57e4b4d4c6982ce2cca54eb662f/cs_image_system_local_state_plugin-0.1.16.dev1.tar.gz", hash = "sha256:02206bef66380c340f6dd873931b375b51a22f75576c51a191c5ae000ba57ca1", size = 30020, upload-time = "2026-12-02T23:32:46.986Z" }
+sdist = { url = "https://test-files.pythonhosted.org/packages/b2/62/f02cb5dba4d312ac576fd1ae236fa924580b0090b50a82f921609e9e1c47/cs_image_system_local_state_plugin-0.1.17.dev1.tar.gz", hash = "sha256:d6dfb2d4ae94fbbb24f9ab07fb66bdf35a3bb67572dd3960874e84473eb4a55a", size = 30012, upload-time = "2026-12-04T16:20:22.592Z" }
 wheels = [
-    { url = "https://test-files.pythonhosted.org/packages/ad/05/4a416ea989df9d1e6eed229e109535db5ba971dac11a30cffdab61c7f5ee/cs_image_system_local_state_plugin-0.1.16.dev1-py3-none-any.whl", hash = "sha256:9357be78370dcf9ceef067f0316219b0a3db43295808b54c16c65de11c46b432", size = 20833, upload-time = "2026-12-02T23:32:45.232Z" },
+    { url = "https://test-files.pythonhosted.org/packages/ac/e6/b582c86affb5225a397c23dbf510f145b1d52f4cad70141a48d0547ea425/cs_image_system_local_state_plugin-0.1.17.dev1-py3-none-any.whl", hash = "sha256:39835aa379e2c65b8d9437f338ce04e2a2f5871e01e3b58ce851193bb0b85f17", size = 20838, upload-time = "2026-12-04T16:20:21.698Z" },
 ]
 
 [[package]]
 name = "cs-image-system-packer-plugin"
-version = "0.1.16.dev1"
+version = "0.1.17.dev1"
 source = { registry = "https://test.pypi.org/simple/" }
 dependencies = [
     { name = "cs-image-system-base" },
@@ -717,28 +717,28 @@ dependencies = [
     { name = "python-hcl2" },
     { name = "pyyaml" },
 ]
-sdist = { url = "https://test-files.pythonhosted.org/packages/63/ef/15f2a026968c5db9ba868891cf10f3c7d1b5773d74ea070e5f9a34e24f7a/cs_image_system_packer_plugin-0.1.16.dev1.tar.gz", hash = "sha256:c4a33168f34fd1ed5f87849359651240712de4af0751fa97b0bea7525f435218", size = 62662, upload-time = "2026-12-02T23:32:51.055Z" }
+sdist = { url = "https://test-files.pythonhosted.org/packages/e8/bd/9c54c4a184646974bf55c626f4a7c25361f23a147733b559c27f93ed5f5a/cs_image_system_packer_plugin-0.1.17.dev1.tar.gz", hash = "sha256:754854bad4a2607213be6a57967b837520316dd22c1fcf215f102e073cce88d5", size = 62662, upload-time = "2026-12-04T16:20:25.202Z" }
 wheels = [
-    { url = "https://test-files.pythonhosted.org/packages/fe/c0/d9fcf027c0b8c253caccc292b17bfbdf75bd1ae161bb36c012df7285924d/cs_image_system_packer_plugin-0.1.16.dev1-py3-none-any.whl", hash = "sha256:65eebf5df214730aa8f3a77c53dae763133a75916a630727ad1fbe889786d886", size = 48363, upload-time = "2026-12-02T23:32:49.934Z" },
+    { url = "https://test-files.pythonhosted.org/packages/1c/8c/dd0e39378aef13e31e6ede2f6c6b7d5c5078a25b29bfd243a17039155f19/cs_image_system_packer_plugin-0.1.17.dev1-py3-none-any.whl", hash = "sha256:5d07c3fb111b4e135079d417cf62bbe8b49cdd83c74ed308d5e098e5f357a4c7", size = 48366, upload-time = "2026-12-04T16:20:23.99Z" },
 ]
 
 [[package]]
 name = "cs-image-system-posix-identity-plugin"
-version = "0.1.16.dev1"
+version = "0.1.17.dev1"
 source = { registry = "https://test.pypi.org/simple/" }
 dependencies = [
     { name = "cs-image-system-base" },
     { name = "cs-image-system-contract" },
     { name = "pydantic" },
 ]
-sdist = { url = "https://test-files.pythonhosted.org/packages/ef/cc/9effcb8f353d83797fefa44803fe0ebabd23742e7aa0d6cd529e9f60d13f/cs_image_system_posix_identity_plugin-0.1.16.dev1.tar.gz", hash = "sha256:d4dc3f22119fe6b5cd1e553f2de31e967a4260f84b0c2b7d63ccbdc4f9280e83", size = 25864, upload-time = "2026-12-02T23:32:54.325Z" }
+sdist = { url = "https://test-files.pythonhosted.org/packages/80/df/dc274b584a5f48db72641093513a7b1b6a4be96ab10035239de8256a025a/cs_image_system_posix_identity_plugin-0.1.17.dev1.tar.gz", hash = "sha256:61e8b79a871b3c6b88561306f7382ec43caa2ee10f2da1fb63c7b6ca2139e0b9", size = 25858, upload-time = "2026-12-04T16:20:27.369Z" }
 wheels = [
-    { url = "https://test-files.pythonhosted.org/packages/dd/2b/faa17b61d356e82f0ec1e23656ecd8d62789d5b637fe9db8a9d0cc299511/cs_image_system_posix_identity_plugin-0.1.16.dev1-py3-none-any.whl", hash = "sha256:951e07e7f72ec6cebd714c59a8660afab56d2e800169c0ed89731f2ef9212bc4", size = 29027, upload-time = "2026-12-02T23:32:53.172Z" },
+    { url = "https://test-files.pythonhosted.org/packages/9f/04/6fbfd60c389e8c356a4e9fa30f073c691cfb0f27f2ecd29f7646c4ba8b26/cs_image_system_posix_identity_plugin-0.1.17.dev1-py3-none-any.whl", hash = "sha256:ae75e8e4bffbddbe65e52fdfbb5ad31f689e53d3cf1a13b87d22473b1c56cde4", size = 29029, upload-time = "2026-12-04T16:20:26.535Z" },
 ]
 
 [[package]]
 name = "cs-image-system-system"
-version = "0.1.16.dev1"
+version = "0.1.17.dev1"
 source = { registry = "https://test.pypi.org/simple/" }
 dependencies = [
     { name = "cs-image-system-base" },
@@ -749,9 +749,9 @@ dependencies = [
     { name = "rich" },
     { name = "typer" },
 ]
-sdist = { url = "https://test-files.pythonhosted.org/packages/f8/4d/2174d544e02117bfda17fead46c5f59f3f01abe39a420d218258fcced872/cs_image_system_system-0.1.16.dev1.tar.gz", hash = "sha256:f5dd56780f6c5eb53deba6eb16bc584f472bb55763610c064d6d2227a34d49ea", size = 288563, upload-time = "2026-12-02T23:32:57.724Z" }
+sdist = { url = "https://test-files.pythonhosted.org/packages/ad/cc/4aad759b86c14b742f0317549ba558011991b58e23fb6e554af92468a915/cs_image_system_system-0.1.17.dev1.tar.gz", hash = "sha256:42dca58c61f7e44939bd0d8747a8d787801234e1f68c4c4622dbbc351fe02693", size = 288811, upload-time = "2026-12-04T16:20:29.991Z" }
 wheels = [
-    { url = "https://test-files.pythonhosted.org/packages/67/4f/1e287f28806fe1fd415429ea6edc16411e985ed0e8d1aba52dd80b31f3ae/cs_image_system_system-0.1.16.dev1-py3-none-any.whl", hash = "sha256:8492fe20e6f6856f1f77875d97033989b769597bb75fe8672ceaa075004d10dc", size = 315991, upload-time = "2026-12-02T23:32:56.557Z" },
+    { url = "https://test-files.pythonhosted.org/packages/a9/11/98aabb6e44df69490cf913ceddc640b4fa9382c51b0ec2f4e6dad1d2a786/cs_image_system_system-0.1.17.dev1-py3-none-any.whl", hash = "sha256:74e26e1839af393e04c37c9e122a1cc61840501212fab042bc564a25726475a5", size = 316243, upload-time = "2026-12-04T16:20:28.572Z" },
 ]
 
 [package.optional-dependencies]
@@ -761,7 +761,7 @@ testing = [
 
 [[package]]
 name = "cs-image-system-tofu-roots"
-version = "0.2.4"
+version = "0.2.5"
 source = { registry = "https://test.pypi.org/simple/" }
 dependencies = [
     { name = "cs-image-system-base" },
@@ -769,9 +769,9 @@ dependencies = [
     { name = "cs-image-system-hashicorp-utils" },
     { name = "pydantic" },
 ]
-sdist = { url = "https://test-files.pythonhosted.org/packages/50/a9/bf9b44b23ddb717092fa0db44438b37a9bba45c55082098429fcac6c5ea3/cs_image_system_tofu_roots-0.2.4.tar.gz", hash = "sha256:44996e8f62d4246b9f3cd7927d7078cf3748f658336e99c8f3b7a7bb73a108a8", size = 71309, upload-time = "2026-12-02T14:57:45.221Z" }
+sdist = { url = "https://test-files.pythonhosted.org/packages/1b/b0/d410dc810b0e75540f8231bb8133ca46ad44794ec4430b0d3994e268476d/cs_image_system_tofu_roots-0.2.5.tar.gz", hash = "sha256:993fe1e8164d2f77b35e9cfb538b9eef9fa9efeab4151384eef0d195542a5189", size = 71320, upload-time = "2026-12-04T16:20:32.505Z" }
 wheels = [
-    { url = "https://test-files.pythonhosted.org/packages/a5/4d/0a1219ce43bbd9348db85de4b39802e8eeb12317503c9630409e4a215829/cs_image_system_tofu_roots-0.2.4-py3-none-any.whl", hash = "sha256:d51a89d09c990f7c67dd81c33eeb8da0d2237b2076cb96d02a745bb19ec64789", size = 53129, upload-time = "2026-12-02T14:57:44.285Z" },
+    { url = "https://test-files.pythonhosted.org/packages/d0/23/69c7c188acd1a2f536c7c6341a6b00d612498e13d9f2c652a4d4de6d70be/cs_image_system_tofu_roots-0.2.5-py3-none-any.whl", hash = "sha256:1f727358da9127f7dff9e66fa3cc59506019a26167282d390c36b7810220f0ca", size = 53135, upload-time = "2026-12-04T16:20:31.57Z" },
 ]
 
 [[package]]

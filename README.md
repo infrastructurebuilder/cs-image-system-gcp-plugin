@@ -107,15 +107,17 @@ Pushing the tag publishes the release: the `Publish` workflow uploads the
 three to TestPyPI (alone until 1.0: PyPI keeps its last versions), by trusted
 publishing, so no upload token is stored anywhere.
 [docs/RELEASING.md](docs/RELEASING.md) says how that trust is set up on
-each index and in the repository, and what a fork must change to publish
-under names of its own.
+each index and in the repository, how a project new to the index is
+created (by one upload with an Owner's token, typed and stored nowhere),
+and what a fork must change to publish under names of its own.
 
 ## Documents
 
 - [docs/CONFIGURATION.md](docs/CONFIGURATION.md): the fields of the
   `gcloud` runtime and the `gcs` state backend, the one source for them.
 - [docs/RELEASING.md](docs/RELEASING.md): how a release is cut and
-  published, setting up trusted publishing, and releasing a fork.
+  published, setting up trusted publishing, creating a project new to the
+  index, and releasing a fork.
 - The package READMEs, linked in the table above: each package in depth,
   from what it registers to how it fails.
 - The system's documents for everything else: the

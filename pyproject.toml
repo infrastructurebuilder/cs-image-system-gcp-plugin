@@ -28,16 +28,17 @@ dev = [
     "cs-image-system-gcloud-tofu-plugin[test]",
     "cs-image-system-gcloud-state-plugin[test]",
     # the pipeline suite (tests/): the command line and its test kit, and the core plugins its
-    # fixture declares, from the index, by the range of the system's line, from 0.1.15.dev1, the
-    # release whose qualified runtime and builder words emit as the bare ones do (its specs 006
-    # and 009; tests/pipeline/test_qualified_words.py runs a whole tree with them)
-    "cs-image-system-system[testing]>=0.1.15.dev1,<0.2",
-    "cs-image-system-packer-plugin>=0.1.15.dev1,<0.2",
-    "cs-image-system-ansible-plugin>=0.1.15.dev1,<0.2",
-    "cs-image-system-bash-mod-plugin>=0.1.15.dev1,<0.2",
-    "cs-image-system-default-os-plugin>=0.1.15.dev1,<0.2",
-    "cs-image-system-local-state-plugin>=0.1.15.dev1,<0.2",
-    "cs-image-system-posix-identity-plugin>=0.1.15.dev1,<0.2",
+    # fixture declares, from the index, by the range of the system's line, from 0.1.17.dev1, the
+    # release that refuses a former namespace naming the Google Cloud family's new one (its spec
+    # 016), after 0.1.15.dev1's qualified runtime and builder words emitting as the bare ones do
+    # (its specs 006 and 009); tests/pipeline/test_qualified_words.py proves both
+    "cs-image-system-system[testing]>=0.1.17.dev1,<0.2",
+    "cs-image-system-packer-plugin>=0.1.17.dev1,<0.2",
+    "cs-image-system-ansible-plugin>=0.1.17.dev1,<0.2",
+    "cs-image-system-bash-mod-plugin>=0.1.17.dev1,<0.2",
+    "cs-image-system-default-os-plugin>=0.1.17.dev1,<0.2",
+    "cs-image-system-local-state-plugin>=0.1.17.dev1,<0.2",
+    "cs-image-system-posix-identity-plugin>=0.1.17.dev1,<0.2",
     "pytest>=8.3",
     "ruff>=0.15",
     "pyright>=1.1.390",
@@ -49,7 +50,7 @@ dev = [
 # engine), named here so the TestPyPI source under [tool.uv.sources] applies to them too;
 # by the range of the system's line, and never installed for themselves
 index-pins = [
-    "cs-image-system-engine>=0.1.15.dev1,<0.2",
+    "cs-image-system-engine>=0.1.17.dev1,<0.2",
 ]
 
 [tool.uv]
