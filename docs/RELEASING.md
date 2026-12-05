@@ -1,19 +1,51 @@
 # Releasing the Google Cloud family
 
 A release of the family's three distributions, under its one number, takes
-two commands and no secret:
+three commands and no secret:
 
 ```sh
 just release <part|version>         # full-test, then a commit and the tag v<version>
 git push origin HEAD v<version>     # the tag's push publishes the three
+just published <version>            # waits until the three can be installed
 ```
 
 The first runs on the operator's machine. It checks that the version is new
-on both indexes for all three, runs `just full-test`, builds, commits if
-anything changed, and tags. The second hands the tag to GitHub, and the
-`Publish` workflow
+on both indexes for all three, waits until the system's releases the
+family's floors name can be installed from TestPyPI, runs `just full-test`,
+builds, commits if anything changed, and tags. The second hands the tag to
+GitHub, and the `Publish` workflow
 ([.github/workflows/publish.yml](../.github/workflows/publish.yml)) uploads
-the three builds to TestPyPI.
+the three builds to TestPyPI. The third waits, an hour at most, until the
+three at the new version can be installed from TestPyPI, and only then
+says the release is published; the system's next lock or take of them can
+follow at once.
+
+**TestPyPI lists a release minutes before it can install it.** Its pages
+are cached, and one cache node answers ahead of another. So whatever
+here asks TestPyPI for something just published first waits until it is
+*installable*: [scripts/installable](../scripts/installable) asks `uv`
+itself, afresh and installing nothing, every 30 seconds, until it says yes
+twice in a row, saying what it waits for, and stops at its bound naming the
+package and the installer's reason. What each waits for:
+
+- `just release`: the floors (the root manifest's lower bounds on the
+  system's packages), 10 minutes at most, before it bumps or locks.
+- `just published <version>`: the family's three at the version, an hour.
+- `just lock`: the floors, 10 minutes, then it locks.
+- `just init` (which CI runs, and `just release` before anything): every
+  version `uv.lock` takes from TestPyPI, each asked alone, 10 minutes,
+  then it installs the lock (the lock already meets the floors).
+- `just lock-upgrade`: the newest release each of the manifest's ranges
+  allows (the ranges as written, each asked alone, so a release TestPyPI
+  lists but does not yet serve is waited for); then, after it upgrades
+  the lock, every version the new lock takes from TestPyPI; 10 minutes
+  each. At that last bound it says `uv.lock` is already rewritten. It
+  does not wait for the floors: an upgrade installs none of them. A release TestPyPI has not listed at all is not
+  waited for, since nothing says it exists: the upgrade may keep an older
+  one, and a later `just lock-upgrade` picks it up.
+
+None of them is rerun by hand for TestPyPI's lag, and nothing retries a
+push, a tag, an upload or a commit.
 
 **Until 1.0 every release goes to TestPyPI alone**, by the operator's
 standing decision (cs-image-system-3 specification 013): `just release`
@@ -210,7 +242,9 @@ So a project new to the index is created by an Owner, with a token:
    index's pages have not yet caught up with the token's upload; wait a
    minute and rerun it again.
 
-From then on the project publishes on the tag's push like the others.
+Then `just published <version>` waits for all three, the new project
+among them, as after any release. From then on the project publishes on
+the tag's push like the others.
 
 The steps above are written for TestPyPI. On PyPI (at 1.0, for
 `cs-image-system-gcloud-tofu-plugin` and
