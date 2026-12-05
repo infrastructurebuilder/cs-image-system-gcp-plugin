@@ -83,10 +83,14 @@ installed, asked of `uv` itself twice in a row
 - `just init` (which CI runs) waits for every version `uv.lock` takes
   from TestPyPI (what it installs; the lock already meets the floors),
   then installs the lock.
-- `just lock-upgrade` waits for the floors, upgrades the lock, then waits
-  for every version the new lock takes from TestPyPI. A release TestPyPI
-  has not listed yet is not waited for, since nothing says which release
-  is the newest: the upgrade may still keep an older one, and a later
+- `just lock-upgrade` waits for the newest release each of the manifest's
+  ranges allows (the ranges as written, so one TestPyPI lists but does
+  not yet serve is waited for), upgrades the lock, then waits for every
+  version the new lock takes from TestPyPI; at that last bound it says
+  `uv.lock` is already rewritten. It does not wait for the floors: an
+  upgrade installs none of them. A release
+  TestPyPI has not listed at all is not waited for, since nothing says it
+  exists: the upgrade may keep an older one, and a later
   `just lock-upgrade` picks it up.
 
 After a release, `just published <version>` waits for the family's own

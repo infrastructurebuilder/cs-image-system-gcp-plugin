@@ -6,8 +6,8 @@
 """Can what was just published be installed from TestPyPI now? (specification 001)
 
     uv run --no-sync python scripts/installable [--no-deps] <requirement>...
-    uv run --no-sync python scripts/installable --wait <minutes> [--no-deps] <requirement>...
-    uv run --no-sync python scripts/installable --floors | --locked
+    uv run --no-sync python scripts/installable --wait <minutes> [--wrote <file>] [--no-deps] <requirement>...
+    uv run --no-sync python scripts/installable --floors | --ranges | --locked
 
 TestPyPI lists a release minutes before every one of its files can be
 installed, so the question is the installer's own: `uv pip install --dry-run`,
@@ -26,9 +26,14 @@ requirements alone, not what they depend on.
 `--wait` asks every 30 seconds (INSTALLABLE_INTERVAL, a plain number of
 seconds, overrides) until two yes answers in a row, saying a line each time
 the reason changes; at its bound it exits 1 with the last reason, having
-changed nothing. `--floors` prints the root manifest's lower bounds on the
+changed nothing; `--wrote <file>` is for a caller that has already changed
+something (`just lock-upgrade` has rewritten uv.lock): the bound's line then
+says that file is already written instead. `--floors` prints the root manifest's lower bounds on the
 system's packages (`cs-image-system-*`), each as `<name>==<floor>`, the
-requirements the locks and the release wait for. `--locked` prints the lock's
+requirements the locks and the release wait for. `--ranges` prints the same
+requirements as written, without extras or markers (`<name>>=<floor>,<...>`),
+which `just lock-upgrade` waits for, asked with `--no-deps`, before it upgrades:
+uv asks for the newest each range allows. `--locked` prints the lock's
 packages whose source is the TestPyPI index, each as `<name>==<locked version>`,
 which `just init` and `just lock-upgrade` wait for, asked with `--no-deps`.
 Standard library only: `just init` runs it before the environment holds anything.
@@ -81,8 +86,9 @@ def locked() -> list[str]:
     return list(dict.fromkeys(out))
 
 
-def floors() -> list[str]:
-    """The root manifest's requirements on the system's packages with a lower bound, as `<name>==<floor>`."""
+def floors(as_written: bool = False) -> list[str]:
+    """The root manifest's requirements on the system's packages with a lower bound, as `<name>==<floor>`,
+    or ``as_written``, its range without extras or markers (`<name>>=<floor>,<...>`)."""
     data = manifest()
     groups = [data.get("project", {}).get("dependencies", []), *data.get("dependency-groups", {}).values()]
     out: list[str] = []
@@ -91,9 +97,11 @@ def floors() -> list[str]:
         if not found:
             continue
         name = re.sub(r"[-_.]+", "-", found[1]).lower()
-        bound = [m[1] for spec in found[2].split(",") if (m := FLOOR.match(spec))]
-        if name.startswith("cs-image-system-") and bound and f"{name}=={bound[0]}" not in out:
-            out.append(f"{name}=={bound[0]}")
+        specs = [spec.replace(" ", "") for spec in found[2].split(",") if spec.strip()]
+        bound = [m[1] for spec in specs if (m := FLOOR.match(spec))]
+        wanted = f"{name}{','.join(specs)}" if as_written else f"{name}=={bound[0]}" if bound else ""
+        if name.startswith("cs-image-system-") and bound and wanted not in out:
+            out.append(wanted)
     return out
 
 
@@ -122,7 +130,7 @@ def told(code: int, reason: str) -> str:
     return f"TestPyPI did not answer: {reason}" if code == 2 else f"not yet: {reason}"
 
 
-def wait(minutes: float, interval: float, requirements: list[str]) -> int:
+def wait(minutes: float, interval: float, requirements: list[str], wrote: str = "") -> int:
     """Asks until two yes answers in a row, within ``minutes``; a line each time the reason changes."""
     wanted = " ".join(r for r in requirements if r != "--no-deps")   # `--no-deps`, when given, leads the list
     deadline = time.monotonic() + minutes * 60
@@ -144,23 +152,27 @@ def wait(minutes: float, interval: float, requirements: list[str]) -> int:
             last = (code, reason)
         if time.monotonic() + interval > deadline:
             why = told(*last) if last[1] else "installable once, not yet twice in a row"
-            say(f"{wanted}: not installable within {minutes:g} minutes; nothing was changed: {why}")
+            changed = f"{wrote} is already written (the caller's change stands)" if wrote else "nothing was changed"
+            say(f"{wanted}: not installable within {minutes:g} minutes: {why}; {changed}")
             return 1
         time.sleep(interval)
 
 
 def main(argv: list[str]) -> int:
     usage = __doc__.strip().splitlines()[2:5]
-    if argv in (["--floors"], ["--locked"]):
-        print("\n".join(floors() if argv == ["--floors"] else locked()))
+    if argv in (["--floors"], ["--ranges"], ["--locked"]):
+        print("\n".join(locked() if argv == ["--locked"] else floors(as_written=argv == ["--ranges"])))
         return 0
     interval = os.environ.get("INSTALLABLE_INTERVAL", "30")
     if argv[:1] == ["--wait"]:
-        if len(argv) < 3 or argv[2:] == ["--no-deps"] or not NUMBER.match(argv[1]) or not NUMBER.match(interval):
-            say(f"--wait takes a number of minutes and requirements; INSTALLABLE_INTERVAL ({interval!r}) a plain "
-                "number of seconds", err=True)
+        wrote = argv[3] if argv[2:3] == ["--wrote"] and len(argv) > 3 else ""
+        rest = argv[4:] if wrote else argv[2:]
+        if (not rest or rest == ["--no-deps"] or rest[0] == "--wrote" or not NUMBER.match(argv[1])
+                or not NUMBER.match(interval)):
+            say(f"--wait takes a number of minutes, an optional --wrote <file>, and requirements; INSTALLABLE_INTERVAL "
+                f"({interval!r}) a plain number of seconds", err=True)
             return 3
-        return wait(float(argv[1]), float(interval), argv[2:])
+        return wait(float(argv[1]), float(interval), rest, wrote)
     if not argv or argv == ["--no-deps"] or argv[0].startswith("-") and argv[0] != "--no-deps":
         print("\n".join(line.strip() for line in usage), file=sys.stderr)
         return 3

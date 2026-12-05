@@ -220,6 +220,10 @@ pins = ["cs-image-system-engine<0.2,>=0.1.17.dev1"]
     assert done.returncode == 0, done.stderr
     assert done.stdout.split() == ["cs-image-system-contract==0.5", "cs-image-system-system==0.1.17.dev1",
                                    "cs-image-system-kit==0.2.5", "cs-image-system-engine==0.1.17.dev1"]
+    done = _run(tmp_path, "--ranges", script=tmp_path / "scripts" / "installable")
+    assert done.returncode == 0, done.stderr
+    assert done.stdout.split() == ["cs-image-system-contract>=0.5", "cs-image-system-system>=0.1.17.dev1,<0.2",
+                                   "cs-image-system-kit>=0.2.5", "cs-image-system-engine<0.2,>=0.1.17.dev1"]
     assert _asks(tmp_path) == []
 
 
@@ -313,26 +317,52 @@ def test_init_waits_for_what_the_lock_names_not_the_floors_then_syncs(tmp_path):
     assert argvs[-1] == ["sync", "--locked", "--all-extras"]
 
 
-def test_lock_upgrade_waits_for_the_floors_then_for_what_the_new_lock_names(tmp_path):
+def test_lock_upgrade_waits_for_the_ranges_then_what_the_new_lock_names_not_the_floors(tmp_path):
     done = _just(tmp_path, "lock-upgrade")
     assert done.returncode == 0, done.stdout + done.stderr
     argvs = [c["argv"] for c in _calls(tmp_path)]
     waits = [a for a in argvs if a[:1] == ["run"] and "--wait" in a]
     assert [_after(w, "--wait") for w in waits] == ["10", "10"]
-    floors, locked = _floors(tmp_path), _locked(tmp_path)
+    assert not [a for a in argvs if a[:1] == ["run"] and "--floors" in a]
+    locked = _locked(tmp_path)
+    (tmp_path / "ranges").mkdir()
+    ranges = _run(tmp_path / "ranges", "--ranges").stdout.split()
+    assert ranges and all(r.startswith("cs-image-system-") and ">=" in r for r in ranges)
     asks = _asks(tmp_path)
-    assert len(asks) == 4
-    assert all(a[-len(floors):] == floors and "--no-deps" not in a for a in asks[:2])
-    assert all(a[-len(locked):] == locked and "--no-deps" in a for a in asks[2:])
-    lock_asks = [i for i, a in enumerate(argvs) if a[:2] == ["pip", "install"] and "--no-deps" in a]
-    assert argvs.index(["lock", "--upgrade"]) < min(lock_asks) and argvs[-1][:2] == ["pip", "install"]
+    assert len(asks) == 4 and all("--no-deps" in a for a in asks)
+    assert all(a[-len(ranges):] == ranges for a in asks[:2])                     # the newest each range allows
+    assert all(a[-len(locked):] == locked for a in asks[2:])
+    upgrade = argvs.index(["lock", "--upgrade"])
+    assert argvs.index(asks[1]) < upgrade < argvs.index(asks[2]) and argvs[-1][:2] == ["pip", "install"]
 
 
-@pytest.mark.parametrize("recipe", ["init", "lock-upgrade"])
-def test_a_locked_version_not_yet_installable_fails_the_recipe(tmp_path, recipe):
-    done = _just(tmp_path, recipe, answers=[YES], UV_STUB_WAIT="0", UV_STUB_WAIT_IF="--no-deps")
+def test_lock_upgrade_does_not_lock_while_the_newest_in_range_is_not_served(tmp_path):
+    done = _just(tmp_path, "lock-upgrade", answers=[LISTED_NOT_FETCHABLE], UV_STUB_WAIT="0")
+    assert done.returncode != 0
+    assert not [c for c in _calls(tmp_path) if c["argv"][:1] == ["lock"]]
+
+
+@pytest.mark.parametrize(("recipe", "lock_wait"), [("init", "--no-deps"), ("lock-upgrade", "--wrote")])
+def test_a_locked_version_not_yet_installable_fails_the_recipe(tmp_path, recipe, lock_wait):
+    done = _just(tmp_path, recipe, answers=[YES], UV_STUB_WAIT="0", UV_STUB_WAIT_IF=lock_wait)
     assert done.returncode != 0
     assert not [c for c in _calls(tmp_path) if c["argv"][:1] == ["sync"]]
+    # lock-upgrade has already rewritten the lock when its second wait ends: its last line names it as written
+    assert ("uv.lock" in done.stdout.splitlines()[-1]) == (recipe == "lock-upgrade")
+
+
+@pytest.mark.parametrize("args", [("--wait", "10", "--wrote"), ("--wait", "10", "--wrote", "uv.lock")])
+def test_wrote_without_a_name_or_requirements_asks_nothing(tmp_path, args):
+    assert _run(tmp_path, *args).returncode == 3
+    assert _asks(tmp_path) == []
+
+
+def test_at_its_bound_a_wait_after_a_change_names_what_was_written(tmp_path):
+    done = _run(tmp_path, "--wait", "0", "--wrote", "uv.lock", "--no-deps", "x==1", answers=[no("x==1")])
+    assert done.returncode == 1
+    [ask] = _asks(tmp_path)
+    assert "--no-deps" in ask and ask[-1] == "x==1" and "--wrote" not in ask
+    assert "uv.lock" in done.stdout.splitlines()[-1]
 
 
 # -- the release (T012) -----------------------------------------------------------------------------------------

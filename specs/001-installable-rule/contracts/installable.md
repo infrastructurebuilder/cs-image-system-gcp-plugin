@@ -25,10 +25,17 @@ what it waited for. A line each time the reason changes. At the bound:
 exit 1, the last reason (or that TestPyPI did not answer), and that
 nothing changed. On a refusal: exit 3 at once.
 
-## `--floors`, `--locked` and `--no-deps` (`--locked` added 2026-12-04, converge T023)
+*Added 2026-12-04 (converge, T026):* `--wait <minutes> --wrote <file>`
+is for a caller that has already changed something: at the bound the
+line names `<file>` as already written instead of saying nothing
+changed. `just lock-upgrade` passes `--wrote uv.lock` to its second
+wait.
+
+## `--floors`, `--ranges`, `--locked` and `--no-deps` (`--locked` added 2026-12-04, converge T023; `--ranges`, T028)
 
 `--floors` prints the root manifest's lower bounds on `cs-image-system-*`,
-each `<name>==<floor>`. `--locked` prints `uv.lock`'s packages whose
+each `<name>==<floor>`; `--ranges` the same requirements as written,
+without extras or markers, each `<name>>=<floor>,<...>`. `--locked` prints `uv.lock`'s packages whose
 source is the TestPyPI index, each `<name>==<locked version>`. `--no-deps`
 before the requirements (in the question or after `--wait <minutes>`)
 asks for them alone, not what they depend on; the lock's versions are
@@ -39,9 +46,9 @@ asked so.
 | Recipe | Waits for | Bound | Then |
 | --- | --- | --- | --- |
 | `just lock` (new) | the root manifest's floors, `<name>==<floor>` | 10 min | `uv lock` |
-| `just lock-upgrade` | the same; then, after `uv lock --upgrade`, the lock's TestPyPI versions (`--locked`, `--no-deps`) | 10 min each | the new lock stands; at the second wait's bound the recipe fails, the lock already written (a release TestPyPI has not listed yet is not waited for, so an older one may be kept) |
+| `just lock-upgrade` | the ranges as written (`--ranges`, `--no-deps`: the newest each allows, T028), not the floors (the operator's decision, 2026-12-04: an upgrade installs none of them); then, after `uv lock --upgrade`, the lock's TestPyPI versions (`--locked`, `--no-deps`) | 10 min each | the new lock stands; at the last wait's bound the recipe fails, its last line naming `uv.lock` as already written (T026) (a release TestPyPI has not listed at all is not waited for, so an older one may be kept) |
 | `just init` | the lock's TestPyPI versions (`--locked`, `--no-deps`), not the floors (the operator's decision, 2026-12-04: the lock already meets them) | 10 min | `uv sync --locked --all-extras` |
-| `just release` | the same, before its `uv lock` | 10 min | as today, up to the tag; its last line names `just published <version>` |
+| `just release` | the root manifest's floors (`--floors`), before its bump and its `uv lock` (corrected 2026-12-04, T027: not "the same" as `init`, which waits for the lock's versions) | 10 min | as today, up to the tag; its last line names `just published <version>` |
 | `just published <version>` (new) | the three packages `==<version>` | 60 min | "published and installable", or at the bound "tagged and pushed; <package> not yet installable" |
 
 Nothing retries a push, a tag, an upload or a commit.

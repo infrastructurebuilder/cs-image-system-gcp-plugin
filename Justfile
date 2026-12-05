@@ -29,11 +29,12 @@ build:
 lock: _wait-for-floors
 	uv lock
 
-# The lock moved to the newest releases the ranges allow (then `just init` installs them): the
-# floors waited for first, then every version the new lock takes from TestPyPI, so a newer release
-# it just locked installs before anything installs it. A release TestPyPI has not listed yet is
-# not waited for (nothing says which is the newest): the lock may still keep an older one
-lock-upgrade: _wait-for-floors && _wait-for-lock
+# The lock moved to the newest releases the ranges allow (then `just init` installs them): the root
+# manifest's ranges as written waited for first, asked alone, so the newest release each allows is
+# waited for when TestPyPI lists it before it serves it (the floors are not: an upgrade installs
+# none); then, after the upgrade, every version the new lock takes from TestPyPI (at that bound the
+# line names uv.lock as already written). A release TestPyPI has not listed at all is not waited for
+lock-upgrade: _wait-for-ranges && (_wait-for-lock "uv.lock")
 	uv lock --upgrade
 
 # Wait (10 minutes at most) until the root manifest's floors on the system install from TestPyPI,
@@ -44,13 +45,22 @@ _wait-for-floors:
 	floors=$(uv run --no-sync python scripts/installable --floors)
 	uv run --no-sync python scripts/installable --wait 10 $floors
 
+# Wait (10 minutes at most) until the newest release each of the root manifest's ranges on the
+# system allows installs, each asked alone (`--no-deps`), afresh, twice in a row (scripts/installable)
+_wait-for-ranges:
+	#!/usr/bin/env bash
+	set -euo pipefail
+	ranges=$(uv run --no-sync python scripts/installable --ranges)
+	uv run --no-sync python scripts/installable --wait 10 --no-deps $ranges
+
 # Wait (10 minutes at most) until every version uv.lock takes from TestPyPI installs, each asked
-# alone (`--no-deps`), afresh, twice in a row (scripts/installable)
-_wait-for-lock:
+# alone (`--no-deps`), afresh, twice in a row (scripts/installable); WROTE names a file the caller
+# has already rewritten, which the line at the bound then names as written
+_wait-for-lock wrote="":
 	#!/usr/bin/env bash
 	set -euo pipefail
 	locked=$(uv run --no-sync python scripts/installable --locked)
-	uv run --no-sync python scripts/installable --wait 10 --no-deps $locked
+	uv run --no-sync python scripts/installable --wait 10 {{ if wrote != "" { "--wrote " + wrote } else { "" } }} --no-deps $locked
 
 # After the release's tag is pushed: wait (60 minutes at most) until the three packages at VERSION
 # install from TestPyPI, twice in a row; then the release is published and installable, and the

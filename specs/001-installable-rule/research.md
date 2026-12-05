@@ -61,6 +61,8 @@ exit 3 at once on a refusal. Nothing it waits on has changed anything.
 - **Locks** (`just lock`, new, for a floor move; `just lock-upgrade`):
   wait for the root manifest's floors, each as `<name>==<floor>`, ten
   minutes, then lock. Read from the manifest, never restated.
+  *(For `just lock-upgrade`, superseded 2026-12-04: it waits for the
+  ranges instead; the T028 note below.)*
 - **CI's install** (`just init`): the same floors, ten minutes, before
   `uv sync --locked`. Locally the answer is yes at once, so the wait
   costs one ask and the second ask's 30 seconds; see D2. *(Superseded
@@ -78,6 +80,18 @@ exit 3 at once on a refusal. Nothing it waits on has changed anything.
   anything installs it. A release TestPyPI has not listed yet is still not
   waited on (nothing says which release is the newest), so an upgrade may
   keep an older one.
+- *Added 2026-12-04 (converge, T028):* before its `uv lock --upgrade`,
+  `just lock-upgrade` waits (ten minutes) on the root manifest's
+  ranges on the system as written (`scripts/installable --ranges`:
+  `<name>>=<floor>,<...>`, extras and markers left out, read from the
+  manifest), each asked alone (`--no-deps`), so uv asks for the newest
+  release each range allows, and one TestPyPI lists but does not yet
+  serve is waited on before the lock is upgraded. Only a release TestPyPI
+  has not listed at all is not waited on. At the bound of the wait after
+  the upgrade, the line names `uv.lock` as already written (T026,
+  `--wrote`). It no longer waits for the floors (the operator's
+  decision, 2026-12-04: an upgrade installs none of them, and the ranges'
+  wait asks for what it will lock).
 - **The release** (`scripts/release`): the floors before its `uv lock`,
   ten minutes; then, as before, it tags. Its last line names the new
   recipe the operator runs after the push.

@@ -11,10 +11,11 @@ afresh and installing nothing, whether requirements resolve from the
 release's index form, and tells yes, not yet, TestPyPI silent and a
 refusal apart; `--wait` asks every 30 seconds until two yes answers in a
 row, within a bound, saying what it waits for (research R2, R3). The
-locks (`just lock`, new, and `just lock-upgrade`) and the release's own
-lock wait first for the root manifest's floors on the system; CI's
-install (`just init`) and `just lock-upgrade`, after it locks, wait for
-the lock's TestPyPI versions (T023); a new `just published <version>` waits,
+lock (`just lock`, new) and the release's own lock wait first for the
+root manifest's floors on the system; `just lock-upgrade` for its ranges
+as written, the newest each allows (T028); CI's install (`just init`)
+and `just lock-upgrade`, after it locks, wait for the lock's TestPyPI
+versions (T023); a new `just published <version>` waits,
 after the tag's push, until the family's three packages at the version
 can be installed (R4).
 
@@ -93,6 +94,12 @@ and the waits' comments), the tests +394 (5,163; 33 tests, 174 to 207).
   floors, which the lock already meets; one wait, one interval: `just
   init` measured 0:32 here (1:07 while it waited for both, 0:36 with the
   floors alone).
+  *Added 2026-12-04 (converge, T028, then the operator's decision):*
+  `just lock-upgrade` waits twice: the ranges as written (`--ranges`, the
+  newest each allows, so a release listed but not yet served is waited
+  for) before it upgrades, then the new lock's TestPyPI versions after
+  it; not the floors, which an upgrade does not install. Only a release
+  TestPyPI has not listed at all is not waited for.
 - **D3. Bounds**: 10 minutes for locks and the install, 60 for
   `just published`, asked every 30 seconds (spec 015's).
 - **D4. No release** is named: the family's tooling only, nothing

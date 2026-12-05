@@ -35,11 +35,14 @@ package and the installer's reason. What each waits for:
 - `just init` (which CI runs, and `just release` before anything): every
   version `uv.lock` takes from TestPyPI, each asked alone, 10 minutes,
   then it installs the lock (the lock already meets the floors).
-- `just lock-upgrade`: the floors, then, after it upgrades the lock, every
-  version the new lock takes from TestPyPI, 10 minutes each. A release
-  TestPyPI has not listed yet is not waited for, since nothing says which
-  release is the newest: the upgrade may still keep an older one, and a
-  later `just lock-upgrade` picks it up.
+- `just lock-upgrade`: the newest release each of the manifest's ranges
+  allows (the ranges as written, each asked alone, so a release TestPyPI
+  lists but does not yet serve is waited for); then, after it upgrades
+  the lock, every version the new lock takes from TestPyPI; 10 minutes
+  each. At that last bound it says `uv.lock` is already rewritten. It
+  does not wait for the floors: an upgrade installs none of them. A release TestPyPI has not listed at all is not
+  waited for, since nothing says it exists: the upgrade may keep an older
+  one, and a later `just lock-upgrade` picks it up.
 
 None of them is rerun by hand for TestPyPI's lag, and nothing retries a
 push, a tag, an upload or a commit.
