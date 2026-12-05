@@ -11,9 +11,10 @@ afresh and installing nothing, whether requirements resolve from the
 release's index form, and tells yes, not yet, TestPyPI silent and a
 refusal apart; `--wait` asks every 30 seconds until two yes answers in a
 row, within a bound, saying what it waits for (research R2, R3). The
-locks (`just lock`, new, and `just lock-upgrade`), CI's install
-(`just init`) and the release's own lock wait first for the root
-manifest's floors on the system; a new `just published <version>` waits,
+locks (`just lock`, new, and `just lock-upgrade`) and the release's own
+lock wait first for the root manifest's floors on the system; CI's
+install (`just init`) and `just lock-upgrade`, after it locks, wait for
+the lock's TestPyPI versions (T023); a new `just published <version>` waits,
 after the tag's push, until the family's three packages at the version
 can be installed (R4).
 
@@ -56,12 +57,27 @@ places, the CI install, their tests, `docs/RELEASING.md` and the README
 
 ### Budget (Principle VII)
 
-| Measure | Today | Expected | Reason |
-| --- | --- | --- | --- |
-| Package source lines | unchanged | 0 | tooling only |
-| Tooling (`scripts/`) | 262 | +90 to +130 | the question and the wait (`scripts/installable`), the release's two waits |
-| Justfile | (its recipes) | +8 to +15 | `lock`, `published`, the waits before `lock-upgrade` and `init` |
-| Test lines | 4,769 | +120 to +200 | the question and the wait under a stand-in |
+| Measure | Today | Expected | Actual (2026-12-04) | Reason |
+| --- | --- | --- | --- | --- |
+| Package source lines | unchanged | 0 | 0 | tooling only |
+| Tooling (`scripts/`) | 262 | +90 to +130 | +169 (431): `scripts/installable` 156, `scripts/release` +13 | the question and the wait (`scripts/installable`), the release's two waits |
+| Justfile | 88 lines | +8 to +15 | +28 (116) | `lock`, `published`, the waits before `lock-upgrade` and `init` |
+| Test lines | 4,769 | +120 to +200 | +317 (5,086; 29 tests, 174 to 203) | the question and the wait under a stand-in |
+
+**Above the range, and why** (Principle VII): `scripts/` by 39 lines, because
+`scripts/installable` also carries `--floors` (R4's floors read from the
+manifest, not counted in R2's 60 lines), a 28-line docstring stating the
+exits, and its usage and interval refusals; the Justfile by 13, because each
+waiting recipe carries a comment saying why it waits (T007) and
+`_wait-for-floors` is one private recipe the three share rather than a line
+repeated in each, and `published` says both its outcomes; the tests by 117,
+because the recipes and the release are tested as run (each recipe through
+`just` with a stand-in `uv`, its success and its stop), not only the script:
+29 tests in all.
+
+*After converge (T023, 2026-12-04):* `scripts/` +189 (451: `scripts/installable`
+176, for `--locked` and `--no-deps`), the Justfile +39 (127: `_wait-for-lock`
+and the waits' comments), the tests +394 (5,163; 33 tests, 174 to 207).
 
 ## Decisions in this plan
 
@@ -71,6 +87,12 @@ places, the CI install, their tests, `docs/RELEASING.md` and the README
   checkout; locally the floors are long published, so the wait answers
   at once and costs one interval (30 seconds) for its second answer.
   **Alternative**: a CI-only recipe, keeping local `init` as it is.
+  *Amended 2026-12-04 (converge, T023, then the operator's decision):*
+  `init` waits on every version `uv.lock` takes from TestPyPI
+  (`scripts/installable --locked`, each asked alone) instead of the
+  floors, which the lock already meets; one wait, one interval: `just
+  init` measured 0:32 here (1:07 while it waited for both, 0:36 with the
+  floors alone).
 - **D3. Bounds**: 10 minutes for locks and the install, 60 for
   `just published`, asked every 30 seconds (spec 015's).
 - **D4. No release** is named: the family's tooling only, nothing

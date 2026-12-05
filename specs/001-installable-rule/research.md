@@ -32,6 +32,13 @@ reported at once (FR-004). The markers that tell them apart are uv's own
 wordings, as cs-image-system's script reads them (its `NOT_YET`,
 `UNREACHABLE`).
 
+*Amended 2026-12-04 (converge):* a conflict no index can cure, a version
+that does not exist, and a range no version meets are worded by uv as
+TestPyPI's lag is ("No solution found"), so they are 1, not 3: waited on
+to the bound and then reported with the installer's reason, as
+`index-knows` does. 3 is a question uv will not parse (a requirement it
+cannot read, a flag it lacks), and wrong usage of the script.
+
 **Rationale**: one question, the installer's own, asked afresh; the
 family reads nothing from another repository (FR-002), so it carries its
 own copy of the question, about 60 lines.
@@ -56,7 +63,21 @@ exit 3 at once on a refusal. Nothing it waits on has changed anything.
   minutes, then lock. Read from the manifest, never restated.
 - **CI's install** (`just init`): the same floors, ten minutes, before
   `uv sync --locked`. Locally the answer is yes at once, so the wait
-  costs one ask and the second ask's 30 seconds; see D2.
+  costs one ask and the second ask's 30 seconds; see D2. *(Superseded
+  2026-12-04: `init` waits for the lock's TestPyPI versions instead; the
+  next note.)*
+- *Added 2026-12-04 (converge, T023):* the floors are not all an install
+  or an upgrade asks for. `scripts/installable --locked` reads `uv.lock`'s
+  packages whose source is the TestPyPI index, each as
+  `<name>==<locked version>`, asked alone (`--no-deps`). `just init`
+  waits on them (ten minutes) before `uv sync --locked`, and no longer
+  on the floors (the operator's decision, 2026-12-04: what `init`
+  installs is the lock, which already meets the floors, so the floors'
+  wait added only its cost); `just lock-upgrade` waits on them after its
+  `uv lock --upgrade`, so a newer release it just locked installs before
+  anything installs it. A release TestPyPI has not listed yet is still not
+  waited on (nothing says which release is the newest), so an upgrade may
+  keep an older one.
 - **The release** (`scripts/release`): the floors before its `uv lock`,
   ten minutes; then, as before, it tags. Its last line names the new
   recipe the operator runs after the push.

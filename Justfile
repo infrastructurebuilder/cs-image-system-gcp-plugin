@@ -13,17 +13,56 @@ packages := "gcloud-runtime-plugin gcloud-tofu-plugin gcloud-state-plugin"
 default:
 	@just --list
 
-# One-time setup, idempotent: the environment exactly as the lock has it, from the index
-init:
+# One-time setup, idempotent: the environment exactly as the lock has it, from the index. CI runs
+# it on the commit that moved a floor or the lock, pushed at once, so it first waits for every
+# version the lock takes from TestPyPI to install (what it installs; the lock meets the floors);
+# locally they are long published and the wait costs its second ask, one interval (30 seconds)
+init: _wait-for-lock
 	uv sync --locked --all-extras
 
 # The three wheels and their sdists, in dist/
 build:
 	uv build --all-packages
 
-# The lock moved to the newest releases the ranges allow (then `just init` installs them)
-lock-upgrade:
+# The lock, after a floor moved in the root manifest: a floor names a system release published
+# minutes before, which TestPyPI lists before it can install it, so the floors are waited for first
+lock: _wait-for-floors
+	uv lock
+
+# The lock moved to the newest releases the ranges allow (then `just init` installs them): the
+# floors waited for first, then every version the new lock takes from TestPyPI, so a newer release
+# it just locked installs before anything installs it. A release TestPyPI has not listed yet is
+# not waited for (nothing says which is the newest): the lock may still keep an older one
+lock-upgrade: _wait-for-floors && _wait-for-lock
 	uv lock --upgrade
+
+# Wait (10 minutes at most) until the root manifest's floors on the system install from TestPyPI,
+# asked afresh, twice in a row (scripts/installable)
+_wait-for-floors:
+	#!/usr/bin/env bash
+	set -euo pipefail
+	floors=$(uv run --no-sync python scripts/installable --floors)
+	uv run --no-sync python scripts/installable --wait 10 $floors
+
+# Wait (10 minutes at most) until every version uv.lock takes from TestPyPI installs, each asked
+# alone (`--no-deps`), afresh, twice in a row (scripts/installable)
+_wait-for-lock:
+	#!/usr/bin/env bash
+	set -euo pipefail
+	locked=$(uv run --no-sync python scripts/installable --locked)
+	uv run --no-sync python scripts/installable --wait 10 --no-deps $locked
+
+# After the release's tag is pushed: wait (60 minutes at most) until the three packages at VERSION
+# install from TestPyPI, twice in a row; then the release is published and installable, and the
+# system's next lock or take of them can follow at once
+published version:
+	#!/usr/bin/env bash
+	set -uo pipefail
+	wanted=(); for p in {{packages}}; do wanted+=("cs-image-system-$p=={{version}}"); done
+	rc=0; uv run --no-sync python scripts/installable --wait 60 "${wanted[@]}" || rc=$?
+	if [ "$rc" -eq 0 ]; then echo "published: {{version}} is published and installable: ${wanted[*]}"; exit 0; fi
+	echo "published: v{{version}} is tagged and pushed, not yet installable (the line above names the package)"
+	exit "$rc"
 
 # The local acceptance tests: lint, the type check (zero errors), each package's
 # surface self-check, and every unit and pipeline test with the golden, under the

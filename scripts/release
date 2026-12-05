@@ -25,14 +25,19 @@ nothing changes before the first step that changes something:
    for any of the three names (an index never takes a second build under a version
    it held, and a deleted version is never cut again);
 2. `yes` stops here, saying the plan;
-3. the bump (the three manifests, the OpenTofu plugin's exact pin on the
+3. the wait (10 minutes at most, scripts/installable) until the root
+   manifest's floors on the system install from TestPyPI, twice in a row: a
+   release cut right after the system's would lock before TestPyPI serves it;
+   at its bound the release stops, nothing bumped;
+4. the bump (the three manifests, the OpenTofu plugin's exact pin on the
    runtime, the root; none for the version the manifests already carry, as
    the line's first release does), `uv lock`, `just full-test`;
-4. the build of the three, and, with a token, their upload to the index named;
-5. the commit `release <version>` and the annotated tag v<version>.
+5. the build of the three, and, with a token, their upload to the index named;
+6. the commit `release <version>` and the annotated tag v<version>.
 
 A failure after the bump leaves it uncommitted and says how to put it back.
-The pushes are the operator's: the closing line names them.
+The pushes are the operator's: the closing lines name them, and then
+`just published <version>`, which waits until the three can be installed.
 """
 from __future__ import annotations
 
@@ -48,6 +53,7 @@ from collections.abc import Callable
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+INSTALLABLE = str(ROOT / "scripts" / "installable")
 NAMES = ("cs-image-system-gcloud-runtime-plugin", "cs-image-system-gcloud-tofu-plugin", "cs-image-system-gcloud-state-plugin")
 INDEXES = {"test": ("testpypi", "https://test.pypi.org/pypi/{name}/json", "TEST_PYPI_TOKEN"),
            "pypi": ("pypi", "https://pypi.org/pypi/{name}/json", "PYPI_TOKEN")}
@@ -142,9 +148,15 @@ def release(part: str, index: str, dry: bool) -> int:
     say(f"{current} -> {version}: free on both indexes, untagged; {how}")
     if dry:
         upload = f"uv publish --index {index_name}, " if token else ""
-        say(f"dry -- the real form: bump-my-version to {version}, uv lock, just full-test, uv build, "
-            f"{upload}commit 'release {version}', tag v{version}; nothing was changed")
+        say(f"dry -- the real form: the wait for the system's floors to install (scripts/installable --wait 10), "
+            f"bump-my-version to {version}, uv lock, just full-test, uv build, {upload}commit 'release {version}', "
+            f"tag v{version}; nothing was changed")
         return 0
+    floors = sh(sys.executable, INSTALLABLE, "--floors", capture=True).stdout.split()
+    waited = sh(sys.executable, INSTALLABLE, "--wait", "10", *floors, check=False)
+    if waited.returncode != 0:
+        raise Refused(f"the system's floors are not installable from TestPyPI (exit {waited.returncode}, the line "
+                      "above says why) -- nothing was bumped or committed")
     if version != current:      # the line's first release is cut at the number the manifests already carry
         sh("uv", "run", "--no-sync", "bump-my-version", "bump", "--new-version", version)
     undo = "git checkout -- pyproject.toml packages/*/pyproject.toml uv.lock"
@@ -174,6 +186,7 @@ def release(part: str, index: str, dry: bool) -> int:
         say(f"{version} passed full-test and is committed and tagged v{version}; nothing was uploaded from here. "
             f"Push it to publish: git push origin HEAD v{version} (the Publish workflow uploads it by trusted "
             "publishing, to TestPyPI alone until 1.0)")
+    say(f"after the push: just published {version} (it waits until the three install from TestPyPI)")
     return 0
 
 

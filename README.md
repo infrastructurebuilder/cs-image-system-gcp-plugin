@@ -71,6 +71,27 @@ just test         # lint, the type check, each package's surface check, the unit
 just full-test    # `test`, then the low end of the SDK ranges and the Google Cloud starters rendered, validated and dry-run
 ```
 
+The family's floor on the system is the lower bound of the ranges on the
+system's packages in the root [pyproject.toml](pyproject.toml). After a
+system release, moving the floor to it is an edit of those ranges, then
+`just lock`. TestPyPI lists a release minutes before it can install it, so
+the recipes wait, ten minutes at most each, until what they need can be
+installed, asked of `uv` itself twice in a row
+([scripts/installable](scripts/installable)):
+
+- `just lock` waits for the floors, then locks.
+- `just init` (which CI runs) waits for every version `uv.lock` takes
+  from TestPyPI (what it installs; the lock already meets the floors),
+  then installs the lock.
+- `just lock-upgrade` waits for the floors, upgrades the lock, then waits
+  for every version the new lock takes from TestPyPI. A release TestPyPI
+  has not listed yet is not waited for, since nothing says which release
+  is the newest: the upgrade may still keep an older one, and a later
+  `just lock-upgrade` picks it up.
+
+After a release, `just published <version>` waits for the family's own
+three (below). Nothing is rerun by hand for TestPyPI's lag.
+
 Everything of the system the family needs comes from the package index
 by range: the SDK as the packages' dependencies, and the command line
 with its test kit and the core plugins the fixture declares as the
@@ -95,6 +116,7 @@ down.
 ```sh
 just release <part>                 # full-test, then a commit and the tag v<version>
 git push origin HEAD v<version>     # the tag's push publishes the three
+just published <version>            # waits until the three can be installed
 ```
 
 `<part>` is `major`, `minor`, `patch` or an explicit version. The release
@@ -105,8 +127,9 @@ the plan, with nothing changed.
 
 Pushing the tag publishes the release: the `Publish` workflow uploads the
 three to TestPyPI (alone until 1.0: PyPI keeps its last versions), by trusted
-publishing, so no upload token is stored anywhere.
-[docs/RELEASING.md](docs/RELEASING.md) says how that trust is set up on
+publishing, so no upload token is stored anywhere. `just published
+<version>` then waits, an hour at most, until the three can be installed
+from TestPyPI, and says so. [docs/RELEASING.md](docs/RELEASING.md) says how that trust is set up on
 each index and in the repository, how a project new to the index is
 created (by one upload with an Owner's token, typed and stored nowhere),
 and what a fork must change to publish under names of its own.
