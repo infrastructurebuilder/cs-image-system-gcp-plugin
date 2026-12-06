@@ -48,7 +48,7 @@ from family import (
     stub_environment,
 )
 
-from cs_image_system.gcloud_runtime.gcp_packer_source import gce_label, gce_name
+from cs_image_system.gcp_runtime.gcp_packer_source import gce_label, gce_name
 
 GCE_RUNTIME = "gcloud-east1"
 GCE_BUILDER = "pckr-gce-ans"
@@ -142,7 +142,7 @@ def test_gce_names_and_labels_are_valid():
 
 def test_runtime_plugins_own_the_packer_source_type(gce):
     ctx = gce.ctx
-    from cs_image_system.gcloud_runtime.gcp_runtime_builders import GCPCloudBuilder
+    from cs_image_system.gcp_runtime.gcp_runtime_builders import GCPCloudBuilder
     gcp = ctx.runtime_builders[GCE_RUNTIME]
     assert isinstance(gcp, GCPCloudBuilder)
     assert gcp.packer_source_type() == "googlecompute"
@@ -412,7 +412,7 @@ def test_gce_state_query_hooks_exist(gce3, monkeypatch):
     import subprocess
     from types import SimpleNamespace
 
-    from cs_image_system.gcloud_runtime.gcp_runtime_builders import GCPCloudBuilder
+    from cs_image_system.gcp_runtime.gcp_runtime_builders import GCPCloudBuilder
     ctx = gce3.ctx
     gcp = ctx.runtime_builders[GCE_RUNTIME]
     assert isinstance(gcp, GCPCloudBuilder)
@@ -686,10 +686,10 @@ def test_a_disk_without_a_zone_keeps_the_runtimes(tmp_path: Path, monkeypatch):
 def test_query_images_returns_only_the_series_asked_about(tmp_path: Path, monkeypatch):
     from types import SimpleNamespace
 
-    from cs_image_system.gcloud_runtime import (
+    from cs_image_system.gcp_runtime import (
         gcp_runtime_builders,  # the consuming module (patch where the name is read)
     )
-    from cs_image_system.gcloud_runtime.gcp_runtime_builders import GCPCloudBuilder
+    from cs_image_system.gcp_runtime.gcp_runtime_builders import GCPCloudBuilder
     real_query_images = GCPCloudBuilder.query_images      # the harness stubs it
     stub_environment(monkeypatch)
     ctx = load_context(copy_config(tmp_path))

@@ -1,7 +1,7 @@
 # Configuration reference: the Google Cloud family
 
 This document is the reference for the configuration fields the Google
-Cloud provider family defines: the `gcloud` runtime and the `gcs` state
+Cloud provider family defines: the `gcp` runtime and the `gcs` state
 backend. It is the one source for those fields. Everything else in a
 configuration tree -- its files and load order, the fields every builder
 and every runtime shares, networking, OS builders, images, instances,
@@ -11,29 +11,29 @@ configuration reference,
 and a section number below (4.1, 4.5, 5.1.1, 10) is that document's.
 
 The models are the source of truth:
-[`gcp_runtime_models.py`](../packages/gcloud-runtime-plugin/src/cs_image_system/gcloud_runtime/gcp_runtime_models.py)
+[`gcp_runtime_models.py`](../packages/gcp-runtime-plugin/src/cs_image_system/gcp_runtime/gcp_runtime_models.py)
 for the runtime and
-[`gcs_state_models.py`](../packages/gcloud-state-plugin/src/cs_image_system/gcloud_state_plugin/gcs_state_models.py)
+[`gcs_state_models.py`](../packages/gcp-state-plugin/src/cs_image_system/gcp_state_plugin/gcs_state_models.py)
 for the backend. The examples are the family's fixture, under
 [`tests/fixture/`](../tests/fixture/). Each package's README gives the
 longer account of what every field feeds, its variations and its
-failures ([gcloud-runtime-plugin](../packages/gcloud-runtime-plugin/README.md),
-[gcloud-state-plugin](../packages/gcloud-state-plugin/README.md)). The fields
+failures ([gcp-runtime-plugin](../packages/gcp-runtime-plugin/README.md),
+[gcp-state-plugin](../packages/gcp-state-plugin/README.md)). The fields
 of the family's OpenTofu builders (`tofu-gce`, `tf-gcp-pd`,
 `tf-gcp-filestore`, `tf-gcp-gcs`) are rows of the system's shared tables
 in [8.1](https://github.com/infrastructurebuilder/cs-image-system-3/blob/develop/docs/CONFIGURATION.md#81-instance-builders)
 and [8.2](https://github.com/infrastructurebuilder/cs-image-system-3/blob/develop/docs/CONFIGURATION.md#82-storage-builders),
-and the [gcloud-tofu-plugin README](../packages/gcloud-tofu-plugin/README.md#configuration-reference)
+and the [gcp-tofu-plugin README](../packages/gcp-tofu-plugin/README.md#configuration-reference)
 lists every one of them.
 
 As in the system's reference, an unknown key is an error, `type` is the
 YAML key (the Python field is `type_`), and "required" means the load
 refuses an entry without it.
 
-## The `gcloud` runtime
+## The `gcp` runtime
 
 An entry of `runtime_builders:` in `cfg/runtime-builders.yml` with
-`type: gcloud`: `GCPCloudBuilderModel`. The fields common to every
+`type: gcp`: `GCPCloudBuilderModel`. The fields common to every
 builder
 ([4.1](https://github.com/infrastructurebuilder/cs-image-system-3/blob/develop/docs/CONFIGURATION.md#41-fields-common-to-every-builder))
 and to every runtime

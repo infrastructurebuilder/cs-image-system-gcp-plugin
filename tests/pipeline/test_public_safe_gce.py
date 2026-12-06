@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: Apache-2.0
 
 """The commit-time gate refuses a Google Cloud service-account key: the
-gcloud runtime plugin contributes the ``gcp-service-account`` shape
+gcp runtime plugin contributes the ``gcp-service-account`` shape
 (``secret_patterns()``), the scanner holds it as a hard rule beside its
 own, and it fires anywhere, prose and test code included, but not on the
 word ``service_account`` alone.
@@ -19,7 +19,7 @@ the shape the gate scans test code for.
 from __future__ import annotations
 
 from cs_image_system.engine.public_safe import hard_rules, scan_bytes
-from cs_image_system.gcloud_runtime.gcp_runtime_builders import GCPCloudBuilder
+from cs_image_system.gcp_runtime.gcp_runtime_builders import GCPCloudBuilder
 
 RULE = "gcp-service-account"
 KEY_FILE = '{"ty' + 'pe": "service_account", "private_' + 'key": "x", "private_' + 'key_id": "' + "a" * 40 + '"}'
@@ -30,7 +30,7 @@ def rules(data: str, path: str = "generated/x.tf") -> set[str]:
     return {f.rule for f in scan_bytes(data.encode(), path)}
 
 
-def test_the_gcloud_plugin_contributes_the_service_account_shape_as_a_hard_rule():
+def test_the_gcp_plugin_contributes_the_service_account_shape_as_a_hard_rule():
     assert RULE in GCPCloudBuilder.secret_patterns()
     assert RULE in hard_rules()
 

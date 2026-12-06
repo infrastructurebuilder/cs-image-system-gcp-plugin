@@ -80,9 +80,15 @@ kind. A line of no kind is a statement left behind.
 ### 6. The release command takes a development version (FR-011)
 
 ```sh
-# 6 -- box 6 of 16 -- v1 -- about 1 minute (it installs the lock first)
-just release 0.2.4.dev1 test yes; git status --short
+# 6 -- box 6 of 16 -- v2 -- about 1 minute (it installs the lock first)
+env -u UV_PUBLISH_TOKEN -u TEST_PYPI_TOKEN just release 0.2.4.dev1 test yes; git status --short
 ```
+
+Why v2: with an upload token in its environment `scripts/release`
+plans, and in the real form makes, an upload of its local build before
+the tag, the alternative the plan refused (D3); the operator's shell
+holds `TEST_PYPI_TOKEN`, so the command is run with both names taken
+out of its environment.
 
 Expected: the plan in one line (`0.2.3 -> 0.2.4.dev1: free on both
 indexes, untagged; published by the tag's push`), `dry`, and nothing
@@ -91,7 +97,7 @@ after it: the checkout is unchanged.
 ### 7. The full test
 
 ```sh
-# 7 -- box 7 of 16 -- v1 -- not yet measured on this tree
+# 7 -- box 7 of 16 -- v2 -- about 3 minutes (156 s on 2026-12-06)
 just full-test
 ```
 
@@ -150,13 +156,19 @@ Cloud and creates nothing.
 ### 11. The development version, and its expected refusal (FR-011)
 
 ```sh
-# 11 -- box 11 of 16 -- v1 -- as long as box 7, then the run
-just release 0.2.4.dev1
+# 11 -- box 11 of 16 -- v2 -- as long as box 7, then the run
+env -u UV_PUBLISH_TOKEN -u TEST_PYPI_TOKEN just release 0.2.4.dev1
 git push origin HEAD v0.2.4.dev1; sleep 15
 export GH_PAGER=cat; R=infrastructurebuilder/cs-image-system-gcp-plugin
 id=$(gh run list --repo "$R" --workflow publish.yml --limit 1 --json databaseId --jq '.[0].databaseId'); echo "$id"
 gh run watch "$id" --repo "$R" >/dev/null; gh run view "$id" --repo "$R" --json jobs --jq '.jobs[] | "\(.conclusion)  \(.name)"'
 ```
+
+Why v2: as box 6. With `TEST_PYPI_TOKEN` in its environment the
+release would upload its local build before the tag (D3 refused it:
+the workflow's build of the same version may differ, and the index
+takes no second file under one name). Its plan line must say
+`published by the tag's push` before anything else is read.
 
 Expected: `success  build` and `failure  testpypi`. The failure is the
 index refusing a repository no project names yet; nothing was uploaded.
@@ -206,8 +218,8 @@ again a minute later.
 ### 14. The first release (SC-004)
 
 ```sh
-# 14 -- box 14 of 16 -- v1 -- as long as box 7, then the run and the wait
-just release 0.2.4
+# 14 -- box 14 of 16 -- v2 -- as long as box 7, then the run and the wait
+env -u UV_PUBLISH_TOKEN -u TEST_PYPI_TOKEN just release 0.2.4
 git push origin HEAD v0.2.4; sleep 15
 export GH_PAGER=cat; R=infrastructurebuilder/cs-image-system-gcp-plugin
 id=$(gh run list --repo "$R" --workflow publish.yml --limit 1 --json databaseId --jq '.[0].databaseId')
@@ -215,18 +227,22 @@ gh run watch "$id" --repo "$R" --exit-status >/dev/null; gh run view "$id" --rep
 just published 0.2.4
 ```
 
+Why v2: as box 6. The release is published by the tag's push alone,
+so no upload token is in the command's environment (D3).
+
 Expected: under `testpypi`, `success  Publish to TestPyPI`, with no
 token anywhere; then `published: 0.2.4 is published and installable`.
 
 ### 15. From the index, beside the system (SC-003; User Story 1, scenario 3; User Story 2, scenario 3)
 
 On the operator's machine, where the fixture's tools are at
-`/usr/local/bin`. `SYS` is the system's newest release (0.1.18.dev1 on
-2026-12-06), installed without its `gcloud` extra.
+`/usr/local/bin`. `SYS` is the system's newest release when the box is
+walked (0.1.19.dev1 from late on 2026-12-06), installed without its
+`gcloud` extra.
 
 ```sh
-# 15 -- box 15 of 16 -- v1 -- about 1 minute
-T=$(mktemp -d); SYS=0.1.18.dev1
+# 15 -- box 15 of 16 -- v2 -- about 1 minute
+T=$(mktemp -d); SYS=0.1.19.dev1
 uv venv -q --python 3.13 "$T/venv"
 uv pip install -q --python "$T/venv/bin/python" --index-url https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple/ --index-strategy unsafe-first-match "cs-image-system==$SYS" cs-image-system-gcp-runtime-plugin==0.2.4 cs-image-system-gcp-tofu-plugin==0.2.4 cs-image-system-gcp-state-plugin==0.2.4
 cp -R tests/fixture "$T/new"; cp -R tests/fixture "$T/old"; sed -i.bak 's/^  type: gcp$/  type: gcloud/' "$T/old/cfg/runtime-builders.yml"
@@ -245,8 +261,8 @@ Not a requirement: an observation, recorded once so the install
 document's warning is exact.
 
 ```sh
-# 16 -- box 16 of 16 -- v1 -- about 1 minute
-T=$(mktemp -d); SYS=0.1.18.dev1
+# 16 -- box 16 of 16 -- v2 -- about 1 minute
+T=$(mktemp -d); SYS=0.1.19.dev1
 uv venv -q --python 3.13 "$T/venv"
 uv pip install -q --python "$T/venv/bin/python" --index-url https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple/ --index-strategy unsafe-first-match "cs-image-system[gcloud]==$SYS" cs-image-system-gcp-runtime-plugin==0.2.4 cs-image-system-gcp-tofu-plugin==0.2.4 cs-image-system-gcp-state-plugin==0.2.4
 cp -R tests/fixture "$T/both"

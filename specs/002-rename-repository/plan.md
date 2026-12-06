@@ -82,15 +82,43 @@ source files, 3,161 lines, change in names alone (research R1)
 
 ### Budget (Principle VII)
 
-| Measure | Today | Expected | Reason for any growth |
-| --- | --- | --- | --- |
-| Package source lines (19 files) | 3,161 | unchanged, within 5 lines | names only |
-| Tooling (`scripts/`) | 463 | +5 to +15 | a development version written out (D4) |
-| Justfile | 137 lines | unchanged, within 3 lines | the packages' names; one stale comment corrected |
-| Test lines | 5,199 | +40 to +90 | the refusals (FR-005); the development version's two cases; the starter copy (D5) |
-| Tests collected | 211 | +4 to +7 | the bare former word; four former-namespace rows in place of two; the release script's two cases |
-| Golden files | 48 | 48, none moved | FR-006 |
-| SDK surface the family uses | unchanged | unchanged | no member added or dropped |
+| Measure | Today | Expected | Actual (2026-12-06) | Reason for any growth |
+| --- | --- | --- | --- | --- |
+| Package source lines (19 files) | 3,161 | unchanged, within 5 lines | +3 (3,164) | names only, and one constant: Google's command-line tool's version checker registers under `gcloud`, the name an executable entry declares, and no longer shares the runtime word's constant (below) |
+| Tooling (`scripts/`) | 463 | +5 to +15 | +6 (469), all in `scripts/release` (+5 at T037; the converge run's T053 added one) | a development version written out (D4) |
+| Justfile | 137 lines | unchanged, within 3 lines | +1 (138) | the packages' names; one stale comment corrected; the `release` comment says a development version is taken only when written out |
+| Test lines | 5,199 | +40 to +90 | +148 (5,347): the release command's cases +85, the qualified words +39, the starter copy +24 | the refusals (FR-005); the development version's two cases; the starter copy (D5) |
+| Tests collected | 211 | +4 to +7 | +10 (221: 220 at T037; T053 added one) | the bare former word; four former-namespace rows in place of two; the release script's two cases |
+| Golden files | 48 | 48, none moved | 48, none moved (tree `9d8c8acf`) | FR-006 |
+| SDK surface the family uses | unchanged | unchanged | unchanged (`just surface-check` and each package's `tests/test_keeps_to_the_surface.py` pass) | no member added or dropped |
+
+**Outside its range, and why** (Principle VII), measured on 2026-12-06
+as T003 measured the left side:
+
+- **Test lines, 58 above.** The release command's second case runs the
+  real bump configuration over a scratch copy of the four manifests and
+  reads back every place the number is written (the root's, each
+  package's, the configuration's own current version, and the OpenTofu
+  plugin's exact pin), three times: the development version, its final,
+  and `patch` from it. That is 45 of its 85 lines; the estimate counted
+  two short cases. The qualified words' case for the former runtime
+  word also checks that the refusal wrote no file, which the estimate
+  did not count.
+- **Tests collected, 3 above.** The tasks name three words of neither
+  form for the release command to refuse (`0.2.4.dev`, `0.2.4dev1`,
+  `0.2.4.rc1`), each its own case, and the converge run added a fourth
+  (`0.2.4.dev0`, T053), so the release command's cases are six, not
+  two; and the former runtime word is refused written bare and written
+  qualified, two cases, not one.
+
+**What the sources' three lines are.** The plan read every use of the
+runtime's type word as the provider's name. One was not:
+`GCPCLIVersionChecker.csis_name()` returned the same constant as the
+runtime builder, and a version checker is found by the name of the
+executable it checks. Moving that constant to `gcp` alone would have
+left an executable declared `gcloud` with no checker (FR-004). The
+checker now returns its own constant, `GCLOUD = "gcloud"`;
+`tests/pipeline/test_version_checks_gce.py` holds it.
 
 ## Decisions in this plan
 

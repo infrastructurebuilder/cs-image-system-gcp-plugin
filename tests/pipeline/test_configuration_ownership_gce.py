@@ -25,7 +25,7 @@ from types import SimpleNamespace
 import pytest
 from family import FixtureRun, copy_config
 
-from cs_image_system.gcloud_runtime.gcp_runtime_builders import GCPCloudBuilder
+from cs_image_system.gcp_runtime.gcp_runtime_builders import GCPCloudBuilder
 
 OURS = "cs-image-action-test"          # the fixture's top-level id
 THEIRS = "cs-image-system-walk"

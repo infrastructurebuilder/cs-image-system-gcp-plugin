@@ -43,7 +43,7 @@ def _fake(tmp_path: Path, name: str, output: str) -> str:
 def test_gcloud_finds_its_checker_by_name(plugins):
     from cs_image_system.base.models.executable import ExecutableModel
     from cs_image_system.engine.commands.validate import version_checker_for
-    from cs_image_system.gcloud_runtime.gcp_runtime_builders import GCPCLIVersionChecker
+    from cs_image_system.gcp_runtime.gcp_runtime_builders import GCPCLIVersionChecker
     found = version_checker_for(ExecutableModel(name=NAME, type_=TYPE), plugins)
     assert found is GCPCLIVersionChecker and found.__name__ == "GCPCLIVersionChecker"
 

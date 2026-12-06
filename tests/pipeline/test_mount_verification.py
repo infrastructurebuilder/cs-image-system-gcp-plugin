@@ -44,7 +44,7 @@ def test_the_startup_script_reports_each_mount_point(tmp_path, monkeypatch):
 
 def test_gce_mount_check_reads_the_declared_mount_points_lines_not_a_count(prepared, monkeypatch):
     from cs_image_system.base.commands.verify_instance import VerificationFailed, verify_instance
-    from cs_image_system.gcloud_runtime.gcp_runtime_builders import GCPCloudBuilder
+    from cs_image_system.gcp_runtime.gcp_runtime_builders import GCPCloudBuilder
     root, make = prepared
     run = make()
     assert run.run(["instance-image"], apply=False, only=["none"]).ok

@@ -24,7 +24,7 @@ import pytest
 from family import FixtureRun, copy_config
 
 from cs_image_system.engine.commands.relabel import relabel, relabel_plan
-from cs_image_system.gcloud_runtime.gcp_runtime_builders import GCPCloudBuilder
+from cs_image_system.gcp_runtime.gcp_runtime_builders import GCPCloudBuilder
 
 
 def _seed_follow_pair(ms) -> None:

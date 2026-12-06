@@ -40,7 +40,7 @@ def _publish_lines() -> list[str]:
 def test_each_publish_line_parses(tmp_path: Path, line: str):
     uv = shutil.which("uv")
     assert uv, "uv is not on PATH"
-    stand_in = tmp_path / "cs_image_system_gcloud_runtime_plugin-0.0.0-py3-none-any.whl"
+    stand_in = tmp_path / "cs_image_system_gcp_runtime_plugin-0.0.0-py3-none-any.whl"
     stand_in.write_bytes(b"")
     args = [str(stand_in) if a == "dist/*" else a for a in shlex.split(line)[2:]]
     env = {k: v for k, v in os.environ.items() if k != "VIRTUAL_ENV"}

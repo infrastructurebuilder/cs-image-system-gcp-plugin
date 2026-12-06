@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: Apache-2.0
 
 """The GCP section of the bootstrap -- contributed by the
-gcloud plugin through the entry-point group; every "existing" question a probe
+gcp runtime plugin through the entry-point group; every "existing" question a probe
 through ``gcloud`` (refused by name under --quiet when the project cannot be
 asked; a starter's placeholders are no defaults); what exists READ, never
 managed (a shared provider's condition is kept verbatim and never rewritten);
@@ -26,7 +26,7 @@ from starter_support import EXAMPLES, RENDERED, _assigned, _starter_copy
 
 from cs_image_system.engine import bootstrap as bs
 from cs_image_system.engine.bootstrap.questions import Refused
-from cs_image_system.gcloud_runtime import bootstrap as gcp
+from cs_image_system.gcp_runtime import bootstrap as gcp
 
 PROJECT = "acme-proj"
 NUMBER = "424242424242"
@@ -98,7 +98,7 @@ FRESH = dict(number=True, pool=False, provider=False, read=False, write=False, b
 
 # ------------------------------------------------------------- the section itself
 
-def test_the_gcloud_plugin_contributes_the_section_and_the_tree_decides(tmp_path: Path):
+def test_the_gcp_plugin_contributes_the_section_and_the_tree_decides(tmp_path: Path):
     assert [s.name for s in bs.discover()] == ["github", "gcp"]   # GitHub first (the core's), then the installed plugins' by name
     gce = bs.gather(_tree(tmp_path), gh=False)
     assert _section().wanted_default(gce) is True

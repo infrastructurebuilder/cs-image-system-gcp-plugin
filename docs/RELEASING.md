@@ -20,6 +20,17 @@ three at the new version can be installed from TestPyPI, and only then
 says the release is published; the system's next lock or take of them can
 follow at once.
 
+`<part|version>` is one of three things. A part (`major`, `minor`,
+`patch`) gives the next final version. A final version may be written
+out (`0.2.5`). A **development version** may be written out too
+(`0.2.5.dev1`, numbered from 1), and is taken only so: a part never
+opens one. The family releases finals; a development version is cut
+once, before the first release of a name the index has never held ("A
+project new to the index", below). The final that follows a
+development version is written out as well (`just release 0.2.5`),
+since `patch` from `0.2.5.dev1` gives `0.2.6`. Any other word is
+refused, with nothing changed.
+
 **TestPyPI lists a release minutes before it can install it.** Its pages
 are cached, and one cache node answers ahead of another. So whatever
 here asks TestPyPI for something just published first waits until it is
@@ -50,8 +61,12 @@ push, a tag, an upload or a commit.
 **Until 1.0 every release goes to TestPyPI alone**, by the operator's
 standing decision (cs-image-system-3 specification 013): `just release`
 refuses `pypi` with exit 2, the `Publish` workflow has no PyPI job, and
-PyPI keeps its last versions. The PyPI publisher and environment below
-stay set up for 1.0.
+PyPI keeps its last versions, which are under the names the family had
+before its release 0.2.4 (the [README](../README.md#the-family) keeps
+that record). None of the three names below exists on PyPI yet: at 1.0
+each is created there as "A project new to the index" says and given
+its publisher as in "1. On PyPI". The repository's `pypi` environment
+stays set up for it.
 
 The decision is lifted at 1.0 by one named change here, reviewed as
 one: `scripts/release` gives up its refusal of `pypi` (`Declined`);
@@ -98,33 +113,39 @@ This is done once per project and per index, by someone who is an
 repository: the workflow is already written for it.
 
 **Names, not to be mixed up.** The projects on each index are named after
-the packages: **`cs-image-system-gcloud-runtime-plugin`**,
-**`cs-image-system-gcloud-tofu-plugin`** and **`cs-image-system-gcloud-state-plugin`**
+the packages: **`cs-image-system-gcp-runtime-plugin`**,
+**`cs-image-system-gcp-tofu-plugin`** and **`cs-image-system-gcp-state-plugin`**
 (each at `https://pypi.org/project/<name>/` and
-`https://test.pypi.org/project/<name>/`). The repository on GitHub is
-**`cs-image-system-google-cloud`**. There is no index project called
-`cs-image-system-google-cloud`. Each project is where a publisher is added;
-the repository's name is what the publisher form asks for.
+`https://test.pypi.org/project/<name>/`, once the index holds it). The
+repository on GitHub is **`cs-image-system-gcp-plugin`**. There is no
+index project called `cs-image-system-gcp-plugin`. Each project is where
+a publisher is added; the repository's name is what the publisher form
+asks for.
 
 | Name | What it is | Where it is used below |
 | --- | --- | --- |
-| `cs-image-system-gcloud-runtime-plugin`, `cs-image-system-gcloud-tofu-plugin`, `cs-image-system-gcloud-state-plugin` | the three projects on PyPI and TestPyPI (`[project] name` in each `packages/*/pyproject.toml`) | the projects you open to add a publisher, one each |
-| `cs-image-system-google-cloud` | the GitHub repository, under the owner `infrastructurebuilder` | the form's **Repository name** field |
+| `cs-image-system-gcp-runtime-plugin`, `cs-image-system-gcp-tofu-plugin`, `cs-image-system-gcp-state-plugin` | the three projects on PyPI and TestPyPI (`[project] name` in each `packages/*/pyproject.toml`) | the projects you open to add a publisher, one each |
+| `cs-image-system-gcp-plugin` | the GitHub repository, under the owner `infrastructurebuilder` | the form's **Repository name** field |
+
+These are the family's names from its release 0.2.4. The projects it
+published under before keep their last release, 0.2.3, and nothing is
+published to them again; the [README](../README.md#the-family) names
+them.
 
 If one of the three is not under **Your projects**, either the account
 signed in is not one of its owners, and its publisher is added from an
 account that is, or the index has never held the project. A project the
-index has never held (on PyPI, `cs-image-system-gcloud-tofu-plugin` and
-`cs-image-system-gcloud-state-plugin` until 1.0) is created first, by an
-upload with a token, and given its publisher after ("A project new to
-the index", below).
+index has never held (on TestPyPI, all three until the development
+version that goes before 0.2.4; on PyPI, all three until 1.0) is
+created first, by an upload with a token, and given its publisher after
+("A project new to the index", below).
 
 ### 1. On PyPI
 
 1. Sign in to [pypi.org](https://pypi.org) as an Owner of the three
    projects.
-2. Open **Your projects**, find `cs-image-system-gcloud-runtime-plugin`
-   (not `cs-image-system-google-cloud`, which is the repository), and
+2. Open **Your projects**, find `cs-image-system-gcp-runtime-plugin`
+   (not `cs-image-system-gcp-plugin`, which is the repository), and
    choose **Manage**.
 3. Choose **Publishing** in the project's menu.
 4. Under **Add a new publisher**, choose the **GitHub** tab and fill in:
@@ -132,13 +153,13 @@ the index", below).
    | Field | Value |
    | --- | --- |
    | Owner | `infrastructurebuilder` |
-   | Repository name | `cs-image-system-google-cloud` (the GitHub repository, not a project) |
+   | Repository name | `cs-image-system-gcp-plugin` (the GitHub repository, not a project) |
    | Workflow name | `publish.yml` |
    | Environment name | `pypi` |
 
 5. Choose **Add**. The publisher is listed under the project's publishers.
-6. Do steps 2 to 5 again for `cs-image-system-gcloud-tofu-plugin` and for
-   `cs-image-system-gcloud-state-plugin`, with the same four values. Each
+6. Do steps 2 to 5 again for `cs-image-system-gcp-tofu-plugin` and for
+   `cs-image-system-gcp-state-plugin`, with the same four values. Each
    project needs its own publisher: an upload for a project without one is
    refused.
 
@@ -177,7 +198,7 @@ Neither environment needs a secret.
 Push a tag for a version that is new on both indexes, then watch the run:
 
 ```sh
-GH_PAGER=cat gh run list --repo infrastructurebuilder/cs-image-system-google-cloud --workflow publish.yml --limit 1
+GH_PAGER=cat gh run list --repo infrastructurebuilder/cs-image-system-gcp-plugin --workflow publish.yml --limit 1
 ```
 
 The `testpypi` job publishes; until 1.0 there is no `pypi` job.
@@ -207,49 +228,89 @@ not here:
   (owner, repository, workflow, environment) until its project exists, so
   a second new project cannot be given one with the same four values.
 
-So a project new to the index is created by an Owner, with a token:
+So a project new to the index is created by an Owner, with a token.
+And the release that needs the project is not the run that meets the
+refusal: a **development version** goes first, so that the release
+itself is published by its tag's push with no token, like any other.
+This is the order of the family's 0.2.4, the first release under its
+`gcp` names, when the index held none of the three (this repository's
+specification 002):
 
-1. Cut the release as usual (`just release <part|version>`, then push the
-   tag). The `Publish` run uploads what the index already holds projects
-   for, and stops at the new project.
-2. Upload the new project's first files from the run's own build (its
-   `dist` artifact, so the rerun in step 4 finds the very files it built),
-   with the Owner's TestPyPI token, typed for that one upload and stored
-   nowhere:
+1. Cut a development version, written out, and push its tag:
 
    ```sh
-   GH_PAGER=cat gh run download <run-id> --name dist --dir dist --repo infrastructurebuilder/cs-image-system-google-cloud
-   uv publish --index testpypi --token <token> dist/<new_project>-<version>[-.]*
+   just release <X.Y.Z>.dev1
+   git push origin HEAD v<X.Y.Z>.dev1
+   ```
+
+   `just release` is run here with **no upload token in its
+   environment**: its first line must say `published by the tag's push`.
+   Where the shell holds one, take it out for the command:
+   `env -u UV_PUBLISH_TOKEN -u TEST_PYPI_TOKEN just release <X.Y.Z>.dev1`.
+   With a token the script would upload its own local build before the
+   tag ("How the release decides where to upload"). The workflow's build
+   of the same version may differ from the local one, an index takes no
+   second file under one name, and the version could not be cut again.
+2. The tag's `Publish` run builds the three, and its `testpypi` job
+   fails. That is expected. Where every name is new, no project names
+   the repository as its publisher, so the job's one exchange is
+   refused and nothing is uploaded. Where the index already holds some
+   of the projects, the job uploads those and stops at the new one, as
+   the correction above says.
+3. Upload the new projects' first files from that run's own build (its
+   `dist` artifact, so the rerun in step 5 finds the very files it
+   built), with the Owner's TestPyPI token. The token is typed at a
+   prompt that does not show it, for that one upload; it is in no file,
+   no shell history and no secret, and the line that used it unsets it:
+
+   ```sh
+   D=$(mktemp -d)
+   GH_PAGER=cat gh run download <run-id> --name dist --dir "$D" --repo infrastructurebuilder/cs-image-system-gcp-plugin
+   printf 'TestPyPI token (not shown): '; read -rs UV_PUBLISH_TOKEN; echo
+   UV_PUBLISH_TOKEN="$UV_PUBLISH_TOKEN" uv publish --index testpypi "$D"/<new_project>-<version>[-.]*; unset UV_PUBLISH_TOKEN
    ```
 
    The files' names spell the project with underscores, for example
-   `cs_image_system_gcloud_state_plugin-0.2.3-py3-none-any.whl`. That
-   upload creates the project, with the token's account as its owner.
-   (A token in the environment when `just release` runs does the same, for
-   all three, before the tag: "How the release decides where to upload".)
-3. Give the new project its trusted publisher (its **Manage**,
+   `cs_image_system_gcp_state_plugin-0.2.4.dev1-py3-none-any.whl`; where
+   every name is new, `"$D"/*<version>*` is all of them. The upload
+   creates each project, with the token's account as its owner. An index
+   limits how many projects one account creates in a day: if it refuses
+   one, the others stay, and this step is finished on a later day,
+   before step 4 for that project.
+4. Give each new project its trusted publisher (its **Manage**,
    **Publishing**, **Add a new publisher**, the four values in "Setting up
    trusted publishing" above), and remove any pending publisher left for
    it.
-4. Rerun the `Publish` run's failed job:
+5. Rerun the `Publish` run's failed job:
 
    ```sh
-   GH_PAGER=cat gh run rerun <run-id> --failed --repo infrastructurebuilder/cs-image-system-google-cloud
+   GH_PAGER=cat gh run rerun <run-id> --failed --repo infrastructurebuilder/cs-image-system-gcp-plugin
    ```
 
-   It skips every file the index already holds and uploads the rest. If it
-   fails with `403 ... OIDC scoped token is not valid for project`, the
-   index's pages have not yet caught up with the token's upload; wait a
-   minute and rerun it again.
+   It finds every file already on the index and passes, which proves the
+   repository may publish each project before the release that needs it.
+   If it fails with `403 ... OIDC scoped token is not valid for project`,
+   the index's pages have not yet caught up with the token's upload; wait
+   a minute and rerun it again.
+6. `just published <X.Y.Z>.dev1` waits until all three can be installed
+   at the development version. It asks for the version exactly; a
+   development version sorts before its release, so an installation that
+   asks for a release never takes it.
+7. Then the release, written out, and not before step 5's run is green
+   for every project:
 
-Then `just published <version>` waits for all three, the new project
-among them, as after any release. From then on the project publishes on
-the tag's push like the others.
+   ```sh
+   just release <X.Y.Z>
+   git push origin HEAD v<X.Y.Z>
+   just published <X.Y.Z>
+   ```
 
-The steps above are written for TestPyPI. On PyPI (at 1.0, for
-`cs-image-system-gcloud-tofu-plugin` and
-`cs-image-system-gcloud-state-plugin`) they are the same with a PyPI
-token, `--index pypi` and the `pypi` environment.
+   The workflow uploads the three with no token. From then on each
+   project publishes on the tag's push like any other.
+
+The steps above are written for TestPyPI. On PyPI (at 1.0, for all
+three names) they are the same with a PyPI token, `--index pypi` and
+the `pypi` environment.
 
 ## If you fork this repository
 
@@ -263,19 +324,21 @@ To release a fork under names of its own:
 
 1. **Choose three new distribution names** and write them in each
    `packages/*/pyproject.toml` (`[project] name`), in the OpenTofu plugin's
-   exact pin on the runtime (`packages/gcloud-tofu-plugin/pyproject.toml`, and
+   exact pin on the runtime (`packages/gcp-tofu-plugin/pyproject.toml`, and
    the `[[tool.bumpversion.files]]` entry for it in the root
    `pyproject.toml`), and in `NAMES` in [scripts/release](../scripts/release).
    - A name decides its package's **namespace**: the qualified form of its
-     words. Today they are `gcloud-runtime`, `gcloud-tofu` and `gcloud-state`, so a
-     tree may write `gcloud-runtime/gcloud`. New names give new namespaces,
+     words. Today they are `gcp-runtime`, `gcp-tofu` and `gcp-state`, so a
+     tree may write `gcp-runtime/gcp`. New names give new namespaces,
      and a tree that wrote the old qualified words must write the new ones
      (`tests/pipeline/test_qualified_words.py` names them). Bare words
-     (`gcloud`) are unaffected.
-   - The system's `gcloud` extra (`cs-image-system[gcloud]`) installs the
-     upstream family by its names. A fork's family is installed by its own
-     names instead, for example
-     `uv tool install cs-image-system --with <runtime-name> --with <tf-name> --with <gcs-name>`.
+     (`gcp`) are unaffected.
+   - The system's own extra for Google Cloud installs a family by the
+     names that extra holds, never a fork's (the
+     [README's "Installing"](../README.md#installing) says what the extra
+     is called and what it installs). A fork's family is installed by its
+     own names instead, beside the system, in that section's install
+     form with the fork's three names in place of the family's.
 2. **Point the workflow at the fork**: change the repository named in the
    `if:` line of `.github/workflows/publish.yml` to `<you>/<your-repo>`, and
    the package whose version the tag is checked against if you renamed its
@@ -285,15 +348,20 @@ To release a fork under names of its own:
    configuration (owner, repository, workflow, environment), so a pending
    publisher cannot be registered for all three with the same four values,
    and the `Publish` run cannot create them all (*corrected 2026-12-04*;
-   "A project new to the index" above). At the first release (step 5),
-   upload each project's first files with your own account's token, as in
-   that section; that creates each project, with you as its owner. Then
-   give each its trusted publisher from the project's **Publishing** page:
-   your GitHub owner and repository, `publish.yml`, and `testpypi` (`pypi`
-   on pypi.org, at 1.0). Later releases publish on the tag's push.
+   "A project new to the index" above). So the first release (step 5)
+   follows that section's order: a development version first, whose run
+   fails as expected; then each project's first files uploaded from that
+   run's build with your own account's token, which creates each project
+   with you as its owner. Then give each its trusted publisher from the
+   project's **Publishing** page: your GitHub owner and repository,
+   `publish.yml`, and `testpypi` (`pypi` on pypi.org, at 1.0), and rerun
+   the failed job. Later releases publish on the tag's push.
 4. **Create the `testpypi` and `pypi` environments** in your repository, as
    in step 3 above.
-5. **Release**: `just release <version>`, then push the tag.
+5. **Release**: the seven steps of "A project new to the index" above,
+   from `just release <X.Y.Z>.dev1` to `just published <X.Y.Z>`. Every
+   release after it is `just release <part|version>`, then the push of
+   the tag.
 
 If you would rather upload with a token than set up trusted publishing,
 export it as `UV_PUBLISH_TOKEN` (or `PYPI_TOKEN` / `TEST_PYPI_TOKEN`) when you
