@@ -40,7 +40,7 @@ def test_the_iap_runtimes_session_agent_bakes_apk_on_alpine(family_run):
 
 
 def test_the_filestore_storage_bakes_apk_on_alpine():
-    from cs_image_system.gcloud_tofu_plugin.tf_gcp_storage_builder import TofuFilestoreStorageBuilder
+    from cs_image_system.gcp_tofu_plugin.tf_gcp_storage_builder import TofuFilestoreStorageBuilder
     # the builder asks the images service for the OS type: the stub's
     # context carries that one service, answered by the kit's own lookup
     images = SimpleNamespace(os_type_for_family=os_type_for_family)

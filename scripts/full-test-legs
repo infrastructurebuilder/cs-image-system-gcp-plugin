@@ -22,7 +22,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGES = ("gcloud-runtime-plugin", "gcloud-tofu-plugin", "gcloud-state-plugin")
+PACKAGES = ("gcp-runtime-plugin", "gcp-tofu-plugin", "gcp-state-plugin")
 
 
 def say(line: str) -> None:

@@ -1,6 +1,21 @@
 <!--
 Sync Impact Report (the amendments' record)
 
+Version change: 1.0.0 -> 1.0.1
+Bump: PATCH. Wording alone: the title takes the repository's new name.
+  No principle, constraint or other sentence changes.
+Amended: 2026-12-06, by the operator (specification 002,
+  Clarifications, session 2026-12-06: the rename's work carries this
+  one wording amendment, and the answer there is its approval).
+Former title: "cs-image-system-google-cloud Constitution". The
+  repository is renamed infrastructurebuilder/cs-image-system-gcp-plugin
+  (specification 002, FR-009).
+Templates: plan, spec and tasks templates read this file at run time and
+  were not modified.
+Deferred items: none.
+
+Earlier amendments, in their own words:
+
 Version change: none -> 1.0.0
 Ratified: 2026-12-04, by the operator ("make the google cloud a
   speckit-enabled repo").
@@ -17,7 +32,7 @@ Templates: plan, spec and tasks templates read this file at run time and
 Deferred items: none.
 -->
 
-# cs-image-system-google-cloud Constitution
+# cs-image-system-gcp-plugin Constitution
 
 ## Users
 
@@ -224,4 +239,4 @@ amendment.
   before it is planned: it names its user and its requirement, and ends
   in an executable acceptance.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-04 | **Last Amended**: 2026-12-04
+**Version**: 1.0.1 | **Ratified**: 2026-12-04 | **Last Amended**: 2026-12-06

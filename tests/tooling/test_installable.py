@@ -30,7 +30,7 @@ import pytest
 REPO = Path(__file__).resolve().parents[2]
 SCRIPT = REPO / "scripts" / "installable"
 JUST = shutil.which("just")
-FAMILY = [f"cs-image-system-gcloud-{p}-plugin==0.2.4" for p in ("runtime", "tofu", "state")]
+FAMILY = [f"cs-image-system-gcp-{p}-plugin==0.2.4" for p in ("runtime", "tofu", "state")]
 
 STAND_IN = r"""#!{python}
 import json, os, subprocess, sys
@@ -211,7 +211,7 @@ def test_the_floors_are_the_root_manifests_lower_bounds_on_the_system(tmp_path):
 name = "w"
 dependencies = ["cs-image-system-contract>=0.5"]
 [dependency-groups]
-dev = ["cs-image-system-gcloud-runtime-plugin[test]", "cs-image-system-system[testing]>=0.1.17.dev1,<0.2",
+dev = ["cs-image-system-gcp-runtime-plugin[test]", "cs-image-system-system[testing]>=0.1.17.dev1,<0.2",
        "Cs_Image_System.Kit >= 0.2.5 ; python_version >= '3.13'", "pytest>=8.3", "cs-image-system-contract>=0.5",
        {include-group = "pins"}]
 pins = ["cs-image-system-engine<0.2,>=0.1.17.dev1"]
@@ -277,9 +277,9 @@ name = "pytest"
 version = "8.3.0"
 source = { registry = "https://pypi.org/simple/" }
 [[package]]
-name = "cs-image-system-gcloud-runtime-plugin"
+name = "cs-image-system-gcp-runtime-plugin"
 version = "0.2.3"
-source = { editable = "packages/gcloud-runtime-plugin" }
+source = { editable = "packages/gcp-runtime-plugin" }
 [[package]]
 name = "cs-image-system-contract"
 version = "0.5.4"

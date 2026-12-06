@@ -25,7 +25,7 @@ on:
 jobs:
   build:
     # only the repository the indexes trust publishes; a fork names its own here (docs/RELEASING.md)
-    if: github.repository == 'infrastructurebuilder/cs-image-system-google-cloud'
+    if: github.repository == 'infrastructurebuilder/cs-image-system-gcp-plugin'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
@@ -37,7 +37,7 @@ jobs:
 
       - name: The tag is the family's version
         run: |
-          version=$(sed -n 's/^version = "\(.*\)"$/\1/p' packages/gcloud-runtime-plugin/pyproject.toml | head -1)
+          version=$(sed -n 's/^version = "\(.*\)"$/\1/p' packages/gcp-runtime-plugin/pyproject.toml | head -1)
           [ "v$version" = "$GITHUB_REF_NAME" ] || { echo "publish: the tag $GITHUB_REF_NAME is not the family's version ($version)"; exit 1; }
           echo "publish: $version, to TestPyPI"
 

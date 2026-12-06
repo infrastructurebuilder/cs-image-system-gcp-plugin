@@ -108,6 +108,6 @@ def test_a_gce_image_naming_another_user_than_its_root_is_refused(family_root, m
 
 def test_the_resolver_is_what_the_gce_source_emits():
     """The Google Cloud packer source carries no fallback of its own."""
-    from cs_image_system.gcloud_runtime import gcp_packer_source
+    from cs_image_system.gcp_runtime import gcp_packer_source
     src = inspect.getsource(gcp_packer_source)
     assert "resolve_bake_user(" in src and "model.ssh_username" not in src, gcp_packer_source.__name__

@@ -113,7 +113,7 @@ def test_a_name_longer_than_gce_takes_is_refused_naming_the_limit(family_root, m
 
 
 def test_the_gce_rule_itself():
-    from cs_image_system.gcloud_runtime.gcp_runtime_builders import GCPCloudBuilder
+    from cs_image_system.gcp_runtime.gcp_runtime_builders import GCPCloudBuilder
     gce_rule = GCPCloudBuilder.image_name_problem
     assert gce_rule(None, "Any Case Is Fine-20260826-120000") is None     # type: ignore[arg-type]
     assert gce_rule(None, "a" * 64) is not None                           # type: ignore[arg-type]

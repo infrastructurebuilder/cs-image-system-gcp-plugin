@@ -5,6 +5,12 @@
 
 """Cut a release of the Google Cloud family: `just release <part|version> [test|pypi] [yes]`.
 
+The version is a part's next final (major, minor, patch), a final written out
+(X.Y.Z), or a development version written out (X.Y.Z.devN, N from 1; the bump
+writes .dev0 as the final, so it is refused): a part never opens
+a development version, which a name new to the index needs once
+(docs/RELEASING.md, "A project new to the index").
+
 A release is published one of two ways. The usual one is trusted publishing:
 this script tags the version, the operator pushes the tag, and the `Publish`
 workflow (.github/workflows/publish.yml) uploads it to TestPyPI, with no token
@@ -54,10 +60,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 INSTALLABLE = str(ROOT / "scripts" / "installable")
-NAMES = ("cs-image-system-gcloud-runtime-plugin", "cs-image-system-gcloud-tofu-plugin", "cs-image-system-gcloud-state-plugin")
+NAMES = ("cs-image-system-gcp-runtime-plugin", "cs-image-system-gcp-tofu-plugin", "cs-image-system-gcp-state-plugin")
 INDEXES = {"test": ("testpypi", "https://test.pypi.org/pypi/{name}/json", "TEST_PYPI_TOKEN"),
            "pypi": ("pypi", "https://pypi.org/pypi/{name}/json", "PYPI_TOKEN")}
-VERSION = re.compile(r"^\d+\.\d+\.\d+$")
+VERSION = re.compile(r"^\d+\.\d+\.\d+(\.dev[1-9]\d*)?$")   # a final, or a development version (from .dev1), written out
 
 
 class Refused(Exception):
@@ -114,7 +120,7 @@ def new_version(part: str) -> str:
     if VERSION.match(part):
         return part
     if part not in ("major", "minor", "patch"):
-        raise Refused(f"{part!r} is neither a part (major, minor, patch) nor a version like 0.2.1")
+        raise Refused(f"{part!r} is neither a part (major, minor, patch) nor a version like 0.2.1 or 0.2.1.dev1")
     return sh("uv", "run", "--no-sync", "bump-my-version", "show", "--increment", part, "new_version",
               capture=True).stdout.strip()
 

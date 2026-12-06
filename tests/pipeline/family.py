@@ -5,7 +5,7 @@
 """The Google Cloud family's pipeline harness: a stubbed run over a private
 copy of the family's own fixture (``tests/fixture``), through the published
 test kit (``cs_image_system.system.testing``), with the family's own stubs
-(``cs_image_system.gcloud_runtime.testing``) and the Terraform roots
+(``cs_image_system.gcp_runtime.testing``) and the Terraform roots
 library's standing in for the outside world.
 
 It keeps the names the tests used in cs-image-system-3's shared harness,
@@ -21,7 +21,7 @@ import re
 import shutil
 from pathlib import Path
 
-from cs_image_system.gcloud_runtime import testing as gcloud_testing
+from cs_image_system.gcp_runtime import testing as gcp_testing
 from cs_image_system.system import testing as kit
 from cs_image_system.system.testing import (
     FIXED_CHECKED_AT,
@@ -73,8 +73,8 @@ FIXTURE_CONFIG = REPO / "tests" / "fixture"     # the family's own; no run ever 
 
 def record_network_facts(root: Path, checked_at: str = FIXED_CHECKED_AT) -> Path:
     """The network facts a real run would have recorded for the tree under
-    ``root`` (its ``gcloud`` runtimes' declared networks and subnets)."""
-    return gcloud_testing.record_runtime_facts(root, checked_at)
+    ``root`` (its ``gcp`` runtimes' declared networks and subnets)."""
+    return gcp_testing.record_runtime_facts(root, checked_at)
 
 
 def copy_config(tmp_path: Path, name: str = "config") -> Path:
@@ -94,7 +94,7 @@ def stub_environment(monkeypatch, config: Path | None = None) -> list[str]:
     ``stub_environment.retags``."""
     retags: list[tuple[str, dict[str, str]]] = []
     journal = kit.stub_core(monkeypatch, FIXTURE_CONFIG / kit.IDENTITY_FILE, stubs=(
-        functools.partial(gcloud_testing.stub, retags=retags, config=config or FIXTURE_CONFIG),
+        functools.partial(gcp_testing.stub, retags=retags, config=config or FIXTURE_CONFIG),
         roots_testing.stub,
     ))
     stub_environment.retags = retags  # type: ignore[attr-defined]

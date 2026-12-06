@@ -8,7 +8,7 @@
 
 set shell := ["bash", "-uc"]
 
-packages := "gcloud-runtime-plugin gcloud-tofu-plugin gcloud-state-plugin"
+packages := "gcp-runtime-plugin gcp-tofu-plugin gcp-state-plugin"
 
 default:
 	@just --list
@@ -79,14 +79,15 @@ published version:
 # test kit's strict session (a run that collects nothing or skips anything fails)
 test: lint typecheck surface-check pytest
 
-# `test`, then the legs that need more than the process: the low end of the SDK
-# ranges, and the two starters that declare Google Cloud rendered, validated and
-# dry-run with the system from the index (scripts/full-test-legs says each leg)
+# `test`, then the one leg that needs more than the lock's environment: the
+# packages' own tests and surface checks at the low end of the SDK ranges, in a
+# fresh environment from the index (scripts/full-test-legs says each leg)
 full-test: test
 	uv run --no-sync python scripts/full-test-legs
 
 # Cut a release of the family: PART is a bump-my-version part (major, minor,
-# patch) or an explicit version; INDEX is `test` (TestPyPI; `pypi` is refused until 1.0), the index an
+# patch), which gives the next final, or a version written out (a development version, X.Y.Z.devN,
+# is taken only so); INDEX is `test` (TestPyPI; `pypi` is refused until 1.0), the index an
 # upload token in the environment uploads to (none needed: see below). It refuses a
 # version either index ever held, moves the one number in the three manifests, runs
 # `full-test`, builds, then commits and tags v<version>. Pushing the tag publishes the

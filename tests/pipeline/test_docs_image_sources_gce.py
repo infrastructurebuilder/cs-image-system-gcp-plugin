@@ -2,15 +2,15 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
-"""The gcloud runtime documents its own translation: its README carries an
+"""The gcp runtime documents its own translation: its README carries an
 "Image query translation" table, one row per key of the system's
 vocabulary, saying exactly what ``supported_query_keys()`` says, and names
 the part of the image-source catalog the plugin ships
 (``data/image-sources.yml``).
 
 Carried from cs-image-system-3's ``tests/test_docs_image_sources.py``
-(spec 005, T024): the ``gcloud-runtime-plugin`` parametrization of its two
-README cases. The other runtimes' READMEs and the contract's vocabulary
+(spec 005, T024): the Google Cloud runtime plugin's parametrization of its
+two README cases. The other runtimes' READMEs and the contract's vocabulary
 list stay there.
 """
 from __future__ import annotations
@@ -22,9 +22,9 @@ from typing import Any, cast
 from family import REPO
 
 from cs_image_system.contract.image import QUERY_KEYS
-from cs_image_system.gcloud_runtime.gcp_runtime_builders import GCPCloudBuilder
+from cs_image_system.gcp_runtime.gcp_runtime_builders import GCPCloudBuilder
 
-PACKAGE = REPO / "packages" / "gcloud-runtime-plugin"
+PACKAGE = REPO / "packages" / "gcp-runtime-plugin"
 HEADING = "### Image query translation"
 ROW = re.compile(r"^\|\s*`([a-z_]+)`\s*\|\s*([^|]*?)\s*\|")
 
@@ -53,7 +53,7 @@ def test_the_translation_table_says_what_the_plugin_declares():
 
 def test_the_readme_names_the_catalog_part_the_plugin_ships():
     text = (PACKAGE / "README.md").read_text()
-    data = PACKAGE / "src" / "cs_image_system" / "gcloud_runtime" / "data" / "image-sources.yml"
+    data = PACKAGE / "src" / "cs_image_system" / "gcp_runtime" / "data" / "image-sources.yml"
     assert data.is_file()
     assert "data/image-sources.yml" in text, f"the README does not name {data.relative_to(REPO)}"
     assert GCPCloudBuilder.image_source_entries(), "the plugin ships no catalog entries"

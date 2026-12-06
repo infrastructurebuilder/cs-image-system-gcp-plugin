@@ -51,11 +51,35 @@ def _git(root: Path, *args: str) -> str:
     return subprocess.run(["git", "-C", str(root), *args], check=True, capture_output=True, text=True).stdout
 
 
+#: a runtime written with the family's former word, as the installed system's starters may still write it
+_FORMER_RUNTIME_TYPE = re.compile(r"^([ \t]*type:[ \t]*)gcloud[ \t]*$", flags=re.M)
+
+
+def _write_the_family_word(root: Path) -> None:
+    """Where the starter copied under ``root`` writes its Google Cloud runtime
+    with the family's former word (``type: gcloud``), write ``type: gcp``, in
+    ``cfg/runtime-builders.yml`` alone. The starters are the system's and take
+    the new word with its own release (this repository's specification 002,
+    plan D5); the family answers to no former word, so until then a test's
+    copy is rewritten. This goes when the floor on the system (the root
+    manifest's ``dev`` group) reaches the release whose starters write
+    ``gcp``: from then on it finds nothing to rewrite."""
+    runtimes = root / "cfg" / "runtime-builders.yml"
+    if not runtimes.is_file():
+        return
+    text = runtimes.read_text()
+    rewritten = _FORMER_RUNTIME_TYPE.sub(r"\1gcp", text)
+    if rewritten != text:
+        runtimes.write_text(rewritten)
+
+
 def _starter_copy(tmp_path: Path, name: str = "standard-gce", remote: str | None = "git@github.com:acme/widgets.git") -> Path:
     """A rendered starter copied under ``tmp_path/tree`` as a git checkout
-    on ``develop``, with ``remote`` as its origin."""
+    on ``develop``, with ``remote`` as its origin, its Google Cloud runtime
+    written with the family's word (:func:`_write_the_family_word`)."""
     root = tmp_path / "tree"
     shutil.copytree(RENDERED() / name, root)
+    _write_the_family_word(root)
     _git(root, "init", "-q", "-b", "develop")
     _git(root, "config", "user.email", "t@example.invalid")
     _git(root, "config", "user.name", "t")

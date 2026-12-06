@@ -19,7 +19,7 @@ from typing import Any, cast
 import pytest
 from family import copy_config, load_context, stub_environment
 
-from cs_image_system.gcloud_runtime import gcp_runtime_builders as g
+from cs_image_system.gcp_runtime import gcp_runtime_builders as g
 
 SELF_LINK = "https://x/projects/almalinux-cloud/global/images/almalinux-10-x"
 

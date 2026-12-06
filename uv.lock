@@ -10,10 +10,10 @@ resolution-markers = [
 
 [manifest]
 members = [
-    "cs-image-system-gcloud-runtime-plugin",
-    "cs-image-system-gcloud-state-plugin",
-    "cs-image-system-gcloud-tofu-plugin",
-    "cs-image-system-google-cloud-workspace",
+    "cs-image-system-gcp-plugin-workspace",
+    "cs-image-system-gcp-runtime-plugin",
+    "cs-image-system-gcp-state-plugin",
+    "cs-image-system-gcp-tofu-plugin",
 ]
 
 [[package]]
@@ -531,9 +531,58 @@ wheels = [
 ]
 
 [[package]]
-name = "cs-image-system-gcloud-runtime-plugin"
+name = "cs-image-system-gcp-plugin-workspace"
 version = "0.2.3"
-source = { editable = "packages/gcloud-runtime-plugin" }
+source = { virtual = "." }
+
+[package.dev-dependencies]
+dev = [
+    { name = "bump-my-version" },
+    { name = "cs-image-system-ansible-plugin" },
+    { name = "cs-image-system-bash-mod-plugin" },
+    { name = "cs-image-system-default-os-plugin" },
+    { name = "cs-image-system-gcp-runtime-plugin", extra = ["test"] },
+    { name = "cs-image-system-gcp-state-plugin", extra = ["test"] },
+    { name = "cs-image-system-gcp-tofu-plugin", extra = ["test"] },
+    { name = "cs-image-system-local-state-plugin" },
+    { name = "cs-image-system-packer-plugin" },
+    { name = "cs-image-system-posix-identity-plugin" },
+    { name = "cs-image-system-system", extra = ["testing"] },
+    { name = "pyright" },
+    { name = "pytest" },
+    { name = "reuse" },
+    { name = "ruff" },
+]
+index-pins = [
+    { name = "cs-image-system-engine" },
+]
+
+[package.metadata]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "bump-my-version", specifier = ">=1.2" },
+    { name = "cs-image-system-ansible-plugin", specifier = ">=0.1.17.dev1,<0.2", index = "https://test.pypi.org/simple/" },
+    { name = "cs-image-system-bash-mod-plugin", specifier = ">=0.1.17.dev1,<0.2", index = "https://test.pypi.org/simple/" },
+    { name = "cs-image-system-default-os-plugin", specifier = ">=0.1.17.dev1,<0.2", index = "https://test.pypi.org/simple/" },
+    { name = "cs-image-system-gcp-runtime-plugin", extras = ["test"], editable = "packages/gcp-runtime-plugin" },
+    { name = "cs-image-system-gcp-state-plugin", extras = ["test"], editable = "packages/gcp-state-plugin" },
+    { name = "cs-image-system-gcp-tofu-plugin", extras = ["test"], editable = "packages/gcp-tofu-plugin" },
+    { name = "cs-image-system-local-state-plugin", specifier = ">=0.1.17.dev1,<0.2", index = "https://test.pypi.org/simple/" },
+    { name = "cs-image-system-packer-plugin", specifier = ">=0.1.17.dev1,<0.2", index = "https://test.pypi.org/simple/" },
+    { name = "cs-image-system-posix-identity-plugin", specifier = ">=0.1.17.dev1,<0.2", index = "https://test.pypi.org/simple/" },
+    { name = "cs-image-system-system", extras = ["testing"], specifier = ">=0.1.17.dev1,<0.2", index = "https://test.pypi.org/simple/" },
+    { name = "pyright", specifier = ">=1.1.390" },
+    { name = "pytest", specifier = ">=8.3" },
+    { name = "reuse", specifier = ">=6.2.0" },
+    { name = "ruff", specifier = ">=0.15" },
+]
+index-pins = [{ name = "cs-image-system-engine", specifier = ">=0.1.17.dev1,<0.2", index = "https://test.pypi.org/simple/" }]
+
+[[package]]
+name = "cs-image-system-gcp-runtime-plugin"
+version = "0.2.3"
+source = { editable = "packages/gcp-runtime-plugin" }
 dependencies = [
     { name = "cs-image-system-base" },
     { name = "cs-image-system-contract" },
@@ -567,9 +616,9 @@ requires-dist = [
 provides-extras = ["test"]
 
 [[package]]
-name = "cs-image-system-gcloud-state-plugin"
+name = "cs-image-system-gcp-state-plugin"
 version = "0.2.3"
-source = { editable = "packages/gcloud-state-plugin" }
+source = { editable = "packages/gcp-state-plugin" }
 dependencies = [
     { name = "cs-image-system-base" },
     { name = "cs-image-system-contract" },
@@ -595,13 +644,13 @@ requires-dist = [
 provides-extras = ["test"]
 
 [[package]]
-name = "cs-image-system-gcloud-tofu-plugin"
+name = "cs-image-system-gcp-tofu-plugin"
 version = "0.2.3"
-source = { editable = "packages/gcloud-tofu-plugin" }
+source = { editable = "packages/gcp-tofu-plugin" }
 dependencies = [
     { name = "cs-image-system-base" },
     { name = "cs-image-system-contract" },
-    { name = "cs-image-system-gcloud-runtime-plugin" },
+    { name = "cs-image-system-gcp-runtime-plugin" },
     { name = "cs-image-system-hashicorp-utils" },
     { name = "cs-image-system-tofu-roots" },
     { name = "google-cloud-compute" },
@@ -617,7 +666,7 @@ test = [
 requires-dist = [
     { name = "cs-image-system-base", specifier = ">=0.2,<0.3", index = "https://test.pypi.org/simple/" },
     { name = "cs-image-system-contract", specifier = ">=0.5,<0.7", index = "https://test.pypi.org/simple/" },
-    { name = "cs-image-system-gcloud-runtime-plugin", editable = "packages/gcloud-runtime-plugin" },
+    { name = "cs-image-system-gcp-runtime-plugin", editable = "packages/gcp-runtime-plugin" },
     { name = "cs-image-system-hashicorp-utils", specifier = ">=0.2,<0.3", index = "https://test.pypi.org/simple/" },
     { name = "cs-image-system-tofu-roots", specifier = ">=0.2,<0.3", index = "https://test.pypi.org/simple/" },
     { name = "google-cloud-compute", specifier = ">=1.49" },
@@ -625,55 +674,6 @@ requires-dist = [
     { name = "pytest", marker = "extra == 'test'", specifier = ">=8.3" },
 ]
 provides-extras = ["test"]
-
-[[package]]
-name = "cs-image-system-google-cloud-workspace"
-version = "0.2.3"
-source = { virtual = "." }
-
-[package.dev-dependencies]
-dev = [
-    { name = "bump-my-version" },
-    { name = "cs-image-system-ansible-plugin" },
-    { name = "cs-image-system-bash-mod-plugin" },
-    { name = "cs-image-system-default-os-plugin" },
-    { name = "cs-image-system-gcloud-runtime-plugin", extra = ["test"] },
-    { name = "cs-image-system-gcloud-state-plugin", extra = ["test"] },
-    { name = "cs-image-system-gcloud-tofu-plugin", extra = ["test"] },
-    { name = "cs-image-system-local-state-plugin" },
-    { name = "cs-image-system-packer-plugin" },
-    { name = "cs-image-system-posix-identity-plugin" },
-    { name = "cs-image-system-system", extra = ["testing"] },
-    { name = "pyright" },
-    { name = "pytest" },
-    { name = "reuse" },
-    { name = "ruff" },
-]
-index-pins = [
-    { name = "cs-image-system-engine" },
-]
-
-[package.metadata]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "bump-my-version", specifier = ">=1.2" },
-    { name = "cs-image-system-ansible-plugin", specifier = ">=0.1.17.dev1,<0.2", index = "https://test.pypi.org/simple/" },
-    { name = "cs-image-system-bash-mod-plugin", specifier = ">=0.1.17.dev1,<0.2", index = "https://test.pypi.org/simple/" },
-    { name = "cs-image-system-default-os-plugin", specifier = ">=0.1.17.dev1,<0.2", index = "https://test.pypi.org/simple/" },
-    { name = "cs-image-system-gcloud-runtime-plugin", extras = ["test"], editable = "packages/gcloud-runtime-plugin" },
-    { name = "cs-image-system-gcloud-state-plugin", extras = ["test"], editable = "packages/gcloud-state-plugin" },
-    { name = "cs-image-system-gcloud-tofu-plugin", extras = ["test"], editable = "packages/gcloud-tofu-plugin" },
-    { name = "cs-image-system-local-state-plugin", specifier = ">=0.1.17.dev1,<0.2", index = "https://test.pypi.org/simple/" },
-    { name = "cs-image-system-packer-plugin", specifier = ">=0.1.17.dev1,<0.2", index = "https://test.pypi.org/simple/" },
-    { name = "cs-image-system-posix-identity-plugin", specifier = ">=0.1.17.dev1,<0.2", index = "https://test.pypi.org/simple/" },
-    { name = "cs-image-system-system", extras = ["testing"], specifier = ">=0.1.17.dev1,<0.2", index = "https://test.pypi.org/simple/" },
-    { name = "pyright", specifier = ">=1.1.390" },
-    { name = "pytest", specifier = ">=8.3" },
-    { name = "reuse", specifier = ">=6.2.0" },
-    { name = "ruff", specifier = ">=0.15" },
-]
-index-pins = [{ name = "cs-image-system-engine", specifier = ">=0.1.17.dev1,<0.2", index = "https://test.pypi.org/simple/" }]
 
 [[package]]
 name = "cs-image-system-hashicorp-utils"

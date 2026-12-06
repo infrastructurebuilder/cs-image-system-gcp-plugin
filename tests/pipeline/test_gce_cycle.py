@@ -21,7 +21,7 @@ import yaml
 from family import FixtureRun, command_lines, copy_config
 
 from cs_image_system.base.meta_ledgers import PINS
-from cs_image_system.gcloud_runtime.gcp_runtime_builders import GCPCloudBuilder
+from cs_image_system.gcp_runtime.gcp_runtime_builders import GCPCloudBuilder
 
 _REAL_GCE_RETAG = GCPCloudBuilder.retag_image     # captured before any harness stub replaces it
 
@@ -261,7 +261,7 @@ def _seed_gce_chain(root: Path) -> None:
 
 @pytest.fixture
 def stub_gce_delete(monkeypatch):
-    from cs_image_system.gcloud_runtime.gcp_runtime_builders import GCPCloudBuilder
+    from cs_image_system.gcp_runtime.gcp_runtime_builders import GCPCloudBuilder
     deleted: list[str] = []
     monkeypatch.setattr(GCPCloudBuilder, "dispose_image", lambda self, build_id: deleted.append(build_id) or True)
     return deleted
@@ -337,7 +337,7 @@ def test_dispose_refuses_a_runtime_that_cannot_dispose(tmp_path, monkeypatch, st
     the base behaviour is stubbed back for this proof)."""
     from cs_image_system.base.basic.builder_base_runtime import RuntimeBuilderBase
     from cs_image_system.engine.commands.dispose import dispose_images
-    from cs_image_system.gcloud_runtime.gcp_runtime_builders import GCPCloudBuilder
+    from cs_image_system.gcp_runtime.gcp_runtime_builders import GCPCloudBuilder
     monkeypatch.setattr(GCPCloudBuilder, "dispose_image", RuntimeBuilderBase.dispose_image)
     root = copy_config(tmp_path)
     _seed_gce_chain(root)
@@ -372,7 +372,7 @@ def test_gcs_state_lookup_goes_through_gcloud(tmp_path, monkeypatch):
     from types import SimpleNamespace
     run = FixtureRun(tmp_path, monkeypatch)
     try:
-        from cs_image_system.gcloud_tofu_plugin.tf_gcp_storage_builder import TofuGcsStorageBuilder
+        from cs_image_system.gcp_tofu_plugin.tf_gcp_storage_builder import TofuGcsStorageBuilder
         builder = run.ctx.storage_builders["gcp-gcs"]
         assert isinstance(builder, TofuGcsStorageBuilder)
         bucket = next(s for s in run.ctx.storages if s.get_name() == "gce_bucket")
@@ -410,7 +410,7 @@ def test_gce_retag_merges_lineage_truth_into_the_image_labels(tmp_path, monkeypa
     generation-time labels (`csis_parent: series-…`, a placeholder
     fingerprint); after the bake the runtime relabels it from the record,
     keeping every other label and the label fingerprint GCE requires."""
-    from cs_image_system.gcloud_runtime import gcp_runtime_builders  # patched where it is read (a top-level import)
+    from cs_image_system.gcp_runtime import gcp_runtime_builders  # patched where it is read (a top-level import)
 
     class Image:
         labels = {"csis_parent": "series-basic-rh-10", "csis_fingerprint": "293d6de5ab5f3b4f",

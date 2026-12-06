@@ -24,7 +24,7 @@ import pytest
 from family import FixtureRun
 
 from cs_image_system.engine import state_query as sq
-from cs_image_system.gcloud_runtime.gcp_runtime_builders import GCPCloudBuilder
+from cs_image_system.gcp_runtime.gcp_runtime_builders import GCPCloudBuilder
 
 
 def _build(build_id: str, series: str, runtime: str, run: str = "run-1", parent: str = "external",

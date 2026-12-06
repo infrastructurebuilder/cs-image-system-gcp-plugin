@@ -18,7 +18,7 @@ from __future__ import annotations
 
 import pytest
 
-from cs_image_system.gcloud_runtime.gcp_runtime_builders import GCPCloudBuilder
+from cs_image_system.gcp_runtime.gcp_runtime_builders import GCPCloudBuilder
 
 CONSOLE_OK = """
 Sep  8 14:07:27 gce-test systemd[1]: Starting google-startup-scripts.service...

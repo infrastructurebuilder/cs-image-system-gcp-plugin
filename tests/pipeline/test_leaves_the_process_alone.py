@@ -31,4 +31,4 @@ def test_a_load_and_a_run_of_the_family_leave_the_process_as_they_found_it(tmp_p
         ctx = kit.load_context(root)
         summary = kit.drive_lifecycles(ctx, "all", apply=True)
     assert summary.ok, summary.error
-    assert [type(rb).__module__.split(".")[1] for rb in ctx.runtime_builders.values()] == ["gcloud_runtime"]
+    assert [type(rb).__module__.split(".")[1] for rb in ctx.runtime_builders.values()] == ["gcp_runtime"]
