@@ -6,7 +6,7 @@
 
 **Created**: 2026-12-06
 
-**Status**: Clarified, 2026-12-06 (five questions; Clarifications); drafted and widened to rename `gcloud` to `gcp` throughout the same day
+**Status**: Clarified, 2026-12-06 (seven questions in two sessions; Clarifications); drafted and widened to rename `gcloud` to `gcp` throughout the same day
 
 **Input**: User description: "rename repo to cs-image-system-gcp-plugin" (the operator, 2026-12-06, for this repository), then "widen Google Cloud spec 002 to rename gcloud to gcp" (the same day), after the operator asked whether the Google Cloud plugins should all say "gcp" instead of "gcloud": "I know it'd be a lot of resetting and churn, but that seems like a consistency issue that could be addressed while we have no real google resources in play".
 
@@ -110,6 +110,26 @@ specification (Clarifications).
   operator chose, not the provider word; the search for the former word
   allows it as a fourth exception, and the golden does not move on its
   account.
+- Q: Until cs-image-system changes its own table of words, a real
+  installation that meets `type: gcloud` is told to install the `gcloud`
+  extra and not to write `gcp`: should this specification accept that
+  for the window and document it, hold the first `gcp` release until
+  cs-image-system's change is ready, or make the `gcp` plugin itself
+  answer for the former word? → A: Accept it for the window and say so:
+  the former word is refused and nothing is generated; the line names
+  `gcp` where no umbrella table of words is installed and names the
+  `gcloud` extra where it is; this repository's install document says
+  what to rewrite, and says not to follow that line or install both
+  sets of distributions; cs-image-system's specification owes the
+  corrected line.
+- Q: The repository's constitution carries the old name in its title
+  ("cs-image-system-google-cloud Constitution"), and only the operator
+  amends the constitution: should this specification carry a wording
+  amendment, version 1.0.0 to 1.0.1, that gives it the new name, with
+  the operator's answer here as its approval? → A: Carry it: the
+  rename's work includes one wording amendment (1.0.1); the title and
+  the amendment record take the new name, and no principle changes. The
+  operator's answer here is the approval.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -141,11 +161,13 @@ validates and emits.
    validated and run dry, **Then** it behaves as the same configuration
    written `type: gcloud` did before the rename.
 3. **Given** the three `gcp` distributions installed beside a release
-   of the system, **When** a tree names the family's words, **Then** the
-   family loads.
-4. **Given** the documents, manifests, fixture and tests of this
-   repository, **When** they name the family, its packages or its
-   runtime word, **Then** they name the `gcp` forms.
+   of the system, and the former `gcloud` distributions not installed
+   with them (that release's `gcloud` extra left out), **When** a tree
+   names the family's words, **Then** the family loads.
+4. **Given** the documents (the constitution's title among them),
+   manifests, fixture and tests of this repository, **When** they name
+   the family, its packages or its runtime word, **Then** they name the
+   `gcp` forms.
 
 ---
 
@@ -156,22 +178,34 @@ qualified word with a `gcloud-*` namespace, runs a command with the
 renamed family installed.
 
 **Why this priority**: a word that silently stops working strands the
-operator; one line saying what to write instead does not.
+operator; one line saying what to write instead does not. The line is
+the system's, not this family's: until cs-image-system changes its own
+table of words, an installation that carries that table is told to
+install the `gcloud` extra, and this repository's install document
+carries what the line cannot (Clarifications).
 
-**Independent Test**: a configuration that writes the former runtime
-word or a former namespace is refused at load, in one line that names
-the words the installed plugins register, `gcp` among them; nothing is
-generated or applied.
+**Independent Test**: in this repository's own environment, which
+carries no umbrella table of words, a configuration that writes the
+former runtime word or a former namespace is refused at load, in one
+line that names the words the installed plugins register, `gcp` among
+them; nothing is generated or applied.
 
 **Acceptance Scenarios**:
 
-1. **Given** a configuration with `type: gcloud`, **When** it is loaded,
-   **Then** the load is refused and the message names the runtime words
-   that are registered, `gcp` among them.
+1. **Given** a configuration with `type: gcloud` and no umbrella table
+   of words installed, **When** it is loaded, **Then** the load is
+   refused and the message names the runtime words that are registered,
+   `gcp` among them.
 2. **Given** a configuration with a qualified word in a former namespace
    (`gcloud-runtime/...`, `gcloud-tofu/...`, `gcloud-state/...`),
    **When** it is loaded, **Then** it is refused as cs-image-system
    already refuses a renamed plugin's former namespace.
+3. **Given** a configuration with `type: gcloud` in an installation that
+   carries cs-image-system's umbrella and its table of words, **When**
+   it is loaded before cs-image-system's own change, **Then** the load
+   is refused and nothing is generated, and the line names the `gcloud`
+   extra; this repository's install document says to write `gcp` and
+   not to follow that line.
 
 ---
 
@@ -224,6 +258,11 @@ they install.
   executable, a document telling an operator to run `gcloud auth ...`) is
   not the family's name and stays.
 - The bootstrap section is already named `gcp`; its name does not move.
+- The constitution's title carries the repository's former name, and the
+  constitution is the operator's to amend. The rename's work makes that
+  one wording amendment (1.0.1) on the operator's answer in
+  Clarifications, and changes nothing else in it; the amendment's own
+  record names the former title, as a record of history.
 - This repository's fixture names its runtime `gcloud-east1`. That is a
   label an operator chose, as any configuration's runtime name is, not
   the provider word: it keeps its name, in the fixture, the tests and
@@ -258,6 +297,13 @@ they install.
   same mechanism and extras; cs-image-system's own specification of its
   side of this rename starts after 007's phase 3 merges, and this one
   does not wait for it.
+- In the same window, following the system's line for `type: gcloud`
+  (install the `gcloud` extra) puts the former distributions beside the
+  new ones. Installing both sets in one environment is not supported.
+  This specification adds no rule for it: the system's existing rule for
+  two plugins that claim one thing answers, and the plan reads what it
+  says. The install document says to remove the former distributions
+  first, or to install the system without its `gcloud` extra.
 - Between this family's first `gcp` release and cs-image-system's change,
   cs-image-system's `gcloud` extra keeps installing the former
   distributions at their last release, 0.2.3, and a configuration
@@ -285,8 +331,14 @@ they install.
   every use of `gcloud` that names Google's command-line tool MUST NOT
   change.
 - **FR-005**: A configuration that writes the former runtime word or a
-  former namespace MUST be refused at load in one line naming the
-  registered words, and nothing generated or applied.
+  former namespace MUST be refused at load in one line, and nothing
+  generated or applied. The line is the system's own: it names the
+  registered words, `gcp` among them, where no umbrella table of words
+  is installed (this repository's own environment), and it names the
+  `gcloud` extra where cs-image-system's umbrella is installed, until
+  that repository's own specification changes its table (FR-008). This
+  specification's work MUST NOT add a registration of the former word
+  to answer for it.
 
 **What the family emits and proves**
 
@@ -305,7 +357,9 @@ they install.
   family's own releases, and naming `gcp` in its mechanism for families
   released elsewhere, its words table and its refusal of an absent
   extra, is a specification of cs-image-system's own, made after its
-  specification 007 merges. This specification MUST name that change in
+  specification 007 merges. Until it lands, cs-image-system's refusal
+  of `type: gcloud` names the `gcloud` extra (FR-005). This
+  specification MUST name that change, the corrected line among it, in
   its plan's list of the statements it makes false, and MUST NOT wait
   for it.
 - **FR-009**: Every statement in this repository that names the family's
@@ -314,6 +368,15 @@ they install.
   tell a reader how to install the family, they MUST say what is true
   at the family's release: the three `gcp` distributions by name, and
   that cs-image-system's extra names them from its own later release.
+  The same document MUST say what a configuration rewrites (the runtime
+  word and the three namespaces), that the system's line naming the
+  `gcloud` extra is not to be followed, and that the former and the new
+  distributions are not installed together.
+  The constitution's title is one of these statements: this
+  specification's work MUST give it the new name by one wording
+  amendment, version 1.0.0 to 1.0.1, recorded in the constitution's own
+  record of amendments, and MUST change no principle and nothing else in
+  it; the operator approved that amendment (Clarifications).
   The statements in the system's other repositories (cs-image-system's
   documents, starters, tests and reminders; the reference configuration
   and the starters) are corrected by those repositories' own
@@ -391,7 +454,8 @@ they install.
 - **SC-003**: A configuration written with the `gcp` runtime word loads,
   validates and runs dry with its emission identical to the `gcloud`
   form's before the rename but for the renamed names; the same
-  configuration written with the former word is refused in one line.
+  configuration written with the former word is refused in one line and
+  generates nothing (what the line advises: FR-005).
 - **SC-004**: The family's first release after the rename, 0.2.4, is
   uploaded, all three `gcp` distributions, by the renamed repository's
   workflow run with no token, and they install from the index; the one upload
