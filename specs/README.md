@@ -23,16 +23,28 @@ one, and its status line saying so); until then a merged one is
 **Converged** is ✅ when the last `/speckit-converge` run on the
 specification appended no task, and ❌ when it appended tasks or has
 never been run. **Last converge check** is the date of that run, or
-`never`.
+`never`. A ❌ whose appended tasks are all done still meets the
+definition of done; the mark says only what the last run found.
 
 | # | Spec | Converged | Serves | Ends in | State | Needs first | Branch | Tasks | Released in | Last converge check |
 | ---: | --- | --- | --- | --- | --- | --- | --- | ---: | --- | --- |
 | 1 | [001 The family's commands wait until what was just published can be installed](001-installable-rule/spec.md) | ❌ | the operator who releases; a plugin author whose CI runs on those pushes | the family's next floor move and release passing with no rerun, the release saying published only once its three packages install | **complete 2026-12-05** ([tasks](001-installable-rule/tasks.md), 28 of 28): merged (`5d90678`); two converge runs, their tasks done; no release applies | the Spec Kit setup (merged, `9981fcd`) | `feature/001-installable-rule` | 28 |  | 2026-12-04 |
+| 2 | [002 The Google Cloud family is named gcp: its repository, its packages and its provider word](002-rename-repository/spec.md) | ❌ | a plugin author; operators and an adopting team; the operator who releases | the family `gcp` at every level that names the provider (repository, distributions, extra, runtime word), the former words refused, its first `gcp` release publishing with no stored token and the reference configuration taking it | drafted, 2026-12-06; widened the same day to rename `gcloud` to `gcp` | cs-image-system-3's spec 007 phase 3 merged (for that repository's side) | `feature/002-rename-repository` (not yet) | | | never |
 
-The repository adopted Spec Kit on 2026-12-04; before that, the family's work was specified in
-cs-image-system-3 (its specifications 005, 006, 009 and 016).
+## The order, and what stands beside the specifications
 
-Working on a specification: `/speckit-specify`, `/speckit-clarify` to
-settle open points, `/speckit-plan`, `/speckit-tasks`,
-`/speckit-implement`, then `/speckit-converge`. One feature branch per
-specification, `feature/<name>` from `develop`.
+The rows are in the order the specifications were built, or are to be.
+The repository adopted Spec Kit on 2026-12-04; before that, the family's
+work was specified in
+[cs-image-system-3](https://github.com/infrastructurebuilder/cs-image-system-3)
+(its specifications 005, which brought the family here, 006, 009 and
+016). The family is one of the system's plugins released from a
+repository of its own, beside the AWS family and the Okta plugin, whose
+repositories are being renamed the same way.
+
+## Working on a specification
+
+`/speckit-specify`, then `/speckit-clarify` to settle open points,
+`/speckit-plan`, `/speckit-tasks`, `/speckit-implement`, then
+`/speckit-converge`. One feature branch per specification,
+`feature/<name>` from `develop`.
