@@ -2,11 +2,11 @@
 
 **Feature Directory**: `specs/002-rename-repository`
 
-**Feature Branch**: `feature/002-rename-repository` (to be created from `develop` when planning starts)
+**Feature Branch**: `feature/002-rename-repository`
 
 **Created**: 2026-12-06
 
-**Status**: Drafted, 2026-12-06; widened the same day to rename `gcloud` to `gcp` throughout
+**Status**: Clarified, 2026-12-06 (five questions; Clarifications); drafted and widened to rename `gcloud` to `gcp` throughout the same day
 
 **Input**: User description: "rename repo to cs-image-system-gcp-plugin" (the operator, 2026-12-06, for this repository), then "widen Google Cloud spec 002 to rename gcloud to gcp" (the same day), after the operator asked whether the Google Cloud plugins should all say "gcp" instead of "gcloud": "I know it'd be a lot of resetting and churn, but that seems like a consistency issue that could be addressed while we have no real google resources in play".
 
@@ -33,9 +33,10 @@ Terraform words (`tf-gcp`, `tf-gcp-pd`, `tf-gcp-gcs`, `tf-gcp-filestore`)
 and its bootstrap section already say `gcp`. The AWS family, the model
 the system's names follow, says `aws` at every level. Specification 016
 of cs-image-system named the packages `gcloud-*` two days ago; the
-operator now decides the family is `gcp` throughout, while no real
-Google Cloud resource depends on any of these names, so the change costs
-only the work and the churn.
+operator now decides the family is `gcp` throughout, while, on the
+operator's premise, no real Google Cloud resource is in play, so the
+change costs only the work and the churn (Assumptions say where that
+premise holds and where it does not).
 
 The family is renamed at every level that names the provider: the
 repository becomes `infrastructurebuilder/cs-image-system-gcp-plugin`;
@@ -56,20 +57,78 @@ record of who may publish the family's packages. A rename that leaves any
 of these behind leaves a wrong statement, a configuration that no longer
 loads, or a release that can no longer publish.
 
+This specification changes this repository, and names the changes the
+other repositories owe; each of those is that repository's own
+specification (Clarifications).
+
+## Clarifications
+
+### Session 2026-12-06
+
+- Q: Is this specification finished once the Google Cloud family's own
+  repository is renamed and its three `gcp` packages are released from
+  it, or does it stay open until cs-image-system's release with the
+  `gcp` extra and the reference configuration's `type: gcp` have also
+  landed? → A: It ends on its own side: the repository renamed, the
+  three `gcp` distributions published from it and installing, the
+  former words refused, and this repository's acceptance tests and
+  documents correct. cs-image-system's extra and documents, and the
+  reference's `type: gcp`, are those repositories' own specifications,
+  named here; the criteria that need them move there.
+- Q: The index will not let the publish workflow create a project it
+  has never held, so should each of the three new `gcp` projects get its
+  first file from a separate development version uploaded before the
+  release, or from the first release itself by a one-time upload with
+  the operator's token? → A: A development version first: before the
+  release, one development version of the three distributions, built
+  from the renamed tree, is uploaded with the operator's token (typed
+  once, stored nowhere); the operator gives each project its trusted
+  publisher; then the first release is tagged and the workflow publishes
+  it with no token.
+- Q: cs-image-system's specification 007 still owes this repository one
+  small release, 0.2.4, which only corrects the README links to the AWS
+  packages: should it go out under the present `gcloud` names before the
+  rename starts, or should those corrections ride in the first `gcp`
+  release? → A: They ride in the first `gcp` release: nothing more is
+  released under the former names, which end at 0.2.3; the first `gcp`
+  release is 0.2.4 and carries the link corrections; specification
+  007's T085 is reworded to point at that release, so 007 closes only
+  after it.
+- Q: After the rename the repository's `live` job cannot sign in to
+  Google Cloud until the federation admits the new name, which is an
+  access change only the operator makes: should this specification
+  include that change and prove it with one dispatched `live` run, or
+  leave the `live` job out? → A: Include the change and the proof: the
+  specification names the operator's two access changes (the provider's
+  condition and the service account's binding name the renamed
+  repository, and the former name is removed), says when they are due,
+  and is done only after one dispatched `live` run on the renamed
+  repository passes.
+- Q: This repository's own test fixture names its Google Cloud runtime
+  `gcloud-east1`: should that name become `gcp-east1` with the rename,
+  or stay as it is? → A: It stays `gcloud-east1`: it is a label an
+  operator chose, not the provider word; the search for the former word
+  allows it as a fourth exception, and the golden does not move on its
+  account.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - The family is gcp everywhere (Priority: P1)
 
 A plugin author, an operator or an adopting team finds the Google Cloud
-family by one name: its repository, its packages, its extra and the word
-a configuration writes for its runtime all say `gcp`.
+family by one name: its repository, its packages and the word a
+configuration writes for its runtime all say `gcp`. The extra that
+installs it is cs-image-system's, and follows by that repository's own
+specification (FR-008).
 
 **Why this priority**: this is the rename.
 
-**Independent Test**: a search of the system's repositories finds the
-family's provider named `gcloud` nowhere but in records of history and in
-names of Google's command-line tool; a configuration whose runtime is
-written `type: gcp` loads, validates and emits.
+**Independent Test**: a search of this repository finds the family's
+provider named `gcloud` nowhere but in records of history, in names of
+Google's command-line tool, where it says what cs-image-system's extra
+is still called, and in the fixture runtime's own name (`gcloud-east1`);
+this repository's fixture, its runtime written `type: gcp`, loads,
+validates and emits.
 
 **Acceptance Scenarios**:
 
@@ -81,20 +140,20 @@ written `type: gcp` loads, validates and emits.
    `type: gcp` (bare) or by its qualified word, **When** it is loaded,
    validated and run dry, **Then** it behaves as the same configuration
    written `type: gcloud` did before the rename.
-3. **Given** the system installed with the `gcp` extra, **When** a tree
-   names the family's words, **Then** the family is installed and loads.
-4. **Given** the documents, manifests, starters and tests of this
-   repository and of the system's other repositories, **When** they name
-   the family, its packages, its extra or its runtime word, **Then** they
-   name the `gcp` forms.
+3. **Given** the three `gcp` distributions installed beside a release
+   of the system, **When** a tree names the family's words, **Then** the
+   family loads.
+4. **Given** the documents, manifests, fixture and tests of this
+   repository, **When** they name the family, its packages or its
+   runtime word, **Then** they name the `gcp` forms.
 
 ---
 
 ### User Story 2 - An old configuration is told what changed (Priority: P2)
 
-An operator whose configuration still writes `type: gcloud`, names the
-`gcloud` extra, or uses a qualified word with a `gcloud-*` namespace runs
-a command after the rename.
+An operator whose configuration still writes `type: gcloud`, or uses a
+qualified word with a `gcloud-*` namespace, runs a command with the
+renamed family installed.
 
 **Why this priority**: a word that silently stops working strands the
 operator; one line saying what to write instead does not.
@@ -113,9 +172,6 @@ generated or applied.
    (`gcloud-runtime/...`, `gcloud-tofu/...`, `gcloud-state/...`),
    **When** it is loaded, **Then** it is refused as cs-image-system
    already refuses a renamed plugin's former namespace.
-3. **Given** the reference configuration, **When** the rename is taken,
-   **Then** its runtime is written `type: gcp` and its checks pass with no
-   change of its emission that is the tree's own.
 
 ---
 
@@ -123,15 +179,19 @@ generated or applied.
 
 The operator who releases the family cuts its first release after the
 rename, and it publishes as releases did before: from the repository's
-own workflow, with no upload token stored anywhere.
+own workflow, with no upload token stored anywhere. Because the index
+lets no workflow create a project, the three new projects are created
+first, by one development version uploaded with the operator's token,
+so that the first release itself uses none (Clarifications).
 
 **Why this priority**: the renamed distributions are new names on the
-index; a first release that cannot create them blocks every later one.
+index; a first release that cannot create them blocks every later one,
+and a first release published by hand would leave the renamed
+repository's right to publish unproven until the release after.
 
 **Independent Test**: the first release after the rename publishes all
 three `gcp` distributions from the renamed repository's workflow, and
-they install; the system's release names the family by its new extra and
-distributions.
+they install.
 
 **Acceptance Scenarios**:
 
@@ -143,8 +203,15 @@ distributions.
    is done, **Then** each new project names the renamed repository, its
    publish workflow and its environment, before the release that needs it
    is tagged.
-3. **Given** cs-image-system's next release, **When** it is installed with
-   the `gcp` extra, **Then** it installs the family's `gcp` distributions.
+3. **Given** an index that has never held the three new names, **When**
+   one development version of the three distributions, built from the
+   renamed tree, is uploaded with the operator's token, **Then** each
+   project exists on the index under the operator's account, and the
+   token is kept nowhere afterwards.
+4. **Given** the three projects and their trusted publishers, **When**
+   the first release is tagged and its tag pushed, **Then** the
+   workflow's own run uploads all three distributions, and no token is
+   used for that release.
 
 ### Edge Cases
 
@@ -157,16 +224,46 @@ distributions.
   executable, a document telling an operator to run `gcloud auth ...`) is
   not the family's name and stays.
 - The bootstrap section is already named `gcp`; its name does not move.
-- The former distributions keep their releases on the index; nothing new
-  is published under them, and no published release is changed.
+- This repository's fixture names its runtime `gcloud-east1`. That is a
+  label an operator chose, as any configuration's runtime name is, not
+  the provider word: it keeps its name, in the fixture, the tests and
+  the documents' examples, while its `type:` becomes `gcp`.
+- The former distributions keep their releases on the index; their last
+  is 0.2.3 (FR-012), nothing is published under them after it, and no
+  published release is changed. The index pages of 0.2.3 keep their
+  links into cs-image-system-3's AWS packages, which stop resolving once
+  that repository's specification 007 merges: accepted (Clarifications),
+  since a published release is never changed and the corrected links
+  are in the `gcp` distributions' pages.
 - A local checkout of the repository keeps working after the rename (its
   `origin` may name the old address, which redirects); the operator's own
   checkouts and the editor workspace that lists them are the operator's.
 - The rename must not collide with an existing repository or project of
   the new names (none exists on 2026-12-06).
+- The development version that creates the three projects is uploaded
+  before any of them has a trusted publisher, so no workflow run can
+  publish it: it is the one upload this specification makes with a
+  token. It stays on the index (a version an index has held is never
+  cut again), and it sorts before the first release, so an installation
+  that asks for a release never takes it.
+- The `live` job runs only when it is dispatched, so the rename breaks
+  its sign-in to Google Cloud with no check failing: the federation
+  admits a repository by its name, and the job's token carries the new
+  one. Until the operator's two access changes (FR-013) the job is
+  refused at sign-in, and nothing else in the repository is affected.
+- The index limits how many new projects an account creates in a day;
+  if it refuses one of the three, the first release is not tagged until
+  all three exist and name their publisher.
 - cs-image-system's specification 007 is still in progress and edits the
-  same mechanism and extras; cs-image-system's side of this rename starts
-  after 007's phase 3 merges.
+  same mechanism and extras; cs-image-system's own specification of its
+  side of this rename starts after 007's phase 3 merges, and this one
+  does not wait for it.
+- Between this family's first `gcp` release and cs-image-system's change,
+  cs-image-system's `gcloud` extra keeps installing the former
+  distributions at their last release, 0.2.3, and a configuration
+  installed that way keeps writing `type: gcloud`: nothing breaks, and what the
+  family releases after the rename reaches such an installation only
+  once cs-image-system names the new distributions.
 
 ## Requirements *(mandatory)*
 
@@ -196,27 +293,36 @@ distributions.
 - **FR-006**: With the family's words written in their new forms, every
   command MUST behave and emit as before; the family's golden MUST be
   read file by file and change only where it names a renamed package or
-  word.
+  word. The fixture's runtime MUST keep its name, `gcloud-east1`, so no
+  line of the golden changes on that account.
 - **FR-007**: This repository's acceptance tests MUST pass after the
   rename.
 
 **The system and the other repositories**
 
-- **FR-008**: cs-image-system MUST install the family by a `gcp` extra
-  (and `all`), by range on the family's own releases, and its mechanism
-  for families released elsewhere, its words table and its refusal of an
-  absent extra MUST name `gcp`; that change is cs-image-system's own,
-  made by a specification in that repository after its specification 007
-  merges, and its acceptance tests MUST pass.
-- **FR-009**: Every statement in this repository and in the system's other
-  repositories (cs-image-system's documents, starters, tests and
-  reminders; the reference configuration and the starters) that names the
-  family's repository, packages, extra or runtime word MUST name the new
-  forms, except statements that record history; each repository's change
-  goes through that repository's own branch and merge.
-- **FR-010**: The reference configuration MUST write its Google Cloud
-  runtime as `type: gcp` and take the system's release that carries the
-  rename with its checks passing.
+- **FR-008**: cs-image-system's side is not this specification's work:
+  installing the family by a `gcp` extra (and `all`), by range on the
+  family's own releases, and naming `gcp` in its mechanism for families
+  released elsewhere, its words table and its refusal of an absent
+  extra, is a specification of cs-image-system's own, made after its
+  specification 007 merges. This specification MUST name that change in
+  its plan's list of the statements it makes false, and MUST NOT wait
+  for it.
+- **FR-009**: Every statement in this repository that names the family's
+  repository, packages or runtime word MUST name the new forms, except
+  statements that record history. Where this repository's documents
+  tell a reader how to install the family, they MUST say what is true
+  at the family's release: the three `gcp` distributions by name, and
+  that cs-image-system's extra names them from its own later release.
+  The statements in the system's other repositories (cs-image-system's
+  documents, starters, tests and reminders; the reference configuration
+  and the starters) are corrected by those repositories' own
+  specifications, each named in this one's plan.
+- **FR-010**: The reference configuration's change (writing its Google
+  Cloud runtime as `type: gcp` and taking the system's release that
+  carries the rename) is the reference's own specification, in its own
+  repository; this specification MUST name it and MUST NOT change the
+  reference.
 
 **Releasing**
 
@@ -224,12 +330,41 @@ distributions.
   the renamed repository's publish workflow and environment as its
   trusted publisher before the release that needs it is tagged; the
   family's release MUST publish with no upload token stored anywhere.
+  The projects come to exist by one development version of the three
+  distributions, built from the renamed tree and uploaded once with the
+  operator's token, typed for that upload and stored nowhere; the first
+  release after the rename MUST then be uploaded by the workflow's own
+  run, with no token. The family's release document MUST say this order
+  for names new to the index.
+- **FR-012**: Nothing more MUST be released under the former names:
+  their last release stays 0.2.3. The three `gcp` distributions continue
+  the family's line: the development version of FR-011 MUST be one of
+  0.2.4, and their first release MUST be 0.2.4. That release MUST carry
+  the corrections cs-image-system's specification 007 owes this
+  repository (its T085: the READMEs' links into cs-image-system-3's AWS
+  packages pointed at the AWS family's own repository), so this
+  specification's work makes them; 007's T085 is reworded in its own
+  repository to point at this release, and 007 closes only after it.
+
+**The live check**
+
+- **FR-013**: The repository's `live` job MUST sign in to Google Cloud
+  after the rename. The federation's provider MUST admit the renamed
+  repository and the read-only service account MUST bind it, and
+  both MUST stop naming the former address. Those two access
+  changes are the operator's: this specification MUST say exactly what
+  each is and that both are due right after the rename, before the
+  `live` job is next dispatched, and its own work MUST change no access.
+  One dispatched `live` run on the renamed repository MUST pass before
+  this specification is done; that run reads Google Cloud and creates
+  nothing.
 
 ### Key Entities
 
 - **The family's names**: its repository's address, its three
-  distributions, their import packages, namespaces and entry points, its
-  extra, its runtime's type word.
+  distributions, their import packages, namespaces and entry points,
+  its runtime's type word; and, in cs-image-system, the extra that
+  installs it, which is that repository's to change.
 - **The service words**: the words that name Google Cloud's services, and
   the command-line tool's name, which do not change.
 - **A statement naming the family**: a link, a name in prose, a manifest's
@@ -237,6 +372,9 @@ distributions.
   release record.
 - **The publishing record**: the index's list of repositories and
   workflows allowed to publish each of the family's packages.
+- **The live check's access**: the Google Cloud federation provider's
+  condition and the read-only service account's binding, which admit
+  this repository's `live` job; both are the operator's to change.
 
 ## Success Criteria *(mandatory)*
 
@@ -244,39 +382,63 @@ distributions.
 
 - **SC-001**: The repository answers at its new address, and the old
   address reaches it too.
-- **SC-002**: A search of the system's repositories finds zero statements
-  naming the family's provider as `gcloud` (its repository, packages,
-  extra or runtime word), apart from records of history and names of
-  Google's command-line tool.
+- **SC-002**: A search of this repository finds zero statements naming
+  the family's provider as `gcloud` (its repository, packages or runtime
+  word), apart from four kinds: records of history, names of Google's
+  command-line tool, the statements that say what cs-image-system's
+  extra is still called until its own change, and the fixture runtime's
+  name, `gcloud-east1`.
 - **SC-003**: A configuration written with the `gcp` runtime word loads,
   validates and runs dry with its emission identical to the `gcloud`
   form's before the rename but for the renamed names; the same
   configuration written with the former word is refused in one line.
-- **SC-004**: The family's first release after the rename publishes all
-  three `gcp` distributions with no stored token, and they install; the
-  system's next release installs them through its `gcp` extra.
-- **SC-005**: The acceptance tests of every repository the rename
-  changed pass, and the reference configuration's drift check passes
-  after it takes the release.
+- **SC-004**: The family's first release after the rename, 0.2.4, is
+  uploaded, all three `gcp` distributions, by the renamed repository's
+  workflow run with no token, and they install from the index; the one upload
+  made with a token is the development version that created the three
+  projects.
+- **SC-005**: This repository's acceptance tests pass after the rename.
+- **SC-006**: One dispatched `live` run on the renamed repository passes:
+  it signs in to Google Cloud under the new name and validates the
+  fixture there, creating nothing; and the federation no longer admits
+  the former name.
 
 ## Assumptions
 
 - "gcp" is the family's provider name from now on; Google's own service
   names and its command-line tool keep theirs (FR-004).
-- No real Google Cloud resource depends on any renamed name (the
-  operator's premise): the reference configuration's Google Cloud roots
-  hold nothing that a renamed word would orphan, so no state is migrated.
+- Nothing this repository's own work creates depends on a renamed name:
+  its tests create no Google Cloud resource (the live one only reads)
+  and it holds no state, so no state is migrated here. The reference
+  configuration is not this specification's to change (Clarifications),
+  and the premise this specification was widened on ("no real google
+  resources in play") does not hold there as written: its inventory of
+  2026-12-06 holds a
+  released image, a disk and a bucket on Google Cloud. Whether they are
+  removed first (the reference's specification 001 resets it) or
+  carried across the word change is for the reference's own
+  specification to say.
 - The former names are refused, not kept as aliases: the system has no
   user but the operator before 1.0, and cs-image-system already refuses a
   renamed plugin's former namespace the same way.
 - The operator renames the repository on GitHub, creates each new
   distribution's project on the index and gives it its trusted publisher
   (a new project on the index is created by the operator's own upload,
-  as cs-image-system's specification 016 found); the work here prepares
-  and corrects everything else, and says when each of the operator's
-  steps is due.
+  as cs-image-system's specification 016 found; here that upload is the
+  development version of FR-011); the work here prepares and corrects
+  everything else, builds what the operator uploads, and says when each
+  of the operator's steps is due.
+- The operator also changes the Google Cloud federation's admission and
+  the service account's binding (FR-013). That both name the repository
+  by its name, not by its number, is taken from cs-image-system's
+  specification 005's record of 2026-11-20 ("admits
+  `infrastructurebuilder/cs-image-system-google-cloud`"); the plan reads
+  the provider's condition and the binding before it says what each
+  change is.
 - Versions move by their third number; the family's packages, the
-  system's and the SDK's each move as their own rules say.
+  system's and the SDK's each move as their own rules say. A new name
+  does not start a new line: the `gcp` distributions take the number
+  after the former distributions' last (FR-012).
 - The local checkout's folder name (`cs-image-system-google-cloud`) and
   the editor workspace are the operator's to rename; documents here name
   the repository, not anyone's folder.
