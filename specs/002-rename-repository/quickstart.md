@@ -236,19 +236,30 @@ token anywhere; then `published: 0.2.4 is published and installable`.
 ### 15. From the index, beside the system (SC-003; User Story 1, scenario 3; User Story 2, scenario 3)
 
 On the operator's machine, where the fixture's tools are at
-`/usr/local/bin`. `SYS` is the system's newest release when the box is
-walked (0.1.19.dev1 from late on 2026-12-06), installed without its
-`gcloud` extra.
+`/usr/local/bin`, with a Google Cloud session (application default
+credentials) that can read the fixture's project. `SYS` is the system's
+newest release when the box is walked (0.1.19.dev1 from late on
+2026-12-06), installed without its `gcloud` extra.
 
 ```sh
-# 15 -- box 15 of 16 -- v2 -- about 1 minute
+# 15 -- box 15 of 16 -- v3 -- about 1 minute
 T=$(mktemp -d); SYS=0.1.19.dev1
 uv venv -q --python 3.13 "$T/venv"
 uv pip install -q --python "$T/venv/bin/python" --index-url https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple/ --index-strategy unsafe-first-match "cs-image-system==$SYS" cs-image-system-gcp-runtime-plugin==0.2.4 cs-image-system-gcp-tofu-plugin==0.2.4 cs-image-system-gcp-state-plugin==0.2.4
 cp -R tests/fixture "$T/new"; cp -R tests/fixture "$T/old"; sed -i.bak 's/^  type: gcp$/  type: gcloud/' "$T/old/cfg/runtime-builders.yml"
-"$T/venv/bin/cs-image-system" --root-dir "$T/new" validate >/dev/null 2>&1; echo "new words: exit $?"
+export CSIS_CONFIG_IDENTITY="$T/new/.age-identity"
+"$T/venv/bin/cs-image-system" --root-dir "$T/new" validate --online >/dev/null 2>&1; echo "new words: exit $?"
 "$T/venv/bin/cs-image-system" --root-dir "$T/old" validate 2>&1 | grep -c "cs-image-system\[gcloud\]"; ls "$T/old/generated" 2>/dev/null | wc -l
 ```
+
+Why v3: walked on 2026-12-06 (T049), v2 could not pass. It left the
+shell's own `CSIS_CONFIG_IDENTITY` in place, which cannot open the
+fixture's encrypted values, so both copies failed before any word was
+read; it now uses the fixture's own identity, as the family's live test
+does. And the fixture's runtime declares the network `default`, which an
+offline `validate` refuses until `meta-state/runtime-facts.yaml` records
+it, so the new words are validated `--online`: it reads the project's
+networks, records them in the scratch copy, and creates nothing.
 
 Expected: `new words: exit 0`; then `1` or more (the system's line for
 `type: gcloud` names its `gcloud` extra, until cs-image-system's own
@@ -261,13 +272,15 @@ Not a requirement: an observation, recorded once so the install
 document's warning is exact.
 
 ```sh
-# 16 -- box 16 of 16 -- v2 -- about 1 minute
+# 16 -- box 16 of 16 -- v3 -- about 1 minute
 T=$(mktemp -d); SYS=0.1.19.dev1
 uv venv -q --python 3.13 "$T/venv"
 uv pip install -q --python "$T/venv/bin/python" --index-url https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple/ --index-strategy unsafe-first-match "cs-image-system[gcloud]==$SYS" cs-image-system-gcp-runtime-plugin==0.2.4 cs-image-system-gcp-tofu-plugin==0.2.4 cs-image-system-gcp-state-plugin==0.2.4
-cp -R tests/fixture "$T/both"
+cp -R tests/fixture "$T/both"; export CSIS_CONFIG_IDENTITY="$T/both/.age-identity"
 "$T/venv/bin/cs-image-system" --root-dir "$T/both" validate 2>&1 | grep -i -e "both register" -e "ambiguous" -e "two distributions" | head -5
 ```
+
+Why v3: the fixture's own identity, as box 15's v3.
 
 Expected: at least one line of the system's own saying the two sets
 meet (research R5 lists the four it may be). The lines are copied into
