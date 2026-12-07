@@ -341,9 +341,13 @@ other plugins, decide whether any of it is used:
   (in the family's fixture: the default backend, bound to every GCE root;
   its commented twin loads as nothing). The system's
   [tests/test_state_encryption.py](https://github.com/infrastructurebuilder/cs-image-system-3/blob/develop/tests/test_state_encryption.py)
-  requires every declared and emitted `s3` backend to encrypt and counts
-  `s3` and `local` files; it asks nothing of `gcs`, and the shared golden
-  carries no `gcs` file.
+  holds the core's half of the encryption rule on its docker roots: a
+  `local` backend's configuration carries its path alone. The `s3`
+  backend's half (every declared and emitted `s3` backend encrypts) is
+  the AWS family's, proven in its own repository
+  ([tests/pipeline/test_state_encryption_aws.py](https://github.com/infrastructurebuilder/cs-image-system-aws/blob/develop/tests/pipeline/test_state_encryption_aws.py)).
+  Neither asks anything of `gcs`, and the shared golden carries no `gcs`
+  file.
 - **At apply.** Nothing of its own. The plugin runs no command; whether
   the bucket exists, is reachable and is writable by the identity is
   established by tofu's `init` against the backend file, and its verdict

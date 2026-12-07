@@ -10,7 +10,8 @@ capability stubbed back off the query makes no claim.
 
 Carried from cs-image-system-3's ``tests/test_state_query.py`` (spec 005,
 T024). The drift classes, the import and the validator are the core's and
-stay there, proven on AWS. The ``world`` fixture keeps the source's shape
+stay there, proven on its docker runtime (since its specification 007 moved
+the AWS family out). The ``world`` fixture keeps the source's shape
 less its AWS and Okta stubs: Google Cloud's image listing is the family
 stub's (nothing of ours exists), every storage builder answers "absent"
 (no ``gcloud`` is run), and the family's group is POSIX, whose builder has
