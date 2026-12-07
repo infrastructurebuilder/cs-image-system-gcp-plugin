@@ -4,7 +4,7 @@
 
 [project]
 name = "cs-image-system-gcp-runtime-plugin"
-version = "0.2.3"
+version = "0.2.4.dev1"
 description = "The gcp runtime type: Google Compute Engine as a place where images bake and instances run"
 readme = "README.md"
 authors = [{ name = "Mykel Alvis", email = "mykelalvis@infrastructurebuilder.org" }]
