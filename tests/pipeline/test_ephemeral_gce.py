@@ -10,9 +10,9 @@ mount point's own line; the verdict is recorded.
 
 Carried from cs-image-system-3's ``tests/test_ephemeral.py`` (spec 005,
 T024). The file's other cases prove the core's ephemeral sequence and
-failure policy through GCE; they are re-hosted there on the AWS runtime
-(T039), so only the serial-console case, which is Google Cloud's alone,
-comes here.
+failure policy through GCE; they were re-hosted there on the AWS runtime
+(T039), and since its specification 007 on its docker runtime, so only the
+serial-console case, which is Google Cloud's alone, comes here.
 """
 from __future__ import annotations
 

@@ -1039,7 +1039,7 @@ ephemeral instance's serial-console verification) and
 [test_state_locations_gce.py](../../tests/pipeline/test_state_locations_gce.py)
 (the roots' state on the `gcs` backend). The decommission and run-scoping
 rules these roots follow are the core's, not this plugin's: the system
-repository proves them on its own AWS runtime
+repository proves them on its docker runtime
 ([test_decommission.py](https://github.com/infrastructurebuilder/cs-image-system-3/blob/develop/tests/test_decommission.py),
 [test_run_scoping.py](https://github.com/infrastructurebuilder/cs-image-system-3/blob/develop/tests/test_run_scoping.py)).
 Nothing reaches GCP from the tests.

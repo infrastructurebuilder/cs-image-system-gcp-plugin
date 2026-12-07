@@ -17,9 +17,10 @@ Carried from cs-image-system-3's ``tests/test_bake_user.py`` as of f3c7472e
 GCE halves of ``test_the_fixture_resolves_as_it_always_baked`` and
 ``test_the_resolver_is_what_both_sources_emit``. The file's other cases
 (the ``config_username`` fields, the runtime's fallback and owners, the
-refusal of nothing to name a user) are the core's on the AWS runtime and
-stay there; so does the refused pair's AWS half ("the same pair on AWS is
-allowed"), which needs an AWS runtime this family's fixture does not have.
+refusal of nothing to name a user) are the core's and stay there, proven
+on its docker runtime since its specification 007 moved the AWS family
+out. The refused pair's AWS half ("the same pair on AWS is allowed") was
+not carried: it needs an AWS runtime this family's fixture does not have.
 """
 from __future__ import annotations
 

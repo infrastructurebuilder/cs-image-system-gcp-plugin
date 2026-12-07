@@ -13,8 +13,9 @@ f3c7472e (spec 005, T073): the Google Cloud line of
 ``test_static_keys_are_present_and_not_judged`` ("a credential that renews
 itself is judged"), here also held through the runtime's own hook and the
 command. The file's other cases (static AWS keys present and not judged,
-never a green close over them) are the core's on the AWS runtime and stay
-there.
+never a green close over them) moved with the AWS family to its own
+repository (cs-image-system-3's specification 007), where
+``tests/pipeline/test_preflight_sessions_aws.py`` holds them.
 """
 from __future__ import annotations
 

@@ -11,8 +11,9 @@ Carried from cs-image-system-3's ``tests/test_machine_type.py`` as of
 f3c7472e (spec 005, T073): ``test_the_gce_builder_honours_a_declared_machine_type``
 and the GCE half of ``test_the_machine_type_is_a_launch_parameter``. The
 file's other cases (a resize in place, a change riding along with it
-refused, an old record adopting the key) prove the core on the AWS runtime
-and stay there.
+refused, an old record adopting the key) prove the core and stay there,
+on its docker runtime since its specification 007 moved the AWS family
+out.
 """
 from __future__ import annotations
 
