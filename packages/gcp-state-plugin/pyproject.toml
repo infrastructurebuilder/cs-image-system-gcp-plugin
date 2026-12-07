@@ -4,7 +4,7 @@
 
 [project]
 name = "cs-image-system-gcp-state-plugin"
-version = "0.2.3"
+version = "0.2.4.dev1"
 description = "The GCS state backend plugin: a Google Cloud Storage bucket for every terraform root that names it"
 readme = "README.md"
 authors = [{ name = "Mykel Alvis", email = "mykelalvis@infrastructurebuilder.org" }]

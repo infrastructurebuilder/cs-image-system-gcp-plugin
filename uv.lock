@@ -532,7 +532,7 @@ wheels = [
 
 [[package]]
 name = "cs-image-system-gcp-plugin-workspace"
-version = "0.2.3"
+version = "0.2.4.dev1"
 source = { virtual = "." }
 
 [package.dev-dependencies]
@@ -581,7 +581,7 @@ index-pins = [{ name = "cs-image-system-engine", specifier = ">=0.1.17.dev1,<0.2
 
 [[package]]
 name = "cs-image-system-gcp-runtime-plugin"
-version = "0.2.3"
+version = "0.2.4.dev1"
 source = { editable = "packages/gcp-runtime-plugin" }
 dependencies = [
     { name = "cs-image-system-base" },
@@ -617,7 +617,7 @@ provides-extras = ["test"]
 
 [[package]]
 name = "cs-image-system-gcp-state-plugin"
-version = "0.2.3"
+version = "0.2.4.dev1"
 source = { editable = "packages/gcp-state-plugin" }
 dependencies = [
     { name = "cs-image-system-base" },
@@ -645,7 +645,7 @@ provides-extras = ["test"]
 
 [[package]]
 name = "cs-image-system-gcp-tofu-plugin"
-version = "0.2.3"
+version = "0.2.4.dev1"
 source = { editable = "packages/gcp-tofu-plugin" }
 dependencies = [
     { name = "cs-image-system-base" },
