@@ -9,7 +9,8 @@ runtime's project and zone.
 
 Carried from cs-image-system-3's ``tests/test_posix_identity.py`` (spec 005,
 T024). The rest of that file proves the core's identity seams, the POSIX
-plugin and the Okta plugin; the AWS tunnel (SSM) is AWS's and stays there.
+plugin and the Okta plugin; the AWS tunnel (SSM) is now in the AWS
+family's repository (``tests/pipeline/test_posix_identity_aws.py``).
 """
 from __future__ import annotations
 

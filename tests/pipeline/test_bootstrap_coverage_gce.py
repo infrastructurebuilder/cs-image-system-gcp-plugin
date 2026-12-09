@@ -11,8 +11,11 @@ it. The release carries the ``bootstrap_gcp`` module's three files.
 
 Carried from cs-image-system-3's ``tests/test_bootstrap_coverage.py``
 (spec 005, T024): its GCS bucket case, and the ``bootstrap_gcp`` half of
-its release-carries-the-modules case. The S3 buckets, the audit table
-across sections, the Okta audit and the AWS write role stay there. The
+its release-carries-the-modules case. The audit table stays there, on a
+docker tree; the S3 buckets, the AWS tree's audit table and the AWS
+write role are now in the AWS family's repository
+(``tests/pipeline/test_bootstrap_coverage_aws.py``), and the Okta audit
+in the Okta plugin's (``tests/instance/test_bootstrap_coverage.py``). The
 helpers ``_facts``, ``_project`` and ``_tree`` are
 ``tests/pipeline/test_bootstrap_gcp.py``'s, as they were
 ``tests/test_bootstrap_gcp.py``'s there.

@@ -12,8 +12,9 @@ Carried from cs-image-system-3's ``tests/test_bake_sources.py`` as of
 f3c7472e (spec 005, T073):
 ``test_an_image_builders_machine_type_sits_between_the_entry_and_the_runtime``
 and the GCE line of ``test_the_entry_disk_size_is_the_bake_disk_and_the_fingerprints``.
-The file's other cases prove the amazon-ebs source, the image variables
-and the HCL rendering, and stay there.
+The file's other cases prove the image variables and the HCL rendering,
+and stay there; its amazon-ebs source cases are now in the AWS family's
+repository (``tests/pipeline/test_bake_sources_aws.py``).
 """
 from __future__ import annotations
 

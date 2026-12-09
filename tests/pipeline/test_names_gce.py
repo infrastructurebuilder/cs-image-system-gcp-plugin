@@ -14,7 +14,8 @@ runtime's own rule takes any case and refuses 64 characters.
 Carried from cs-image-system-3's ``tests/test_output_image_name.py`` as of
 f3c7472e (spec 005, T073):
 ``test_two_names_that_collapse_to_one_gce_name_are_refused_and_aws_keeps_case``
-(its GCE half: AWS keeping case stays there, in
+(its GCE half: AWS keeping case is now in the AWS family's repository, in
+``tests/pipeline/test_output_image_name_aws.py``'s
 ``test_the_runtime_rules_themselves``), and the GCE halves of
 ``test_the_fixtures_prefixes_resolve_as_declared_and_have_no_finding``,
 ``test_a_tree_that_declares_nothing_keeps_todays_names``,

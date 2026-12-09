@@ -14,8 +14,10 @@ the unlabelled.
 
 Carried from cs-image-system-3's ``tests/test_configuration_ownership.py``
 (spec 005, T024). Its EBS, S3 and EC2 lookups and its relabel of AWS
-storages and machines are AWS's and stay there; the module-call case is
-carried for the family's roots, which are all this fixture declares.
+storages and machines are now in the AWS family's repository
+(``tests/pipeline/test_configuration_ownership_aws.py``); the module-call
+case is carried for the family's roots, which are all this fixture
+declares.
 """
 from __future__ import annotations
 

@@ -11,8 +11,10 @@ their lines says what the rpm or deb families would.
 Carried from cs-image-system-3's ``tests/test_os_types.py`` as of f3c7472e
 (spec 005, T073): ``test_the_filestore_storage_bakes_apk_on_alpine`` and
 the IAP runtime's half of ``test_an_alpine_image_bakes_through_the_hooks``.
-The file's other cases (the resolver, the three types, the posix, AWS and
-Okta plugins' lines) prove the core and the other plugins, and stay there.
+The file's other cases (the resolver, the three types, the posix group's
+and the docker volume's lines) prove the core and the other plugins, and
+stay there; the AWS storages' and agent's lines are now in the AWS
+family's repository (``tests/pipeline/test_os_types_aws.py``).
 """
 from __future__ import annotations
 
