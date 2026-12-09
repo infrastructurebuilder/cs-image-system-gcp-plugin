@@ -14,8 +14,9 @@ mount only after the apply.
 Carried from cs-image-system-3's ``tests/test_detach.py`` as of f3c7472e
 (spec 005, T072). The file's other cases (the refusal of any other
 launch-parameter change, the receipt gate, the operator's confirmation,
-the dry run keeping the record) prove the core's detach and stay there on
-the AWS runtime, as does the AWS attachment's whitelisted destroy.
+the dry run keeping the record) prove the core's detach and stay there,
+on the docker runtime; the AWS attachment's whitelisted destroy is proven
+in the AWS family's repository (``tests/pipeline/test_detach_aws.py``).
 """
 from __future__ import annotations
 
