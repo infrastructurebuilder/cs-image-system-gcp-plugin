@@ -12,7 +12,8 @@ Carried from cs-image-system-3's ``tests/test_aws_parity.py`` (spec 005,
 T024): its two relabel cases, which ran on the shared fixture's GCE runtime
 and stub Google Cloud's image listing. The rest of that file is AWS parity
 (the booted-image query, AMI disposal, SSM verification, ephemeral AWS
-instances, restamp, the SSM invocation race) and stays there. The lineage
+instances, restamp, the SSM invocation race), now in the AWS family's
+repository (``tests/pipeline/test_aws_parity_aws.py``). The lineage
 records' identity capability is the family's (``posix``); the relabel
 compares parent and fingerprint, not capabilities.
 """

@@ -89,7 +89,7 @@ def test_booted_image_matching_the_pin_is_clean_and_unanswered_is_unavailable(wo
 
 
 def test_runtimes_without_the_boot_query_make_no_claim(world, monkeypatch):
-    """In cs-image-system-3 this case stubs the AWS runtime's capability off;
+    """In cs-image-system-3 this case stubs the docker runtime's capability off;
     here it is the GCE runtime's: the runtime says it can answer, and with
     that stubbed back off a pinned, launched instance is neither drift nor
     unavailable (the launch is recorded here so that the capability, not the
