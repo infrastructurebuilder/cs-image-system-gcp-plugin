@@ -10,8 +10,9 @@ name, which reads the SDK's version (``Google Cloud SDK 585.0.0``, not the
 Carried from cs-image-system-3's ``tests/test_version_checks.py`` (spec 005,
 T024): the ``gcloud`` row of its lookup case and its ``gcloud``
 parametrization of the version case. The other tools' checkers (packer,
-tofu, aws-cli, docker, ansible, bash, the generic default) are the core's
-or other families' and stay there.
+tofu, docker, ansible, bash, the generic default) are the core's or other
+plugins' and stay there; ``aws-cli``'s is now in the AWS family's
+repository (``tests/pipeline/test_version_checks_aws.py``).
 """
 from __future__ import annotations
 

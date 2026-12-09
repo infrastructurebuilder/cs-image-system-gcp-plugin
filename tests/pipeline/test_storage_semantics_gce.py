@@ -14,10 +14,13 @@ a storage exists exactly as long as its declaration).
 * a re-declared persistent disk with a tombstone is a new generation.
 
 Carried from cs-image-system-3's ``tests/test_storage_semantics.py``
-(spec 005, T024). The EBS archive cases, EFS's refusal to archive, the
-single-attach refusal, the data lifecycles (S3 and EFS) and the instance
-root's cross-backend storage read are AWS's and stay there; of the
-undeclared-storage case only its GCS half is carried.
+(spec 005, T024). The EBS archive cases and the data lifecycles (S3 and
+EFS) are now in the AWS family's repository
+(``tests/pipeline/test_storage_semantics_aws.py``). The refusal to
+archive where a builder cannot and the instance root's cross-backend
+storage read stay there, on the docker family, and the single-attach
+refusal on the test kit's cloud double; of the undeclared-storage case
+only its GCS half is carried.
 """
 from __future__ import annotations
 

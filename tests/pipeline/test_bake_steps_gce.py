@@ -10,8 +10,10 @@ document worker.
 Carried from cs-image-system-3's ``tests/test_bake_steps.py`` as of
 f3c7472e (spec 005, T073): the GCE half of
 ``test_the_aws_bakes_wait_for_systems_manager_and_the_gce_ones_do_not``
-(the AWS half stays there). The file's other cases (the step runner, the
-settle, the starters' base tests) are the core's and stay there.
+(the AWS half, with the AWS settle's own cases, is now in the AWS
+family's repository, ``tests/pipeline/test_bake_steps_aws.py``). The
+file's other cases (the step runner, the settle, the starters' base
+tests) are the core's and stay there.
 """
 from __future__ import annotations
 
